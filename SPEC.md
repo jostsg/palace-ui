@@ -151,7 +151,7 @@ Shadows mark boxes that lie on the page: a bordered box inside a card or another
 
 Boxes, by component:
 
-- **`lg`:** `.card-static` (`--p-text`, at rest and on hover; it never lifts), `.status` (`--p-text`), `dialog` and `.navbar-menu-panel` (`--p-accent-2`; the panel floats above the page like a dialog), and `.card` on hover (the lift casts its accent; at rest a `.card` is flat, so a list of cards shows the shadow where the pointer is).
+- **`lg`:** `.card-static` (`--p-text`, at rest and on hover; it never lifts), `.status` (`--p-text`, on the page only: inside a `.card`, `.card-static`, `dialog` or `.navbar-menu-panel` it has none), `dialog` and `.navbar-menu-panel` (`--p-accent-2`; the panel floats above the page like a dialog), and `.card` on hover (the lift casts its accent; at rest a `.card` is flat, so a list of cards shows the shadow where the pointer is).
 - **Deliberately none:** tables (rules between rows, no outer box), `pre` and `.code-reveal` (they scroll sideways, which would clip a shadow), `.tag-sticker` and other tags (small chips, flat), and the disabled state of any control.
 
 A shadow reaches 4px right and below its box. Leave that room inside a container that clips (`overflow: hidden`, `auto` or `scroll`); palace's own layouts clip nothing a box sits in.
@@ -549,7 +549,14 @@ A field with a button inside, at its right end (show/hide a password, paste, cop
 
 Use `role="alert"` for error and warning messages (assertive — interrupts the user). Use `role="status"` for success and info messages (polite — announced at the next opportunity). Omit the role for neutral/static messages that don't need to be announced.
 
-Status boxes carry palace's hard shadow (`--p-shadow-lg` in `--p-text`); leave room for it (4px right and below) inside containers that clip.
+Status boxes on the page carry palace's hard shadow (`--p-shadow-lg` in `--p-text`); leave room for it (4px right and below) inside containers that clip. Inside a `.card`, `.card-static`, `dialog` or `.navbar-menu-panel` a status keeps its border and has no shadow (see Shadows).
+
+```html
+<form class="card-static space-md">
+  <div class="status status-error" role="alert">That passkey didn't work. Try again.</div>
+  <!-- fields -->
+</form>
+```
 
 Show/hide with JavaScript:
 ```js

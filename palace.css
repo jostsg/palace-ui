@@ -852,6 +852,10 @@ summary:focus-visible {
   border-color: var(--p-text);
 }
 
+/* Shadows mark boxes that lie on the page: inside a card or another shadowed
+   box a status keeps its border and casts no shadow. */
+:is(.card, .card-static, dialog, .navbar-menu-panel) .status { box-shadow: none; }
+
 
 /* ══════════════════════════════════════════
    NAVBAR
