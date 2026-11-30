@@ -99,8 +99,9 @@ Nine sizes in the same t-shirt names as spacing, in px like the body. Pick the s
 | `--p-leading-tight` | `1.1` | Display headings (`h1`, `.h1-hero`) |
 | `--p-leading` | `1.5` | Text: set on `body` and inherited by every step from 2xs to xl |
 | `--p-leading-prose` | `1.6` | Paragraphs inside boxes (`.card p`, `.danger-zone p`) and `pre` |
+| `--p-leading-loose` | `2` | Running text with a `.tag-sticker` in it (`p`, `li`, `dt`, `dd`, `td`, `label`, `.stat-label`), so the lines above and below clear the sticker |
 
-Some line heights are set by their component rather than the scale: buttons and `.cta` use `1.3`, because their padding is derived from that one line to centre it in the control height; the navbar menu's summary takes the small control height as its line height, and its items use `1.4`; `.stat` uses `1`, a number with no second line.
+Some line heights are set by their component rather than the scale: buttons and `.cta` use `1.3`, because their padding is derived from that one line to centre it in the control height; the navbar menu's summary takes the small control height as its line height, and its items use `1.4`; `.stat` uses `1`, a number with no second line; `.tag-sticker` keeps `--p-leading` in any text.
 
 A size relative to its parent (`em`) is fine where something must scale with the text around it, such as a `kbd` inside a button (`0.85em`). A test fails on any other font size in `palace.css` that is not a `--p-text-*` token.
 
@@ -791,6 +792,13 @@ Filled accent-colored tags with slight rotation for a sticker-board feel. Use in
 ```
 
 Rotation alternates automatically via `nth-child`. Tags pick up `--accent` from their parent card.
+
+A sticker can sit inside wrapping text. It is taller than a line and tilted, so a `p`, `li`, `dt`, `dd`, `td`, `label` or `.stat-label` that holds one takes `--p-leading-loose` (2) and the lines around it clear it; the sticker keeps its own line height (`--p-leading`) and size. Nothing to add in the markup:
+
+```html
+<div class="stat-label"><span class="tag-sticker">Simon</span> wants to go ahead of you. Feeling generous?</div>
+<p class="field-hint">Reminds <span class="tag-sticker">Simon</span> to release the printer if it's no longer needed.</p>
+```
 
 ### Entrance Animation
 

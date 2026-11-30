@@ -77,6 +77,7 @@
   --p-leading-tight: 1.1;  /* display headings, 2xl to 4xl */
   --p-leading: 1.5;        /* text, 2xs to xl: the body's, inherited everywhere */
   --p-leading-prose: 1.6;  /* paragraphs in boxes (cards, the danger zone) and code blocks */
+  --p-leading-loose: 2;    /* running text with a sticker tag in it: the lines clear its border and tilt */
 
   /* ── Spacing ── */
   --p-space-2xs: 2px;
@@ -1387,7 +1388,14 @@ pre {
   background: var(--accent, var(--p-accent-1));
   border: var(--p-border-width) solid var(--p-text);
   transform: rotate(-1.5deg);
+  /* Its own line height, so it is the same size in any text. */
+  line-height: var(--p-leading);
 }
+
+/* A sticker in running text is taller than the line, and tilted: the lines
+   above and below would touch it. Text that holds one takes loose lines. Not
+   in :where(): it must beat the line heights of .card p, .container li. */
+:is(p, li, dt, dd, td, label, .stat-label):has(.tag-sticker) { line-height: var(--p-leading-loose); }
 
 .tag-sticker:nth-child(even) {
   transform: rotate(1deg);
