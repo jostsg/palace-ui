@@ -745,6 +745,15 @@ Oversized number with a small label below. Picks up the card's `--accent` color 
 </div>
 ```
 
+`.stat-plain` sets the number or word in `--p-text` instead of the accent, so the card's primary button is the only thing that leads. The card's `--accent` still colours everything else in it, such as its `.tag-sticker`s:
+
+```html
+<div class="card-static space-sm" style="--accent: var(--p-accent-2)">
+  <div class="stat stat-plain">Printing</div>
+  <div class="stat-label">Claimed by <span class="tag-sticker">Anna</span></div>
+</div>
+```
+
 Group multiple stats in a flex row with `.stat-row`:
 
 ```html

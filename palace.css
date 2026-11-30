@@ -1398,6 +1398,10 @@ pre {
   color: var(--accent, var(--p-accent-1));
 }
 
+/* A plain stat: the number or word in the text colour, not the accent, so a
+   primary button is the only thing on the card that leads. */
+.stat.stat-plain { color: var(--p-text); }
+
 .stat-label {
   font-size: var(--p-text-2xs);
   font-weight: 700;
