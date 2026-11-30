@@ -1274,6 +1274,9 @@ pre {
   letter-spacing: normal;
   line-height: var(--p-leading);
 }
+
+/* ══════════════════════════════════════════
+   DIVIDERS
    ══════════════════════════════════════════ */
 
 .divider {
