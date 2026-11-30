@@ -148,3 +148,21 @@ test('a stat-label in space-md sits 16px below the stat', async () => {
   await page.close();
   assert.equal(b.top - a.bottom, 16);
 });
+
+test('.row-between puts text and a small button at both ends of one centred line, 8px apart', async () => {
+  const page = await render('<div id=r class=row-between style="width:400px"><p id=a>Don\'t need it anymore?</p><button id=b class="btn btn-sm btn-outline">Give up my spot</button></div>');
+  const [r, a, b] = [await box(page, '#r'), await box(page, '#a'), await box(page, '#b')];
+  const gap = await page.$eval('#r', (el) => getComputedStyle(el).columnGap);
+  await page.close();
+  assert.equal(a.left, r.left);
+  assert.equal(b.right, r.right);
+  assert.equal(a.top + a.height / 2, b.top + b.height / 2);
+  assert.equal(gap, '8px');
+});
+
+test('.row-between wraps when narrow, and a gap-* utility on it wins', async () => {
+  const page = await render('<div id=r class="row-between gap-md" style="width:200px"><p id=a>Don\'t need it anymore?</p><button id=b class="btn btn-sm btn-outline">Give up my spot</button></div>');
+  const [a, b] = [await box(page, '#a'), await box(page, '#b')];
+  await page.close();
+  assert.equal(b.top - a.bottom, 16);
+});

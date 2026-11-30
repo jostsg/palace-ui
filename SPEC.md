@@ -122,7 +122,7 @@ Spacing comes from the container, never from the component inside it.
 
 1. **`space-*` between children.** A container spaces its direct children vertically with the owl selector (`> * + *` gets `margin-top`). Use it for any column: paragraphs, fields, cards, sections.
 
-2. **`gap-*` in rows and grids.** A flex or grid container sets its `gap`. Its children get no margin.
+2. **`gap-*` in rows and grids.** A flex or grid container sets its `gap`. Its children get no margin. Rows palace lays out itself (`.control-row`, `.row-between`) have a default gap; on `.row-between` a `gap-*` utility wins.
 
 3. **Margin only for a single exception.** One element that needs more or less space than its container gives it gets its own margin, with a comment saying why.
 
@@ -684,6 +684,17 @@ Dark reveal panel (for secrets, API keys, terminal output). It puts 8px between 
 ```
 
 Available: `2xs` (2px) · `xs` (4px) · `sm` (8px) · `md` (16px) · `lg` (24px) · `xl` (32px) · `2xl` (48px), as `space-md`, `gap-md` and so on.
+
+### Row Between
+
+`.row-between` puts its children on one line at both ends, centred vertically: a line of text on the left, a small button on the right. It wraps when narrow. Its gap is 8px (`--p-space-sm`); a `gap-*` utility on it wins.
+
+```html
+<div class="row-between">
+  <p>Don't need it anymore?</p>
+  <button class="btn btn-sm btn-outline">Give up my spot</button>
+</div>
+```
 
 `.stack-*` is a deprecated alias of `space-*` and will be removed in a later release.
 
