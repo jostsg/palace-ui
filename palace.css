@@ -1185,6 +1185,54 @@ pre {
 
 
 /* ══════════════════════════════════════════
+   DISCLOSURE
+   ══════════════════════════════════════════ */
+
+/* A <details class="disclosure">: the summary is a small uppercase label in
+   the link colour, with a caret before it that turns down when open. Its focus
+   ring is the one every summary has. Padded to a 24px target. The content is
+   spaced from the summary in :where(), so a space-* on the disclosure wins. */
+.disclosure > summary {
+  /* Block-level, so the content's margin starts below it; as wide as its label. */
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  align-items: center;
+  gap: var(--p-space-sm);
+  padding-block: var(--p-space-xs);
+  font-size: var(--p-text-2xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--p-accent-2);
+  list-style: none;
+  cursor: pointer;
+  transition: var(--p-transition);
+  /* Only the colours: the ring must not grow in from nothing. */
+  transition-property: color, outline-color;
+}
+.disclosure > summary::-webkit-details-marker { display: none; }
+.disclosure > summary::before {
+  content: '';
+  border: 4px solid transparent;
+  border-left-color: currentColor;
+  border-right: 0;
+  transition: var(--p-transition);
+  transition-property: transform;
+}
+.disclosure[open] > summary::before { transform: rotate(90deg); }
+.disclosure > summary:hover { color: var(--p-accent-1); }
+
+:where(.disclosure) > * + * { margin-top: var(--p-space-sm); }
+
+/* On the dark panel, purple is too faint: cyan like the panel's border, with
+   the cyan ring the navbar menu's summary has on the dark navbar. */
+.code-reveal .disclosure > summary { color: var(--p-accent-3); }
+.code-reveal .disclosure > summary:hover { color: var(--p-accent-1); }
+.code-reveal .disclosure > summary:focus-visible { outline-color: var(--p-accent-3); }
+
+
+/* ══════════════════════════════════════════
    TAGS & BADGES
    ══════════════════════════════════════════ */
 
