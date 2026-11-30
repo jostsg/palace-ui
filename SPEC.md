@@ -128,7 +128,7 @@ Spacing comes from the container, never from the component inside it.
 
 4. **Padding is the inside of a box**, never the space between things.
 
-5. **Components set no outer margin.** A component styles its inside only: `.card`, `.card-static`, `label`, `.stat-row`, `.page-header` and dialog parts have no margin around them. An outer margin would add to a `gap` or fight a `space-*`. Components that space their own children (`.page-header`, `.code-reveal`, `dialog`, list items in a container) do it with `:where()` rules, so a `space-*` utility on them always wins.
+5. **Components set no outer margin.** A component styles its inside only: `.card`, `.card-static`, `.card-dialog`, `label`, `.stat-row`, `.page-header` and dialog parts have no margin around them. An outer margin would add to a `gap` or fight a `space-*`. Components that space their own children (`.page-header`, `.code-reveal`, `dialog`, list items in a container) do it with `:where()` rules, so a `space-*` utility on them always wins.
 
 6. **Missing values become tokens.** When a value is missing, add it to palace as a token instead of writing a raw number in an app. A raw value is only for a genuine one-off, with a comment saying why.
 
@@ -151,7 +151,7 @@ Shadows mark boxes that lie on the page: a bordered box inside a card or another
 
 Boxes, by component:
 
-- **`lg`:** `.card-static` (`--p-text`, at rest and on hover; it never lifts), `.status` (`--p-text`, on the page only: inside a `.card`, `.card-static`, `dialog` or `.navbar-menu-panel` it has none), `dialog` and `.navbar-menu-panel` (`--p-accent-2`; the panel floats above the page like a dialog), and `.card` on hover (the lift casts its accent; at rest a `.card` is flat, so a list of cards shows the shadow where the pointer is).
+- **`lg`:** `.card-static` (`--p-text`, at rest and on hover; it never lifts), `.status` (`--p-text`, on the page only: inside a `.card`, `.card-static`, `.card-dialog`, `dialog` or `.navbar-menu-panel` it has none), `dialog`, `.card-dialog` and `.navbar-menu-panel` (`--p-accent-2`; the dialog card looks like a dialog, and the panel floats above the page like one), and `.card` on hover (the lift casts its accent; at rest a `.card` is flat, so a list of cards shows the shadow where the pointer is).
 - **Deliberately none:** tables (rules between rows, no outer box), `pre` and `.code-reveal` (they scroll sideways, which would clip a shadow), `.tag-sticker` and other tags (small chips, flat), and the disabled state of any control.
 
 A shadow reaches 4px right and below its box. Leave that room inside a container that clips (`overflow: hidden`, `auto` or `scroll`); palace's own layouts clip nothing a box sits in.
@@ -393,6 +393,23 @@ For cards used as form containers or static content that should not lift on hove
 
 Use `.card-static` instead of `.card` when the card is a container (e.g. auth forms, settings panels) rather than a clickable list item.
 
+### Dialog Card
+
+A static card that looks like a `<dialog>`: the same border and the `--p-shadow-lg` shadow in `--p-accent-2`, at rest and on hover; it never lifts. Use it for a confirmation that is a page of its own ("Pulling rank?" with its two buttons), not a modal. It works alone and needs no `.card-static`; on a `.card-static` it takes over the shadow. It spaces nothing itself (the dialog's rhythm is for `<dialog>`): space its children with `space-*`.
+
+```html
+<div class="card-dialog space-lg">
+  <div class="space-sm">
+    <h2>Pulling rank?</h2>
+    <p>The printer is yours right away. Everyone in line gets notified.</p>
+  </div>
+  <div class="space-sm">
+    <button class="btn btn-lg btn-danger-fill btn-block">Use urgent claim</button>
+    <a class="btn btn-lg btn-outline btn-block" href="/">Not now</a>
+  </div>
+</div>
+```
+
 ### Buttons
 
 Size modifiers compose with any color variant. `.btn` works on `<button>` and on `<a>` alike: a button and a link button of the same size are the same height (44px default, 32px `.btn-sm`, 52px `.btn-lg` and `.cta`, from the control height tokens) and line up side by side. The height is a minimum: a button grows when its label wraps.
@@ -549,7 +566,7 @@ A field with a button inside, at its right end (show/hide a password, paste, cop
 
 Use `role="alert"` for error and warning messages (assertive — interrupts the user). Use `role="status"` for success and info messages (polite — announced at the next opportunity). Omit the role for neutral/static messages that don't need to be announced.
 
-Status boxes on the page carry palace's hard shadow (`--p-shadow-lg` in `--p-text`); leave room for it (4px right and below) inside containers that clip. Inside a `.card`, `.card-static`, `dialog` or `.navbar-menu-panel` a status keeps its border and has no shadow (see Shadows).
+Status boxes on the page carry palace's hard shadow (`--p-shadow-lg` in `--p-text`); leave room for it (4px right and below) inside containers that clip. Inside a `.card`, `.card-static`, `.card-dialog`, `dialog` or `.navbar-menu-panel` a status keeps its border and has no shadow (see Shadows).
 
 ```html
 <form class="card-static space-md">
@@ -797,7 +814,7 @@ Lists inside `.container` or `.container-narrow` are automatically styled with p
 
 ### Dialog
 
-A native `<dialog>` styled as a card: border, purple offset shadow, overlay backdrop. It spaces its own children — its direct children, or children of a direct `<form>` (`<form method="dialog">`): 4px below the heading, 8px after a paragraph, 24px after the subtitle and before the actions. Actions go in a `<menu>`, one `<li>` per button; the buttons share the width equally. A modal dialog stays centred in any container.
+A native `<dialog>` styled as a card: border, purple offset shadow, overlay backdrop. It spaces its own children — its direct children, or children of a direct `<form>` (`<form method="dialog">`): 4px below the heading, 8px after a paragraph, 24px after the subtitle and before the actions. Actions go in a `<menu>`, one `<li>` per button; the buttons share the width equally. A modal dialog stays centred in any container. For a confirmation that is a whole page rather than a modal, use `.card-dialog` (see Dialog Card).
 
 ```html
 <dialog>

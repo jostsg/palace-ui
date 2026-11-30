@@ -62,10 +62,10 @@ test('a card in a gap-md grid is 16px from the next', async () => {
 
 test('components set no outer margin', async () => {
   const page = await render(`
-    <div class="card">a</div><div class="card-static">b</div><label>c</label>
+    <div class="card">a</div><div class="card-static">b</div><div class="card-dialog">b</div><label>c</label>
     <div class="stat-row">d</div>
     <div class="page-header"><h1>t</h1><p class="subtitle">s</p></div>`);
-  for (const sel of ['.card', '.card-static', 'label', '.stat-row']) {
+  for (const sel of ['.card', '.card-static', '.card-dialog', 'label', '.stat-row']) {
     const m = await page.$eval(sel, (el) => {
       const s = getComputedStyle(el);
       return [s.marginTop, s.marginBottom];
