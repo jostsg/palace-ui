@@ -562,6 +562,23 @@
       </div>
     </div>
   </div>
+
+  <div class="space-sm">
+    <h3>Dialog Card (a confirmation as a page)</h3>
+    <p>Looks like a <code>&lt;dialog&gt;</code>: the border and the purple large shadow. Alone or on a <code>.card-static</code>.</p>
+    <div data-source>
+      <div class="card-dialog space-lg">
+        <div class="space-sm">
+          <h2>Pulling rank?</h2>
+          <p>The printer is yours right away. Everyone in line gets notified.</p>
+        </div>
+        <div class="space-sm">
+          <button class="btn btn-lg btn-danger-fill btn-block">Use urgent claim</button>
+          <button class="btn btn-lg btn-outline btn-block">Not now</button>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
 
 <!-- ════════════════════════════════════════ FORMS ════════════════════════════════════════ -->
@@ -797,6 +814,25 @@
       </div>
     </div>
   </div>
+
+  <div class="space-sm">
+    <h3>Disclosure</h3>
+    <p><code>&lt;details class="disclosure"&gt;</code>: a small uppercase summary with a caret; the content 8px below. Cyan inside <code>.code-reveal</code>.</p>
+    <div data-source class="space-md">
+      <details class="disclosure">
+        <summary>Why a passkey?</summary>
+        <p>No password to forget or leak. Your device signs you in.</p>
+      </details>
+      <div class="code-reveal">
+        <p class="eyebrow" style="color: var(--p-accent-3);">Shared account</p>
+        <code>printer@example.com</code>
+        <details class="disclosure">
+          <summary>Show password</summary>
+          <code>correct-horse-battery</code>
+        </details>
+      </div>
+    </div>
+  </div>
 </div>
 
 <!-- ════════════════════════════════════════ TAGS & BADGES ════════════════════════════════════════ -->
@@ -857,6 +893,15 @@
       <span class="tag-sticker" style="--accent: var(--p-accent-1);">Pro Setup</span>
     </div>
   </div>
+
+  <div class="space-sm">
+    <h3>Stickers in running text</h3>
+    <p>Text that holds a sticker takes loose lines (<code>--p-leading-loose</code>), so the lines above and below clear it.</p>
+    <div data-source class="card-static space-sm" style="max-width: 280px; --accent: var(--p-accent-2);">
+      <div class="stat-label"><span class="tag-sticker">Simon</span> wants to go ahead of you. Feeling generous?</div>
+      <p class="field-hint">Reminds <span class="tag-sticker">Simon</span> to release the printer if it's no longer needed. No answer in 1 h and it goes to the next in line.</p>
+    </div>
+  </div>
 </div>
 
 <!-- ════════════════════════════════════════ STATUS ════════════════════════════════════════ -->
@@ -877,6 +922,17 @@
       <div class="status status-warning" role="alert">Your session will expire in 5 minutes</div>
       <div class="status status-info" role="status">New features are available in v0.14.0</div>
       <div class="status">Neutral status message</div>
+    </div>
+  </div>
+
+  <div class="space-sm">
+    <h3>Inside a card</h3>
+    <p>A status inside a card, static card, dialog or the navbar menu panel keeps its border and has no shadow.</p>
+    <div data-source>
+      <div class="card-static space-md">
+        <div class="status status-error" role="alert">That passkey didn't work. Try again.</div>
+        <button class="btn btn-primary btn-block">Sign in</button>
+      </div>
     </div>
   </div>
 </div>
@@ -948,6 +1004,20 @@
     <div data-source>
       <div class="stat" style="--accent: var(--p-accent-2);">1,024</div>
       <div class="stat-label">Total Clicks</div>
+    </div>
+  </div>
+
+  <div class="space-sm">
+    <h3>Plain Stat</h3>
+    <p><code>.stat-plain</code> sets the word in the text colour, so the primary button leads; the card's <code>--accent</code> still colours its stickers.</p>
+    <div data-source>
+      <div class="card-static space-lg" style="--accent: var(--p-accent-2);">
+        <div class="space-sm">
+          <div class="stat stat-plain">Printing</div>
+          <div class="stat-label">Claimed by <span class="tag-sticker">Anna</span></div>
+        </div>
+        <button class="btn btn-lg btn-primary btn-block">Claim next spot</button>
+      </div>
     </div>
   </div>
 </div>
@@ -1140,6 +1210,17 @@
           <div style="background: var(--p-accent-3); height: 20px; width: 20px;"></div>
           <div style="background: var(--p-accent-3); height: 20px; width: 20px;"></div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="space-sm">
+    <h3>Row Between</h3>
+    <p><code>.row-between</code>: text on the left, a small button on the right, centred on one line; wraps when narrow. Gap 8px, or a <code>gap-*</code>.</p>
+    <div data-source class="card-static">
+      <div class="row-between">
+        <p>Don't need it anymore?</p>
+        <button class="btn btn-sm btn-outline">Give up my spot</button>
       </div>
     </div>
   </div>

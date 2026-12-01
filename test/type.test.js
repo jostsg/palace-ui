@@ -40,10 +40,11 @@ test('there is no step below 2xs', () => {
   assert.doesNotMatch(css, /--p-text-3xs/);
 });
 
-test('the line heights are tight 1.1, text 1.5 and prose 1.6', () => {
+test('the line heights are tight 1.1, text 1.5, prose 1.6 and loose 2', () => {
   assert.match(css, /--p-leading-tight:\s*1\.1;/);
   assert.match(css, /--p-leading:\s*1\.5;/);
   assert.match(css, /--p-leading-prose:\s*1\.6;/);
+  assert.match(css, /--p-leading-loose:\s*2;/);
 });
 
 test('components render at their step', async () => {

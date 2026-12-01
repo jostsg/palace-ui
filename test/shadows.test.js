@@ -1,6 +1,9 @@
-import { test } from 'node:test';
+import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { render, close } from './render.js';
+
+after(close);
 
 const css = readFileSync(new URL('../palace.css', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 
@@ -30,4 +33,39 @@ test('.card-static keeps the large text shadow at rest and on hover', () => {
 test('.navbar-menu-panel takes the large accent shadow', () => {
   const rule = css.match(/\.navbar-menu-panel\s*\{([^}]*)\}/)[1];
   assert.match(rule, /box-shadow:\s*var\(--p-shadow-lg\) var\(--p-accent-2\);/);
+});
+
+test('a .status casts its shadow on the page and none inside a card or another shadowed box', async () => {
+  const page = await render(`
+    <div id=page class="status status-info">a</div>
+    <div class=card><div id=card class="status status-error">b</div></div>
+    <div class=card-static><div id=static class="status">c</div></div>
+    <div class=card-dialog><div id=cardDialog class="status">c</div></div>
+    <dialog open><div id=dialog class="status status-success">d</div></dialog>
+    <div class=navbar-menu-panel><div id=menu class="status status-warning">e</div></div>`);
+  const shadows = await page.evaluate(() => Object.fromEntries(
+    [...document.querySelectorAll('.status')].map((el) => [el.id, getComputedStyle(el).boxShadow]),
+  ));
+  await page.close();
+  assert.deepEqual(shadows, { page: 'rgb(10, 10, 10) 4px 4px 0px 0px', card: 'none', static: 'none', cardDialog: 'none', dialog: 'none', menu: 'none' });
+});
+
+test('.card-dialog has the dialog\'s border and shadow, alone and on a .card-static, at rest and on hover', async () => {
+  const page = await render(`
+    <dialog open id=d style="position:static">d</dialog>
+    <div id=alone class=card-dialog>a</div>
+    <div id=both class="card-static card-dialog">b</div>`);
+  const look = (id) => page.$eval('#' + id, (el) => {
+    const cs = getComputedStyle(el);
+    return [cs.borderTopWidth, cs.borderTopStyle, cs.borderTopColor, cs.boxShadow, cs.transform];
+  });
+  const dialog = await look('d');
+  for (const id of ['alone', 'both']) {
+    assert.deepEqual(await look(id), dialog, id);
+    await page.hover('#' + id);
+    await page.evaluate(() => Promise.allSettled(document.getAnimations().map((a) => a.finished)));
+    assert.deepEqual(await look(id), dialog, `${id} on hover`);
+  }
+  await page.close();
+  assert.equal(dialog[3], 'rgb(91, 76, 255) 4px 4px 0px 0px');
 });

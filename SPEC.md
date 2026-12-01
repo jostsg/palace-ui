@@ -79,7 +79,7 @@ Nine sizes in the same t-shirt names as spacing, in px like the body. Pick the s
 
 | Token | Size | Line height | Role |
 |---|---|---|---|
-| `--p-text-2xs` | `11px` | `--p-leading` | Small labels, mostly caps: `label`, `.tag-sm`, `.eyebrow`, `th`, `.stat-label`, `.brand`, `.navbar-brand`, `.btn-sm`, `.badge`, `.tag-sticker`, `kbd`, the navbar menu's summary and group labels |
+| `--p-text-2xs` | `11px` | `--p-leading` | Small labels, mostly caps: `label`, `.tag-sm`, `.eyebrow`, `th`, `.stat-label`, `.brand`, `.navbar-brand`, `.btn-sm`, `.badge`, `.tag-sticker`, `kbd`, the navbar menu's summary and group labels, the `.disclosure` summary |
 | `--p-text-xs` | `12px` | `--p-leading` (`pre`: `--p-leading-prose`) | Meta: `.field-hint`, `.field-error`, `.tag`, `.footer`, `.navbar-user`, `pre` |
 | `--p-text-sm` | `13px` | `--p-leading` (boxed paragraphs: `--p-leading-prose`) | Controls and dense data: buttons, `.input-sm`, `td`, `code`, `.status`, `textarea`, `.empty`, `.danger-zone p`, the navbar menu's items |
 | `--p-text-md` | `14px` | `--p-leading` (`.card p`: `--p-leading-prose`) | Body: `body`, checkbox and radio labels, `h3`, `.subtitle`, list items, `.step p` |
@@ -99,8 +99,9 @@ Nine sizes in the same t-shirt names as spacing, in px like the body. Pick the s
 | `--p-leading-tight` | `1.1` | Display headings (`h1`, `.h1-hero`) |
 | `--p-leading` | `1.5` | Text: set on `body` and inherited by every step from 2xs to xl |
 | `--p-leading-prose` | `1.6` | Paragraphs inside boxes (`.card p`, `.danger-zone p`) and `pre` |
+| `--p-leading-loose` | `2` | Running text with a `.tag-sticker` in it (`p`, `li`, `dt`, `dd`, `td`, `label`, `.stat-label`), so the lines above and below clear the sticker |
 
-Some line heights are set by their component rather than the scale: buttons and `.cta` use `1.3`, because their padding is derived from that one line to centre it in the control height; the navbar menu's summary takes the small control height as its line height, and its items use `1.4`; `.stat` uses `1`, a number with no second line.
+Some line heights are set by their component rather than the scale: buttons and `.cta` use `1.3`, because their padding is derived from that one line to centre it in the control height; the navbar menu's summary takes the small control height as its line height, and its items use `1.4`; `.stat` uses `1`, a number with no second line; `.tag-sticker` keeps `--p-leading` in any text.
 
 A size relative to its parent (`em`) is fine where something must scale with the text around it, such as a `kbd` inside a button (`0.85em`). A test fails on any other font size in `palace.css` that is not a `--p-text-*` token.
 
@@ -122,13 +123,13 @@ Spacing comes from the container, never from the component inside it.
 
 1. **`space-*` between children.** A container spaces its direct children vertically with the owl selector (`> * + *` gets `margin-top`). Use it for any column: paragraphs, fields, cards, sections.
 
-2. **`gap-*` in rows and grids.** A flex or grid container sets its `gap`. Its children get no margin.
+2. **`gap-*` in rows and grids.** A flex or grid container sets its `gap`. Its children get no margin. Rows palace lays out itself (`.control-row`, `.row-between`) have a default gap; on `.row-between` a `gap-*` utility wins.
 
 3. **Margin only for a single exception.** One element that needs more or less space than its container gives it gets its own margin, with a comment saying why.
 
 4. **Padding is the inside of a box**, never the space between things.
 
-5. **Components set no outer margin.** A component styles its inside only: `.card`, `.card-static`, `label`, `.stat-row`, `.page-header` and dialog parts have no margin around them. An outer margin would add to a `gap` or fight a `space-*`. Components that space their own children (`.page-header`, `.code-reveal`, `dialog`, list items in a container) do it with `:where()` rules, so a `space-*` utility on them always wins.
+5. **Components set no outer margin.** A component styles its inside only: `.card`, `.card-static`, `.card-dialog`, `label`, `.stat-row`, `.page-header` and dialog parts have no margin around them. An outer margin would add to a `gap` or fight a `space-*`. Components that space their own children (`.page-header`, `.code-reveal`, `dialog`, list items in a container) do it with `:where()` rules, so a `space-*` utility on them always wins.
 
 6. **Missing values become tokens.** When a value is missing, add it to palace as a token instead of writing a raw number in an app. A raw value is only for a genuine one-off, with a comment saying why.
 
@@ -151,7 +152,7 @@ Shadows mark boxes that lie on the page: a bordered box inside a card or another
 
 Boxes, by component:
 
-- **`lg`:** `.card-static` (`--p-text`, at rest and on hover; it never lifts), `.status` (`--p-text`), `dialog` and `.navbar-menu-panel` (`--p-accent-2`; the panel floats above the page like a dialog), and `.card` on hover (the lift casts its accent; at rest a `.card` is flat, so a list of cards shows the shadow where the pointer is).
+- **`lg`:** `.card-static` (`--p-text`, at rest and on hover; it never lifts), `.status` (`--p-text`, on the page only: inside a `.card`, `.card-static`, `.card-dialog`, `dialog` or `.navbar-menu-panel` it has none), `dialog`, `.card-dialog` and `.navbar-menu-panel` (`--p-accent-2`; the dialog card looks like a dialog, and the panel floats above the page like one), and `.card` on hover (the lift casts its accent; at rest a `.card` is flat, so a list of cards shows the shadow where the pointer is).
 - **Deliberately none:** tables (rules between rows, no outer box), `pre` and `.code-reveal` (they scroll sideways, which would clip a shadow), `.tag-sticker` and other tags (small chips, flat), and the disabled state of any control.
 
 A shadow reaches 4px right and below its box. Leave that room inside a container that clips (`overflow: hidden`, `auto` or `scroll`); palace's own layouts clip nothing a box sits in.
@@ -393,6 +394,23 @@ For cards used as form containers or static content that should not lift on hove
 
 Use `.card-static` instead of `.card` when the card is a container (e.g. auth forms, settings panels) rather than a clickable list item.
 
+### Dialog Card
+
+A static card that looks like a `<dialog>`: the same border and the `--p-shadow-lg` shadow in `--p-accent-2`, at rest and on hover; it never lifts. Use it for a confirmation that is a page of its own ("Pulling rank?" with its two buttons), not a modal. It works alone and needs no `.card-static`; on a `.card-static` it takes over the shadow. It spaces nothing itself (the dialog's rhythm is for `<dialog>`): space its children with `space-*`.
+
+```html
+<div class="card-dialog space-lg">
+  <div class="space-sm">
+    <h2>Pulling rank?</h2>
+    <p>The printer is yours right away. Everyone in line gets notified.</p>
+  </div>
+  <div class="space-sm">
+    <button class="btn btn-lg btn-danger-fill btn-block">Use urgent claim</button>
+    <a class="btn btn-lg btn-outline btn-block" href="/">Not now</a>
+  </div>
+</div>
+```
+
 ### Buttons
 
 Size modifiers compose with any color variant. `.btn` works on `<button>` and on `<a>` alike: a button and a link button of the same size are the same height (44px default, 32px `.btn-sm`, 52px `.btn-lg` and `.cta`, from the control height tokens) and line up side by side. The height is a minimum: a button grows when its label wraps.
@@ -549,7 +567,14 @@ A field with a button inside, at its right end (show/hide a password, paste, cop
 
 Use `role="alert"` for error and warning messages (assertive — interrupts the user). Use `role="status"` for success and info messages (polite — announced at the next opportunity). Omit the role for neutral/static messages that don't need to be announced.
 
-Status boxes carry palace's hard shadow (`--p-shadow-lg` in `--p-text`); leave room for it (4px right and below) inside containers that clip.
+Status boxes on the page carry palace's hard shadow (`--p-shadow-lg` in `--p-text`); leave room for it (4px right and below) inside containers that clip. Inside a `.card`, `.card-static`, `.card-dialog`, `dialog` or `.navbar-menu-panel` a status keeps its border and has no shadow (see Shadows).
+
+```html
+<form class="card-static space-md">
+  <div class="status status-error" role="alert">That passkey didn't work. Try again.</div>
+  <!-- fields -->
+</form>
+```
 
 Show/hide with JavaScript:
 ```js
@@ -600,6 +625,30 @@ Dark reveal panel (for secrets, API keys, terminal output). It puts 8px between 
   <div class="gap-sm" style="display: flex;">
     <button class="btn-secondary">Copy</button>
   </div>
+</div>
+```
+
+### Disclosure
+
+`<details class="disclosure">` hides content behind a summary (show a password, more detail). The summary is a small uppercase label (11px, bold, tracked), as wide as its text, in accent-2 (purple) with a caret before it that turns down when open; it turns pink on hover and has the focus ring every summary has. It is padded to a 24px target. The content sits 8px below the summary, and its children 8px apart (put inline content such as a bare `<code>` in a block, or it gets no space); a `space-*` on the disclosure wins. Use a real `<summary>` and no script.
+
+```html
+<details class="disclosure">
+  <summary>Why a passkey?</summary>
+  <p>No password to forget or leak. Your device signs you in.</p>
+</details>
+```
+
+Inside `.code-reveal` the summary is cyan (accent-3), like the panel's border, with a cyan focus ring, and the panel spaces the disclosure like its other children:
+
+```html
+<div class="code-reveal">
+  <p class="eyebrow" style="color: var(--p-accent-3);">Shared account</p>
+  <code>printer@example.com</code>
+  <details class="disclosure">
+    <summary>Show password</summary>
+    <code>correct-horse-battery</code>
+  </details>
 </div>
 ```
 
@@ -661,6 +710,17 @@ Dark reveal panel (for secrets, API keys, terminal output). It puts 8px between 
 
 Available: `2xs` (2px) · `xs` (4px) · `sm` (8px) · `md` (16px) · `lg` (24px) · `xl` (32px) · `2xl` (48px), as `space-md`, `gap-md` and so on.
 
+### Row Between
+
+`.row-between` puts its children on one line at both ends, centred vertically: a line of text on the left, a small button on the right. It wraps when narrow. Its gap is 8px (`--p-space-sm`); a `gap-*` utility on it wins.
+
+```html
+<div class="row-between">
+  <p>Don't need it anymore?</p>
+  <button class="btn btn-sm btn-outline">Give up my spot</button>
+</div>
+```
+
 `.stack-*` is a deprecated alias of `space-*` and will be removed in a later release.
 
 ### Dividers
@@ -721,6 +781,15 @@ Oversized number with a small label below. Picks up the card's `--accent` color 
 </div>
 ```
 
+`.stat-plain` sets the number or word in `--p-text` instead of the accent, so the card's primary button is the only thing that leads. The card's `--accent` still colours everything else in it, such as its `.tag-sticker`s:
+
+```html
+<div class="card-static space-sm" style="--accent: var(--p-accent-2)">
+  <div class="stat stat-plain">Printing</div>
+  <div class="stat-label">Claimed by <span class="tag-sticker">Anna</span></div>
+</div>
+```
+
 Group multiple stats in a flex row with `.stat-row`:
 
 ```html
@@ -747,6 +816,13 @@ Filled accent-colored tags with slight rotation for a sticker-board feel. Use in
 ```
 
 Rotation alternates automatically via `nth-child`. Tags pick up `--accent` from their parent card.
+
+A sticker can sit inside wrapping text. It is taller than a line and tilted, so a `p`, `li`, `dt`, `dd`, `td`, `label` or `.stat-label` that holds one takes `--p-leading-loose` (2) and the lines around it clear it; the sticker keeps its own line height (`--p-leading`) and size. Nothing to add in the markup:
+
+```html
+<div class="stat-label"><span class="tag-sticker">Simon</span> wants to go ahead of you. Feeling generous?</div>
+<p class="field-hint">Reminds <span class="tag-sticker">Simon</span> to release the printer if it's no longer needed.</p>
+```
 
 ### Entrance Animation
 
@@ -790,7 +866,7 @@ Lists inside `.container` or `.container-narrow` are automatically styled with p
 
 ### Dialog
 
-A native `<dialog>` styled as a card: border, purple offset shadow, overlay backdrop. It spaces its own children — its direct children, or children of a direct `<form>` (`<form method="dialog">`): 4px below the heading, 8px after a paragraph, 24px after the subtitle and before the actions. Actions go in a `<menu>`, one `<li>` per button; the buttons share the width equally. A modal dialog stays centred in any container.
+A native `<dialog>` styled as a card: border, purple offset shadow, overlay backdrop. It spaces its own children — its direct children, or children of a direct `<form>` (`<form method="dialog">`): 4px below the heading, 8px after a paragraph, 24px after the subtitle and before the actions. Actions go in a `<menu>`, one `<li>` per button; the buttons share the width equally. A modal dialog stays centred in any container. For a confirmation that is a whole page rather than a modal, use `.card-dialog` (see Dialog Card).
 
 ```html
 <dialog>
@@ -847,7 +923,7 @@ It is absolutely positioned where the text would have been, with no `top` or `le
 
 Buttons, links, checkboxes, radio buttons and `<summary>` show `:focus-visible` as a `2px` outline in accent-2 (purple), `2px` out. Height belongs to the pointer: focus never lifts a button or gives it a shadow. A focused button under the pointer keeps hover's fill, lift and shadow; its ring closes onto its edge (offset 0) and lifts with it, and the shadow grows by the ring's width so it starts outside the ring. A button inside `.input-action` has its ring on its edge, so it stays inside the field.
 
-Fields keep their own focus style: a field is where you type, so it shows focus (also from a click) with a purple border, shadow and lift; an input with `aria-invalid="true"` shows a red border and shadow. In forced-colors mode, where borders take system colours and shadows are dropped, a focused field takes an outline. The navbar menu's summary keeps its own cyan ring.
+Fields keep their own focus style: a field is where you type, so it shows focus (also from a click) with a purple border, shadow and lift; an input with `aria-invalid="true"` shows a red border and shadow. In forced-colors mode, where borders take system colours and shadows are dropped, a focused field takes an outline. The navbar menu's summary keeps its own cyan ring, and so does a `.disclosure` summary inside `.code-reveal`.
 
 ### Reduced Motion
 

@@ -77,6 +77,7 @@
   --p-leading-tight: 1.1;  /* display headings, 2xl to 4xl */
   --p-leading: 1.5;        /* text, 2xs to xl: the body's, inherited everywhere */
   --p-leading-prose: 1.6;  /* paragraphs in boxes (cards, the danger zone) and code blocks */
+  --p-leading-loose: 2;    /* running text with a sticker tag in it: the lines clear its border and tilt */
 
   /* ── Spacing ── */
   --p-space-2xs: 2px;
@@ -290,6 +291,17 @@ h3, .h3 {
 .gap-lg { gap: var(--p-space-lg); }
 .gap-xl { gap: var(--p-space-xl); }
 .gap-2xl { gap: var(--p-space-2xl); }
+
+/* A row with its children at both ends (a line of text, a small button at the
+   right), centred on one line; it wraps when narrow. The gap is in :where(),
+   so a gap-* utility on the row wins. */
+.row-between {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+}
+:where(.row-between) { gap: var(--p-space-sm); }
 
 /* ── Lists (restore styling inside containers) ── */
 .container ul,
@@ -585,6 +597,20 @@ button:disabled, .btn:disabled, .cta:disabled {
   box-shadow: var(--p-shadow-lg) var(--p-text);
 }
 
+/* Dialog card — a static card in the dialog's look, for a confirmation that is
+   a page of its own, not a modal. Works alone or with .card-static; after it,
+   so its accent shadow wins at rest and on hover. */
+.card-dialog {
+  background: var(--p-surface);
+  border: var(--p-border-width) solid var(--p-text);
+  padding: var(--p-space-lg);
+}
+.card-dialog,
+.card-dialog:hover {
+  transform: none;
+  box-shadow: var(--p-shadow-lg) var(--p-accent-2);
+}
+
 
 /* ══════════════════════════════════════════
    FORMS & INPUTS
@@ -851,6 +877,10 @@ summary:focus-visible {
   color: var(--p-text);
   border-color: var(--p-text);
 }
+
+/* Shadows mark boxes that lie on the page: inside a card or another shadowed
+   box a status keeps its border and casts no shadow. */
+:is(.card, .card-static, .card-dialog, dialog, .navbar-menu-panel) .status { box-shadow: none; }
 
 
 /* ══════════════════════════════════════════
@@ -1155,6 +1185,54 @@ pre {
 
 
 /* ══════════════════════════════════════════
+   DISCLOSURE
+   ══════════════════════════════════════════ */
+
+/* A <details class="disclosure">: the summary is a small uppercase label in
+   the link colour, with a caret before it that turns down when open. Its focus
+   ring is the one every summary has. Padded to a 24px target. The content is
+   spaced from the summary in :where(), so a space-* on the disclosure wins. */
+.disclosure > summary {
+  /* Block-level, so the content's margin starts below it; as wide as its label. */
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  align-items: center;
+  gap: var(--p-space-sm);
+  padding-block: var(--p-space-xs);
+  font-size: var(--p-text-2xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--p-accent-2);
+  list-style: none;
+  cursor: pointer;
+  transition: var(--p-transition);
+  /* Only the colours: the ring must not grow in from nothing. */
+  transition-property: color, outline-color;
+}
+.disclosure > summary::-webkit-details-marker { display: none; }
+.disclosure > summary::before {
+  content: '';
+  border: 4px solid transparent;
+  border-left-color: currentColor;
+  border-right: 0;
+  transition: var(--p-transition);
+  transition-property: transform;
+}
+.disclosure[open] > summary::before { transform: rotate(90deg); }
+.disclosure > summary:hover { color: var(--p-accent-1); }
+
+:where(.disclosure) > * + * { margin-top: var(--p-space-sm); }
+
+/* On the dark panel, purple is too faint: cyan like the panel's border, with
+   the cyan ring the navbar menu's summary has on the dark navbar. */
+.code-reveal .disclosure > summary { color: var(--p-accent-3); }
+.code-reveal .disclosure > summary:hover { color: var(--p-accent-1); }
+.code-reveal .disclosure > summary:focus-visible { outline-color: var(--p-accent-3); }
+
+
+/* ══════════════════════════════════════════
    TAGS & BADGES
    ══════════════════════════════════════════ */
 
@@ -1196,6 +1274,9 @@ pre {
   letter-spacing: normal;
   line-height: var(--p-leading);
 }
+
+/* ══════════════════════════════════════════
+   DIVIDERS
    ══════════════════════════════════════════ */
 
 .divider {
@@ -1358,7 +1439,14 @@ pre {
   background: var(--accent, var(--p-accent-1));
   border: var(--p-border-width) solid var(--p-text);
   transform: rotate(-1.5deg);
+  /* Its own line height, so it is the same size in any text. */
+  line-height: var(--p-leading);
 }
+
+/* A sticker in running text is taller than the line, and tilted: the lines
+   above and below would touch it. Text that holds one takes loose lines. Not
+   in :where(): it must beat the line heights of .card p, .container li. */
+:is(p, li, dt, dd, td, label, .stat-label):has(.tag-sticker) { line-height: var(--p-leading-loose); }
 
 .tag-sticker:nth-child(even) {
   transform: rotate(1deg);
@@ -1379,6 +1467,10 @@ pre {
   line-height: 1;
   color: var(--accent, var(--p-accent-1));
 }
+
+/* A plain stat: the number or word in the text colour, not the accent, so a
+   primary button is the only thing on the card that leads. */
+.stat.stat-plain { color: var(--p-text); }
 
 .stat-label {
   font-size: var(--p-text-2xs);
