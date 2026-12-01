@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.18.0](https://github.com/jostsg/palace-ui/compare/v0.17.1...v0.18.0) (2026-12-01)
+
+
+### Features
+
+* row-between, card-dialog, stat-plain, disclosure; fix status shadow in cards, sticker line height, dropped .divider ([#47](https://github.com/jostsg/palace-ui/issues/47)) ([972a64f](https://github.com/jostsg/palace-ui/commit/972a64f8c5775c8688b99aee64e37e52d3c90b41))
+
 ## [0.17.1](https://github.com/jostsg/palace-ui/compare/v0.17.0...v0.17.1) (2026-11-19)
 
 
