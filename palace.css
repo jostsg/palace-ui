@@ -143,6 +143,12 @@
    positioned where it would have been, so inside a scrolling container that is
    not positioned it still widens the page: give that container
    position: relative. */
+/* Show on one side of the 480px breakpoint only, e.g. navbar entries that
+   move into the menu on a phone: .hide-narrow in the navbar, the same entry
+   with .hide-wide in the menu panel. */
+@media (max-width: 480px) { .hide-narrow { display: none !important; } }
+@media (min-width: 481px) { .hide-wide { display: none !important; } }
+
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -972,6 +978,21 @@ summary:focus-visible {
   border-color: var(--p-accent-1);
 }
 
+/* The one call to action in a navbar keeps its pink fill (other navbar
+   buttons stay quiet). Hover: pink outline, like the quiet ones. */
+.navbar .btn-primary,
+.navbar-light .btn-primary {
+  color: var(--p-text-on-fill);
+  background: var(--p-accent-1);
+  border-color: var(--p-accent-1);
+}
+.navbar .btn-primary:hover,
+.navbar-light .btn-primary:hover {
+  color: var(--p-accent-1);
+  background: none;
+  border-color: var(--p-accent-1);
+}
+
 
 /* Navbar menu: a <details> whose summary looks like .navbar-user and opens a
    panel in the dialog card language. Works without JavaScript; a script may
@@ -1016,6 +1037,28 @@ summary:focus-visible {
 .navbar-menu > summary:hover,
 .navbar-menu[open] > summary { color: var(--p-accent-1); border-color: var(--p-accent-1); }
 .navbar-menu > summary:focus-visible { outline: 2px solid var(--p-accent-3); outline-offset: 2px; }
+/* Something to check: a square pink dot in the summary's corner (inside it,
+   the summary clips), and after the item that needs attention. Say it in
+   text too, e.g. a .visually-hidden "(1 to do)". */
+.navbar-menu-attention > summary::before {
+  content: '';
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 6px;
+  height: 6px;
+  background: var(--p-accent-1);
+}
+.navbar-menu-panel .navbar-menu-attention::after {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  /* The one gap between an item's text and its dot. */
+  margin-left: var(--p-space-sm);
+  vertical-align: middle;
+  background: var(--p-accent-1);
+}
 
 /* Right-aligned under the summary: a navbar menu sits at the navbar's right. */
 .navbar-menu-panel {

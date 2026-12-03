@@ -239,6 +239,26 @@ Group items with `.navbar-menu-group`: a thin rule above, like the one before si
 
 `.visually-hidden` hides text visually and keeps it for screen readers (see Visually Hidden).
 
+The navbar's one call to action is a `.btn-primary`: it keeps its pink fill there, while other navbar buttons stay quiet. Entries that should sit in the navbar on a wide screen and in the menu on a phone get `.hide-narrow` in the navbar and appear again, with `.hide-wide`, in the menu panel (the 480px breakpoint). When the user has something to check, `.navbar-menu-attention` on the `<details>` puts a square pink dot in the summary's corner, and on a panel item a dot after its text. Say it in text too (a `.visually-hidden` "(1 to do)" in the summary).
+
+```html
+<nav class="navbar navbar-light">
+  <a href="/" class="navbar-brand">App Name</a>
+  <div class="navbar-right">
+    <a class="btn btn-sm btn-outline hide-narrow" href="/help">Help</a>
+    <a class="btn btn-sm btn-primary hide-narrow" href="/passkey">Add a passkey</a>
+    <details class="navbar-menu navbar-menu-attention">
+      <summary><span class="visually-hidden">Account (1 to do): </span>Username</summary>
+      <div class="navbar-menu-panel">
+        <a class="hide-wide navbar-menu-attention" href="/passkey">Add a passkey</a>
+        <a class="hide-wide" href="/help">Help</a>
+        <a href="/account">Account</a>
+      </div>
+    </details>
+  </div>
+</nav>
+```
+
 With an icon beside the brand name (`.navbar-brand` uses `inline-flex` layout with `gap: 10px`; images/SVGs are auto-sized to 24×24):
 
 ```html
