@@ -143,6 +143,12 @@
    positioned where it would have been, so inside a scrolling container that is
    not positioned it still widens the page: give that container
    position: relative. */
+/* Show on one side of the 480px breakpoint only, e.g. navbar entries that
+   move into the menu on a phone: .hide-narrow in the navbar, the same entry
+   with .hide-wide in the menu panel. */
+@media (max-width: 480px) { .hide-narrow { display: none !important; } }
+@media (min-width: 481px) { .hide-wide { display: none !important; } }
+
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -972,6 +978,21 @@ summary:focus-visible {
   border-color: var(--p-accent-1);
 }
 
+/* The one call to action in a navbar keeps its pink fill (other navbar
+   buttons stay quiet). Hover: pink outline, like the quiet ones. */
+.navbar .btn-primary,
+.navbar-light .btn-primary {
+  color: var(--p-text-on-fill);
+  background: var(--p-accent-1);
+  border-color: var(--p-accent-1);
+}
+.navbar .btn-primary:hover,
+.navbar-light .btn-primary:hover {
+  color: var(--p-accent-1);
+  background: none;
+  border-color: var(--p-accent-1);
+}
+
 
 /* Navbar menu: a <details> whose summary looks like .navbar-user and opens a
    panel in the dialog card language. Works without JavaScript; a script may
@@ -1016,6 +1037,32 @@ summary:focus-visible {
 .navbar-menu > summary:hover,
 .navbar-menu[open] > summary { color: var(--p-accent-1); border-color: var(--p-accent-1); }
 .navbar-menu > summary:focus-visible { outline: 2px solid var(--p-accent-3); outline-offset: 2px; }
+/* Something to check: mark the item with .navbar-menu-attention. It gets a
+   square pink dot after its text, and the menu holding it a dot in the
+   summary's corner (inside it: the summary clips). A .hide-wide item is not
+   in the menu on a wide screen, so the menu shows no dot there. */
+.navbar-menu:has(.navbar-menu-attention) > summary::before {
+  content: '';
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 6px;
+  height: 6px;
+  background: var(--p-accent-1);
+}
+@media (min-width: 481px) {
+  .navbar-menu:not(:has(.navbar-menu-attention:not(.hide-wide))) > summary::before { content: none; }
+}
+.navbar-menu-panel .navbar-menu-attention::after {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  /* The one gap between an item's text and its dot. */
+  margin-left: var(--p-space-sm);
+  vertical-align: middle;
+  background: var(--p-accent-1);
+}
 
 /* Right-aligned under the summary: a navbar menu sits at the navbar's right. */
 .navbar-menu-panel {
@@ -1455,6 +1502,91 @@ pre {
 .tag-sticker:nth-child(3n) {
   transform: rotate(-2deg);
 }
+
+/* A sticker as a headline ("You're next"): display type, more room. */
+.tag-sticker-lg {
+  font-size: var(--p-text-3xl);
+  padding: var(--p-space-sm) var(--p-space-md);
+  letter-spacing: 1px;
+}
+
+
+/* ══════════════════════════════════════════
+   ACTION STACK
+   ══════════════════════════════════════════ */
+
+/* A few ways forward, fused into one block. Each .action-item is the button:
+   a colour tile (an icon), a label, a line on what happens, an arrow. Hover
+   fills the row with its colour (--c) and turns the tile white.
+   .action-danger (red) and .action-quiet (cyan) are light fills: dark text. */
+.action-stack {
+  display: grid;
+  background: var(--p-surface);
+  border: var(--p-border-width) solid var(--p-text);
+  box-shadow: var(--p-shadow-lg) var(--p-accent-2);
+}
+:where(.action-stack > form) { margin: 0; }
+.action-item {
+  --c: var(--p-accent-2);
+  --on-c: var(--p-text-on-fill);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  column-gap: var(--p-space-md);
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  padding: var(--p-space-sm) var(--p-space-md);
+  border: 0;
+  background: none;
+  color: var(--p-text);
+  font-family: var(--p-font);
+  font-size: var(--p-text-sm);
+  text-align: left;
+  text-transform: none;
+  letter-spacing: normal;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.1s, color 0.1s;
+}
+/* After .action-item, whose border reset would otherwise remove it. */
+.action-stack > * + * { border-top: var(--p-border-width) solid var(--p-text); }
+.action-item strong {
+  display: block;
+  font-size: var(--p-text-xs);
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.action-item small {
+  display: block;
+  font-size: var(--p-text-2xs);
+  color: var(--p-text-secondary);
+  text-transform: none;
+}
+.action-item::after { content: '→'; font-weight: 700; font-size: var(--p-text-lg); }
+.action-tile {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: var(--tile, var(--c));
+  border: var(--p-border-width) solid var(--p-text);
+  font-size: var(--p-text-lg);
+  line-height: 1;
+}
+.action-item:hover,
+.action-item:focus-visible { background: var(--c); color: var(--on-c); transform: none; box-shadow: none; }
+.action-item:hover small,
+.action-item:focus-visible small { color: var(--on-c); }
+.action-item:hover .action-tile,
+.action-item:focus-visible .action-tile { background: var(--p-surface); }
+.action-item:focus-visible { outline: 2px solid var(--p-text); outline-offset: -4px; }
+.action-danger { --c: var(--p-error); --on-c: var(--p-text); }
+.action-quiet { --c: var(--p-accent-3); --on-c: var(--p-text); }
 
 
 /* ══════════════════════════════════════════

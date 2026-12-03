@@ -239,6 +239,26 @@ Group items with `.navbar-menu-group`: a thin rule above, like the one before si
 
 `.visually-hidden` hides text visually and keeps it for screen readers (see Visually Hidden).
 
+The navbar's one call to action is a `.btn-primary`: it keeps its pink fill there, while other navbar buttons stay quiet. Entries that should sit in the navbar on a wide screen and in the menu on a phone get `.hide-narrow` in the navbar and appear again, with `.hide-wide`, in the menu panel (the 480px breakpoint). When the user has something to check, mark that panel item with `.navbar-menu-attention`: it gets a square pink dot after its text, and the menu a dot in its summary's corner, but only while the item is actually in the menu (a `.hide-wide` item on a wide screen is not, because its call to action sits in the navbar).
+
+```html
+<nav class="navbar navbar-light">
+  <a href="/" class="navbar-brand">App Name</a>
+  <div class="navbar-right">
+    <a class="btn btn-sm btn-outline hide-narrow" href="/help">Help</a>
+    <a class="btn btn-sm btn-primary hide-narrow" href="/passkey">Add a passkey</a>
+    <details class="navbar-menu">
+      <summary><span class="visually-hidden">Account: </span>Username</summary>
+      <div class="navbar-menu-panel">
+        <a class="hide-wide navbar-menu-attention" href="/passkey">Add a passkey</a>
+        <a class="hide-wide" href="/help">Help</a>
+        <a href="/account">Account</a>
+      </div>
+    </details>
+  </div>
+</nav>
+```
+
 With an icon beside the brand name (`.navbar-brand` uses `inline-flex` layout with `gap: 10px`; images/SVGs are auto-sized to 24×24):
 
 ```html
@@ -822,6 +842,30 @@ A sticker can sit inside wrapping text. It is taller than a line and tilted, so 
 ```html
 <div class="stat-label"><span class="tag-sticker">Simon</span> wants to go ahead of you. Feeling generous?</div>
 <p class="field-hint">Reminds <span class="tag-sticker">Simon</span> to release the printer if it's no longer needed.</p>
+```
+
+A sticker can also be a headline: `.tag-sticker-lg` sets it in display type (`--p-text-3xl`) with more room. Use it for the one status that should jump out ("You're next"), not for names.
+
+```html
+<div class="tag-sticker tag-sticker-lg">You're next</div>
+```
+
+### Action Stack
+
+A few ways forward from one state, fused into one block with a hard purple shadow. Each `.action-item` is the button: a 36px `.action-tile` (an icon), a label, a line on what happens, an arrow. Order them by how likely they are; the drastic one last. Hover (and keyboard focus) fills the row with its colour and turns the tile white. Items are purple; `.action-danger` red and `.action-quiet` cyan, both with dark text when filled. `--tile` overrides a tile's colour (e.g. a white tile behind a red icon). A form action is a `button.action-item` in its `form`; it loses the button look.
+
+```html
+<div class="action-stack">
+  <form method="post" action="/poke"><button type="submit" class="action-item">
+    <span class="action-tile">🫵</span><span><strong>Poke Simon</strong><small>An hour to answer, or it's yours.</small></span>
+  </button></form>
+  <a class="action-item action-danger" href="/urgent" style="--tile: var(--p-surface)">
+    <span class="action-tile">🏎️</span><span><strong>Urgent claim</strong><small>Take it now. 1 left this month.</small></span>
+  </a>
+  <a class="action-item action-quiet" href="/give-up">
+    <span class="action-tile">…</span><span><strong>Give up my spot</strong><small>Out of the line. Asks first.</small></span>
+  </a>
+</div>
 ```
 
 ### Entrance Animation
