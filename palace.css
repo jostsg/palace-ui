@@ -1503,6 +1503,91 @@ pre {
   transform: rotate(-2deg);
 }
 
+/* A sticker as a headline ("You're next"): display type, more room. */
+.tag-sticker-lg {
+  font-size: var(--p-text-3xl);
+  padding: var(--p-space-sm) var(--p-space-md);
+  letter-spacing: 1px;
+}
+
+
+/* ══════════════════════════════════════════
+   ACTION STACK
+   ══════════════════════════════════════════ */
+
+/* A few ways forward, fused into one block. Each .action-item is the button:
+   a colour tile (an icon), a label, a line on what happens, an arrow. Hover
+   fills the row with its colour (--c) and turns the tile white.
+   .action-danger (red) and .action-quiet (cyan) are light fills: dark text. */
+.action-stack {
+  display: grid;
+  background: var(--p-surface);
+  border: var(--p-border-width) solid var(--p-text);
+  box-shadow: var(--p-shadow-lg) var(--p-accent-2);
+}
+:where(.action-stack > form) { margin: 0; }
+.action-item {
+  --c: var(--p-accent-2);
+  --on-c: var(--p-text-on-fill);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  column-gap: var(--p-space-md);
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  padding: var(--p-space-sm) var(--p-space-md);
+  border: 0;
+  background: none;
+  color: var(--p-text);
+  font-family: var(--p-font);
+  font-size: var(--p-text-sm);
+  text-align: left;
+  text-transform: none;
+  letter-spacing: normal;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.1s, color 0.1s;
+}
+/* After .action-item, whose border reset would otherwise remove it. */
+.action-stack > * + * { border-top: var(--p-border-width) solid var(--p-text); }
+.action-item strong {
+  display: block;
+  font-size: var(--p-text-xs);
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.action-item small {
+  display: block;
+  font-size: var(--p-text-2xs);
+  color: var(--p-text-secondary);
+  text-transform: none;
+}
+.action-item::after { content: '→'; font-weight: 700; font-size: var(--p-text-lg); }
+.action-tile {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: var(--tile, var(--c));
+  border: var(--p-border-width) solid var(--p-text);
+  font-size: var(--p-text-lg);
+  line-height: 1;
+}
+.action-item:hover,
+.action-item:focus-visible { background: var(--c); color: var(--on-c); transform: none; box-shadow: none; }
+.action-item:hover small,
+.action-item:focus-visible small { color: var(--on-c); }
+.action-item:hover .action-tile,
+.action-item:focus-visible .action-tile { background: var(--p-surface); }
+.action-item:focus-visible { outline: 2px solid var(--p-text); outline-offset: -4px; }
+.action-danger { --c: var(--p-error); --on-c: var(--p-text); }
+.action-quiet { --c: var(--p-accent-3); --on-c: var(--p-text); }
+
 
 /* ══════════════════════════════════════════
    STAT CALLOUTS

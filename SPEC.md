@@ -844,6 +844,30 @@ A sticker can sit inside wrapping text. It is taller than a line and tilted, so 
 <p class="field-hint">Reminds <span class="tag-sticker">Simon</span> to release the printer if it's no longer needed.</p>
 ```
 
+A sticker can also be a headline: `.tag-sticker-lg` sets it in display type (`--p-text-3xl`) with more room. Use it for the one status that should jump out ("You're next"), not for names.
+
+```html
+<div class="tag-sticker tag-sticker-lg">You're next</div>
+```
+
+### Action Stack
+
+A few ways forward from one state, fused into one block with a hard purple shadow. Each `.action-item` is the button: a 36px `.action-tile` (an icon), a label, a line on what happens, an arrow. Order them by how likely they are; the drastic one last. Hover (and keyboard focus) fills the row with its colour and turns the tile white. Items are purple; `.action-danger` red and `.action-quiet` cyan, both with dark text when filled. `--tile` overrides a tile's colour (e.g. a white tile behind a red icon). A form action is a `button.action-item` in its `form`; it loses the button look.
+
+```html
+<div class="action-stack">
+  <form method="post" action="/poke"><button type="submit" class="action-item">
+    <span class="action-tile">🫵</span><span><strong>Poke Simon</strong><small>An hour to answer, or it's yours.</small></span>
+  </button></form>
+  <a class="action-item action-danger" href="/urgent" style="--tile: var(--p-surface)">
+    <span class="action-tile">🏎️</span><span><strong>Urgent claim</strong><small>Take it now. 1 left this month.</small></span>
+  </a>
+  <a class="action-item action-quiet" href="/give-up">
+    <span class="action-tile">…</span><span><strong>Give up my spot</strong><small>Out of the line. Asks first.</small></span>
+  </a>
+</div>
+```
+
 ### Entrance Animation
 
 Fade-up entrance for staggered card lists. Apply `.fade-up` and set `animation-delay` per element.
