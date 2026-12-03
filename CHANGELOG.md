@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.19.0](https://github.com/jostsg/palace-ui/compare/v0.18.0...v0.19.0) (2026-12-03)
+
+
+### Features
+
+* navbar CTA, hide-narrow/hide-wide, menu attention dot, tag-sticker-lg, action-stack ([#49](https://github.com/jostsg/palace-ui/issues/49)) ([f021861](https://github.com/jostsg/palace-ui/commit/f021861e529010f7243e18628ba42b1f0a69ade7))
+
 ## [0.18.0](https://github.com/jostsg/palace-ui/compare/v0.17.1...v0.18.0) (2026-12-01)
 
 
