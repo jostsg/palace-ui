@@ -53,3 +53,11 @@ test('the current item (aria-current) is the pink row with white text', async ()
   assert.equal(await css(page, '#meline', 'color'), white);
   assert.equal(await css(page, '#me', 'color', '::before'), white);
 });
+
+test('in a ranked item the line sits under the name, beside the number; items are not indented', async () => {
+  const page = await render(`<div class="container"><ol class="ranked-list" id=list><li id=item><strong id=n>Mara</strong><small id=l>Waiting since 15:05</small></li></ol></div>`);
+  const [n, l, item, list] = await Promise.all(['#n', '#l', '#item', '#list'].map((s) => page.$eval(s, (el) => el.getBoundingClientRect().toJSON())));
+  assert.equal(Math.round(l.left), Math.round(n.left), 'the line starts where the name does');
+  assert.ok(l.top >= n.bottom - 1, 'below the name');
+  assert.equal(Math.round(item.left), Math.round(list.left) + 2, 'no indent inside the 2px border');
+});

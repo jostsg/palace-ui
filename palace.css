@@ -1622,7 +1622,8 @@ pre {
 .feature-row small { color: var(--p-text-on-fill); }
 .ranked-list small { color: var(--p-text-secondary); }
 :where(.ranked-list) { margin: 0; }
-.ranked-list {
+/* ol.ranked-list: beats .container ol, which restores padding and numbers in containers. */
+ol.ranked-list {
   display: grid;
   padding: 0;
   list-style: none;
@@ -1633,13 +1634,17 @@ pre {
 .ranked-list > li {
   display: grid;
   grid-template-columns: 36px 1fr;
+  margin: 0;
   align-items: center;
   column-gap: var(--p-space-md);
   padding: var(--p-space-sm) var(--p-space-md);
   counter-increment: rank;
 }
 .ranked-list > li + li { border-top: var(--p-border-thin) solid var(--p-border); }
+/* The number spans the name and its line, which stack in the second column. */
+.ranked-list > li > * { grid-column: 2; }
 .ranked-list > li::before {
+  grid-row: 1 / span 2;
   content: counter(rank);
   text-align: center;
   font-size: var(--p-text-xl);
