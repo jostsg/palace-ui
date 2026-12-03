@@ -868,6 +868,22 @@ A few ways forward from one state, fused into one block with a hard purple shado
 </div>
 ```
 
+### Feature Row and Ranked List
+
+Information, not choices: the counterpart to the Action Stack. Nothing here is a button, so there is no coloured shadow, no hover and no tile around an icon. `.feature-row` is the one thing that stands above a list (who has it): purple, white text, a cyan `.eyebrow`, an optional `.feature-icon` with no box. `.ranked-list` is an `<ol>` that numbers itself in big faint numbers, rows split by thin rules; `aria-current` on an item marks "you" in pink.
+
+```html
+<div class="feature-row">
+  <span class="feature-icon"><svg width="44" height="44">…</svg></span>
+  <div><p class="eyebrow">Claimed</p><strong>Simon</strong><small>Since 14:17</small></div>
+</div>
+<ol class="ranked-list">
+  <li><strong>Mara</strong><small>Waiting since 15:05</small></li>
+  <li aria-current="true"><strong>You</strong><small>Waiting since 16:43</small></li>
+  <li><strong>Ben</strong><small>Waiting since 16:50</small></li>
+</ol>
+```
+
 ### Entrance Animation
 
 Fade-up entrance for staggered card lists. Apply `.fade-up` and set `animation-delay` per element.

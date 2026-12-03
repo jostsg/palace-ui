@@ -1590,6 +1590,68 @@ pre {
 
 
 /* ══════════════════════════════════════════
+   FEATURE ROW & RANKED LIST
+   ══════════════════════════════════════════ */
+
+/* Information, not choices: the counterpart to .action-stack. Nothing here is
+   a button, so there is no coloured shadow, no hover and no tile.
+   .feature-row: the one thing that stands above a list (who has it).
+   .ranked-list: an <ol> that numbers itself; aria-current marks "you". */
+.feature-row {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: var(--p-space-md);
+  padding: var(--p-space-sm) var(--p-space-md);
+  background: var(--p-accent-2);
+  color: var(--p-text-on-fill);
+  border: var(--p-border-width) solid var(--p-text);
+}
+.feature-row .eyebrow { color: var(--p-accent-3); }
+.feature-icon { display: grid; place-items: center; background: none; border: 0; shape-rendering: crispEdges; }
+.feature-row strong,
+.ranked-list strong {
+  display: block;
+  font-size: var(--p-text-xs);
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.feature-row small,
+.ranked-list small { display: block; font-size: var(--p-text-2xs); }
+.feature-row small { color: var(--p-text-on-fill); }
+.ranked-list small { color: var(--p-text-secondary); }
+:where(.ranked-list) { margin: 0; }
+.ranked-list {
+  display: grid;
+  padding: 0;
+  list-style: none;
+  counter-reset: rank;
+  background: var(--p-surface);
+  border: var(--p-border-width) solid var(--p-text);
+}
+.ranked-list > li {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  align-items: center;
+  column-gap: var(--p-space-md);
+  padding: var(--p-space-sm) var(--p-space-md);
+  counter-increment: rank;
+}
+.ranked-list > li + li { border-top: var(--p-border-thin) solid var(--p-border); }
+.ranked-list > li::before {
+  content: counter(rank);
+  text-align: center;
+  font-size: var(--p-text-xl);
+  font-weight: 700;
+  color: var(--p-text-faint);
+}
+.ranked-list > li[aria-current] { background: var(--p-accent-1); color: var(--p-text-on-fill); }
+.ranked-list > li[aria-current] small,
+.ranked-list > li[aria-current]::before { color: var(--p-text-on-fill); }
+
+
+/* ══════════════════════════════════════════
    STAT CALLOUTS
    ══════════════════════════════════════════ */
 
