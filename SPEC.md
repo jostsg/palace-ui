@@ -239,7 +239,7 @@ Group items with `.navbar-menu-group`: a thin rule above, like the one before si
 
 `.visually-hidden` hides text visually and keeps it for screen readers (see Visually Hidden).
 
-The navbar's one call to action is a `.btn-primary`: it keeps its pink fill there, while other navbar buttons stay quiet. Entries that should sit in the navbar on a wide screen and in the menu on a phone get `.hide-narrow` in the navbar and appear again, with `.hide-wide`, in the menu panel (the 480px breakpoint). When the user has something to check, `.navbar-menu-attention` on the `<details>` puts a square pink dot in the summary's corner, and on a panel item a dot after its text. Say it in text too (a `.visually-hidden` "(1 to do)" in the summary).
+The navbar's one call to action is a `.btn-primary`: it keeps its pink fill there, while other navbar buttons stay quiet. Entries that should sit in the navbar on a wide screen and in the menu on a phone get `.hide-narrow` in the navbar and appear again, with `.hide-wide`, in the menu panel (the 480px breakpoint). When the user has something to check, mark that panel item with `.navbar-menu-attention`: it gets a square pink dot after its text, and the menu a dot in its summary's corner, but only while the item is actually in the menu (a `.hide-wide` item on a wide screen is not, because its call to action sits in the navbar).
 
 ```html
 <nav class="navbar navbar-light">
@@ -247,8 +247,8 @@ The navbar's one call to action is a `.btn-primary`: it keeps its pink fill ther
   <div class="navbar-right">
     <a class="btn btn-sm btn-outline hide-narrow" href="/help">Help</a>
     <a class="btn btn-sm btn-primary hide-narrow" href="/passkey">Add a passkey</a>
-    <details class="navbar-menu navbar-menu-attention">
-      <summary><span class="visually-hidden">Account (1 to do): </span>Username</summary>
+    <details class="navbar-menu">
+      <summary><span class="visually-hidden">Account: </span>Username</summary>
       <div class="navbar-menu-panel">
         <a class="hide-wide navbar-menu-attention" href="/passkey">Add a passkey</a>
         <a class="hide-wide" href="/help">Help</a>

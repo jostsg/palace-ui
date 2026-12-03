@@ -10,7 +10,7 @@ const nav = (light = '') => `<nav class="navbar ${light}">
   <div class="navbar-right">
     <a id=help class="btn btn-sm btn-outline hide-narrow" href="/help">How it works</a>
     <a id=cta class="btn btn-sm btn-primary hide-narrow" href="/passkey">Add a passkey</a>
-    <details class="navbar-menu navbar-menu-attention" id=menu open>
+    <details class="navbar-menu" id=menu open>
       <summary id=s><span class="visually-hidden">Account: </span>Lea</summary>
       <div class="navbar-menu-panel">
         <a id=item class="hide-wide navbar-menu-attention" href="/passkey">Add a passkey</a>
@@ -41,7 +41,7 @@ test('a primary button in the navbar keeps its pink fill, dark or light navbar; 
   }
 });
 
-test('.navbar-menu-attention puts a square pink dot on the summary and on the item that needs attention', async () => {
+test('a .navbar-menu-attention item gets a square pink dot, and so does the menu that holds it', async () => {
   const page = await render(nav('navbar-light'), { width: 480 });
   for (const [sel, pseudo] of [['#s', '::before'], ['#item', '::after']]) {
     const dot = await page.$eval(sel, (el, p) => {
@@ -54,4 +54,14 @@ test('.navbar-menu-attention puts a square pink dot on the summary and on the it
     assert.equal(dot.r, '0px', `${sel} no radius`);
   }
   assert.equal(await page.$eval('#plain', (el) => getComputedStyle(el, '::after').content), 'none', 'only the marked item');
+});
+
+test('no dot on the menu while the marked item is hidden (.hide-wide on a wide screen): the call to action sits in the navbar then', async () => {
+  const page = await render(nav('navbar-light'), { width: 800 });
+  assert.equal(await page.$eval('#s', (el) => getComputedStyle(el, '::before').content), 'none');
+});
+
+test('no marked item, no dot', async () => {
+  const page = await render(nav().replace('hide-wide navbar-menu-attention', 'hide-wide'), { width: 480 });
+  assert.equal(await page.$eval('#s', (el) => getComputedStyle(el, '::before').content), 'none');
 });

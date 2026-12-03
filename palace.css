@@ -1037,10 +1037,11 @@ summary:focus-visible {
 .navbar-menu > summary:hover,
 .navbar-menu[open] > summary { color: var(--p-accent-1); border-color: var(--p-accent-1); }
 .navbar-menu > summary:focus-visible { outline: 2px solid var(--p-accent-3); outline-offset: 2px; }
-/* Something to check: a square pink dot in the summary's corner (inside it,
-   the summary clips), and after the item that needs attention. Say it in
-   text too, e.g. a .visually-hidden "(1 to do)". */
-.navbar-menu-attention > summary::before {
+/* Something to check: mark the item with .navbar-menu-attention. It gets a
+   square pink dot after its text, and the menu holding it a dot in the
+   summary's corner (inside it: the summary clips). A .hide-wide item is not
+   in the menu on a wide screen, so the menu shows no dot there. */
+.navbar-menu:has(.navbar-menu-attention) > summary::before {
   content: '';
   position: absolute;
   top: 3px;
@@ -1048,6 +1049,9 @@ summary:focus-visible {
   width: 6px;
   height: 6px;
   background: var(--p-accent-1);
+}
+@media (min-width: 481px) {
+  .navbar-menu:not(:has(.navbar-menu-attention:not(.hide-wide))) > summary::before { content: none; }
 }
 .navbar-menu-panel .navbar-menu-attention::after {
   content: '';
