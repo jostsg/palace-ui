@@ -992,6 +992,19 @@ summary:focus-visible {
   background: none;
   border-color: var(--p-accent-1);
 }
+/* The second rank (e.g. a reminder beside the page's pink action) keeps its purple. */
+.navbar .btn-secondary,
+.navbar-light .btn-secondary {
+  color: var(--p-text-on-fill);
+  background: var(--p-accent-2);
+  border-color: var(--p-accent-2);
+}
+.navbar .btn-secondary:hover,
+.navbar-light .btn-secondary:hover {
+  color: var(--p-accent-2);
+  background: none;
+  border-color: var(--p-accent-2);
+}
 
 
 /* Navbar menu: a <details> whose summary looks like .navbar-user and opens a

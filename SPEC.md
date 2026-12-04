@@ -239,7 +239,7 @@ Group items with `.navbar-menu-group`: a thin rule above, like the one before si
 
 `.visually-hidden` hides text visually and keeps it for screen readers (see Visually Hidden).
 
-The navbar's one call to action is a `.btn-primary`: it keeps its pink fill there, while other navbar buttons stay quiet. Entries that should sit in the navbar on a wide screen and in the menu on a phone get `.hide-narrow` in the navbar and appear again, with `.hide-wide`, in the menu panel (the 480px breakpoint). When the user has something to check, mark that panel item with `.navbar-menu-attention`: it gets a square pink dot after its text, and the menu a dot in its summary's corner, but only while the item is actually in the menu (a `.hide-wide` item on a wide screen is not, because its call to action sits in the navbar).
+The navbar's one call to action is a `.btn-primary`: it keeps its pink fill there, while other navbar buttons stay quiet. A `.btn-secondary` keeps its purple fill too: use it for a reminder that should be seen but not compete with the page's pink main action. Entries that should sit in the navbar on a wide screen and in the menu on a phone get `.hide-narrow` in the navbar and appear again, with `.hide-wide`, in the menu panel (the 480px breakpoint). When the user has something to check, mark that panel item with `.navbar-menu-attention`: it gets a square pink dot after its text, and the menu a dot in its summary's corner, but only while the item is actually in the menu (a `.hide-wide` item on a wide screen is not, because its call to action sits in the navbar).
 
 ```html
 <nav class="navbar navbar-light">
