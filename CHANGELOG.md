@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.20.0](https://github.com/jostsg/palace-ui/compare/v0.19.0...v0.20.0) (2026-12-04)
+
+
+### Features
+
+* feature-row, ranked-list; navbar btn-secondary keeps its fill ([#51](https://github.com/jostsg/palace-ui/issues/51)) ([a4b0c5b](https://github.com/jostsg/palace-ui/commit/a4b0c5be6d8b0831814bb29df796a0adcf80c651))
+
 ## [0.19.0](https://github.com/jostsg/palace-ui/compare/v0.18.0...v0.19.0) (2026-12-03)
 
 
