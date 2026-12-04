@@ -65,3 +65,12 @@ test('no marked item, no dot', async () => {
   const page = await render(nav().replace('hide-wide navbar-menu-attention', 'hide-wide'), { width: 480 });
   assert.equal(await page.$eval('#s', (el) => getComputedStyle(el, '::before').content), 'none');
 });
+
+test('a secondary (purple) button in the navbar keeps its fill too: the second rank, beside the pink main action', async () => {
+  const purple = 'rgb(91, 76, 255)';
+  for (const light of ['', 'navbar-light']) {
+    const page = await render(`<nav class="navbar ${light}"><div class="navbar-right"><a id=sec class="btn btn-sm btn-secondary" href="#">Add a passkey</a></div></nav>`, { width: 800 });
+    const sec = await page.$eval('#sec', (el) => [getComputedStyle(el).backgroundColor, getComputedStyle(el).borderTopColor]);
+    assert.deepEqual(sec, [purple, purple], light || 'dark');
+  }
+});

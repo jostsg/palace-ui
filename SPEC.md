@@ -239,7 +239,7 @@ Group items with `.navbar-menu-group`: a thin rule above, like the one before si
 
 `.visually-hidden` hides text visually and keeps it for screen readers (see Visually Hidden).
 
-The navbar's one call to action is a `.btn-primary`: it keeps its pink fill there, while other navbar buttons stay quiet. Entries that should sit in the navbar on a wide screen and in the menu on a phone get `.hide-narrow` in the navbar and appear again, with `.hide-wide`, in the menu panel (the 480px breakpoint). When the user has something to check, mark that panel item with `.navbar-menu-attention`: it gets a square pink dot after its text, and the menu a dot in its summary's corner, but only while the item is actually in the menu (a `.hide-wide` item on a wide screen is not, because its call to action sits in the navbar).
+The navbar's one call to action is a `.btn-primary`: it keeps its pink fill there, while other navbar buttons stay quiet. A `.btn-secondary` keeps its purple fill too: use it for a reminder that should be seen but not compete with the page's pink main action. Entries that should sit in the navbar on a wide screen and in the menu on a phone get `.hide-narrow` in the navbar and appear again, with `.hide-wide`, in the menu panel (the 480px breakpoint). When the user has something to check, mark that panel item with `.navbar-menu-attention`: it gets a square pink dot after its text, and the menu a dot in its summary's corner, but only while the item is actually in the menu (a `.hide-wide` item on a wide screen is not, because its call to action sits in the navbar).
 
 ```html
 <nav class="navbar navbar-light">
@@ -866,6 +866,22 @@ A few ways forward from one state, fused into one block with a hard purple shado
     <span class="action-tile">…</span><span><strong>Give up my spot</strong><small>Out of the line. Asks first.</small></span>
   </a>
 </div>
+```
+
+### Feature Row and Ranked List
+
+Information, not choices: the counterpart to the Action Stack. Nothing here is a button, so there is no coloured shadow, no hover and no tile around an icon. `.feature-row` is the one thing that stands above a list (who has it): purple, white text, a cyan `.eyebrow`, an optional `.feature-icon` with no box. `.ranked-list` is an `<ol>` that numbers itself in big faint numbers, rows split by thin rules; `aria-current` on an item marks "you" in pink.
+
+```html
+<div class="feature-row">
+  <span class="feature-icon"><svg width="44" height="44">…</svg></span>
+  <div><p class="eyebrow">Claimed</p><strong>Simon</strong><small>Since 14:17</small></div>
+</div>
+<ol class="ranked-list">
+  <li><strong>Mara</strong><small>Waiting since 15:05</small></li>
+  <li aria-current="true"><strong>You</strong><small>Waiting since 16:43</small></li>
+  <li><strong>Ben</strong><small>Waiting since 16:50</small></li>
+</ol>
 ```
 
 ### Entrance Animation
