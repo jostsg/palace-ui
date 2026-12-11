@@ -392,7 +392,7 @@
   <div class="space-xs">
     <p class="eyebrow" style="color: var(--p-accent-1);">Tokens</p>
     <h2 id="shadows">Shadows</h2>
-    <p class="subtitle">Hard shadows only. Zero blur, always. Keys take xs, small chips sm, controls md, boxes and cards lg.</p>
+    <p class="subtitle">Hard shadows only. Zero blur, always. Keys take xs, small chips sm, controls md, boxes and cards lg, the name badge xl.</p>
   </div>
 
   <div class="space-sm">
@@ -416,6 +416,11 @@
         <div style="width: 100px; height: 100px; background: var(--p-surface); border: 2px solid var(--p-text); box-shadow: var(--p-shadow-lg) var(--p-accent-3);"></div>
         <div class="stat-label">--p-shadow-lg</div>
         <code style="font-size: var(--p-text-2xs);">4px 4px 0</code>
+      </div>
+      <div class="gap-sm" style="display: grid; justify-items: center;">
+        <div style="width: 100px; height: 100px; background: var(--p-surface); border: 2px solid var(--p-text); box-shadow: var(--p-shadow-xl) var(--p-accent-2);"></div>
+        <div class="stat-label">--p-shadow-xl</div>
+        <code style="font-size: var(--p-text-2xs);">6px 6px 0</code>
       </div>
     </div>
   </div>
@@ -1355,6 +1360,44 @@
           <li><strong>Ben</strong><small>Waiting since 16:50</small></li>
         </ol>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════ ENTRANCE PATTERNS ════════════════════════════════════════ -->
+
+<hr class="gradient-stripe">
+
+<div class="container space-lg">
+  <div class="space-xs">
+    <p class="eyebrow" style="color: var(--p-accent-2);">Entrance</p>
+    <h2 id="entrance">Status Line, Name Badge, Bubbles, Footnote, Step Cards</h2>
+    <p class="subtitle">Getting in at a glance: what is going on, who you are, how it works.</p>
+  </div>
+  <div class="space-sm">
+    <div data-source>
+      <section class="card-static space-lg" style="max-width: 480px;">
+        <div class="status-line"><span class="status-dot" style="--dot: var(--p-accent-1)"></span><span class="status-text"><strong><span class="status-name">Simon</span> claimed it</strong> · at 13:05 · 2 waiting</span></div>
+        <div class="bubble-stage" style="min-height: 140px;">
+          <svg width="88" height="88" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><rect x="2" y="2" width="12" height="12" fill="#0a0a0a"/><rect x="4" y="4" width="8" height="6" fill="#e6e2ff"/><rect x="5" y="11" width="6" height="1" fill="#ff2d9b"/></svg>
+          <p class="speech-bubble" style="--bubble: var(--p-accent-3); top: 12px; left: 0; --tilt: -4deg">Free? Go go go!</p>
+          <p class="speech-bubble speech-bubble-right" style="--bubble: var(--p-accent-1); --on-bubble: #fff; top: 64px; right: 0; --tilt: 3deg">Mine. Back off.</p>
+        </div>
+        <label class="name-badge">
+          <span class="name-badge-hello">Hello</span>
+          <span class="name-badge-sub">my name is</span>
+          <input type="text" name="name" placeholder="your name" required maxlength="40" autocomplete="given-name">
+        </label>
+        <button class="btn btn-primary" style="width: 100%;">Join</button>
+        <p class="footnote"><span class="footnote-icon" aria-hidden="true">🔔</span>We'll ping you when it's your turn.</p>
+      </section>
+    </div>
+    <div data-source>
+      <ol class="step-cards" style="max-width: 480px;">
+        <li><span class="step-card-num">1</span><div><strong>Scan</strong><small>the QR code on the printer</small></div></li>
+        <li><span class="step-card-num">2</span><div><strong>Join</strong><small>with just your name</small></div></li>
+        <li><span class="step-card-num">3</span><div><strong>Claim</strong><small>the printer, or a spot</small></div></li>
+      </ol>
     </div>
   </div>
 </div>

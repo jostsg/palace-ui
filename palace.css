@@ -101,6 +101,7 @@
   /* ── Borders ── */
   --p-border-width: 2px;
   --p-border-thin: 1px;
+  --p-border-thick: 3px;  /* stickers that stand on their own: the name badge, speech bubbles, step cards */
   --p-radius: 0;
 
   /* ── Shadows (offsets only — combine with color) ── */
@@ -108,6 +109,7 @@
   --p-shadow-sm: 2px 2px 0;
   --p-shadow-md: 3px 3px 0;
   --p-shadow-lg: 4px 4px 0;
+  --p-shadow-xl: 6px 6px 0;  /* the one big sticker on a page: the name badge */
 
   /* ── Transitions ── */
   --p-transition: all 0.1s;
@@ -308,6 +310,9 @@ h3, .h3 {
   align-items: center;
 }
 :where(.row-between) { gap: var(--p-space-sm); }
+
+/* Right-aligned text: a quiet line at the end of a form ("Been here before? Sign in"). */
+.text-right { text-align: right; }
 
 /* ── Lists (restore styling inside containers) ── */
 .container ul,
@@ -1668,6 +1673,245 @@ ol.ranked-list {
 .ranked-list > li[aria-current] { background: var(--p-accent-1); color: var(--p-text-on-fill); }
 .ranked-list > li[aria-current] small,
 .ranked-list > li[aria-current]::before { color: var(--p-text-on-fill); }
+
+
+/* ══════════════════════════════════════════
+   STATUS LINE
+   ══════════════════════════════════════════ */
+
+/* A slim line at the very top of a card: a coloured square (--dot) and one
+   line of text, cut with an ellipsis. Margin: the one exception, it cancels
+   the card's padding so the line sits flush with the card's top and sides. */
+.status-line {
+  display: flex;
+  align-items: center;
+  gap: var(--p-space-sm);
+  margin: calc(-1 * var(--p-space-lg)) calc(-1 * var(--p-space-lg)) 0;
+  padding: var(--p-space-sm) var(--p-space-lg);
+  background: var(--p-surface);
+  border-bottom: var(--p-border-width) solid var(--p-text);
+}
+.status-dot {
+  flex-shrink: 0;
+  box-sizing: border-box;
+  width: 10px;
+  height: 10px;
+  background: var(--dot, var(--p-text));
+  border: var(--p-border-width) solid var(--p-text);
+}
+/* One line. Only the name (.status-name) is cut with an ellipsis; the rest
+   ("claimed it · at 13:05 · 2 waiting") keeps its width. Without a name the
+   strong is what gets cut. Flex drops the spaces where the text meets the
+   strong and the name, so each gives back one word space as a margin. */
+.status-text {
+  display: flex;
+  align-items: baseline;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: var(--p-text-xs);
+}
+.status-text strong {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-inline-end: 0.25em;
+  font-size: var(--p-text-2xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.status-text strong:has(> .status-name) { display: flex; align-items: baseline; overflow: visible; }
+.status-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-inline-end: 0.25em;
+}
+
+
+/* ══════════════════════════════════════════
+   NAME BADGE
+   ══════════════════════════════════════════ */
+
+/* A "HELLO my name is" sticker: a <label> wrapping its input, so the band's
+   text names the field. Selectors on the input carry the label's class and
+   come after the input rules, so they win over input[type="text"]. */
+.name-badge {
+  display: grid;
+  background: var(--p-surface);
+  border: var(--p-border-thick) solid var(--p-text);
+  box-shadow: var(--p-shadow-xl) var(--p-accent-2);
+  transform: rotate(-1.5deg);
+  padding-bottom: var(--p-space-lg);
+  text-align: center;
+  color: var(--p-text);
+}
+.name-badge-hello,
+.name-badge-sub {
+  display: block;
+  background: var(--p-accent-2);
+  color: var(--p-text-on-fill);
+  text-align: center;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.name-badge-hello {
+  padding-top: var(--p-space-sm);
+  font-size: var(--p-text-4xl);
+  letter-spacing: 2px;
+  line-height: var(--p-leading-tight);
+}
+.name-badge-sub {
+  /* Overlaps "Hello" by a hairline: two tilted fills would show a seam. */
+  margin-top: calc(-1 * var(--p-border-thin));
+  padding-top: var(--p-border-thin);
+  padding-bottom: var(--p-space-sm);
+  font-size: var(--p-text-2xs);
+  letter-spacing: 1.5px;
+}
+.name-badge > input {
+  justify-self: center;
+  width: calc(100% - 2 * var(--p-space-lg));
+  height: auto;
+  padding: var(--p-space-xs) 0;
+  border: 0;
+  border-bottom: var(--p-border-thick) dashed var(--p-text);
+  background: transparent;
+  box-shadow: none;
+  font-size: var(--p-text-2xl);
+  font-weight: 700;
+  text-align: center;
+  color: var(--p-text);
+}
+/* The badge spaces its own field, in :where() so utilities win. */
+:where(.name-badge > input) { margin-top: var(--p-space-lg); }
+.name-badge > input:focus {
+  border-color: var(--p-accent-1);
+  box-shadow: none;
+  transform: none;
+  outline: var(--p-border-width) solid var(--p-accent-2);
+  outline-offset: 2px;
+}
+
+
+/* ══════════════════════════════════════════
+   SPEECH BUBBLES
+   ══════════════════════════════════════════ */
+
+/* Bubbles placed around a picture. The stage centres the picture; each bubble
+   is placed with top/right/bottom/left, coloured with --bubble/--on-bubble
+   and tilted with --tilt. p.speech-bubble beats .card p. */
+.bubble-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.speech-bubble,
+p.speech-bubble {
+  position: absolute;
+  margin: 0;
+  padding: var(--p-space-xs) var(--p-space-sm);
+  background: var(--bubble, var(--p-surface));
+  color: var(--on-bubble, var(--p-text));
+  border: var(--p-border-thick) solid var(--p-text);
+  box-shadow: var(--p-shadow-md) var(--p-text);
+  font-size: var(--p-text-sm);
+  font-weight: 700;
+  line-height: var(--p-leading);
+  white-space: nowrap;
+  transform: rotate(var(--tilt, 0deg));
+}
+/* The tail: a black triangle under the bottom border, pointing down. */
+.speech-bubble::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: var(--p-space-md);
+  border-style: solid;
+  border-width: 10px var(--p-space-sm) 0;
+  border-color: var(--p-text) transparent transparent;
+}
+.speech-bubble-right::after {
+  left: auto;
+  right: var(--p-space-md);
+}
+
+
+/* ══════════════════════════════════════════
+   FOOTNOTE
+   ══════════════════════════════════════════ */
+
+/* The small grey line at the bottom of a card, with a symbol. In a space-*
+   stack it stands further off (xl) from the buttons above it.
+   p.footnote beats .card p. */
+.footnote,
+p.footnote {
+  display: flex;
+  align-items: baseline;
+  gap: var(--p-space-sm);
+  font-size: var(--p-text-xs);
+  line-height: var(--p-leading);
+  color: var(--p-text-muted);
+}
+.footnote-icon { flex-shrink: 0; }
+:is(.space-2xs, .space-xs, .space-sm, .space-md, .space-lg, .space-xl, .space-2xl,
+    .stack-xs, .stack-sm, .stack-md, .stack-lg, .stack-xl, .stack-2xl) > * + .footnote {
+  margin-top: var(--p-space-xl);
+}
+
+
+/* ══════════════════════════════════════════
+   STEP CARDS
+   ══════════════════════════════════════════ */
+
+/* Numbered steps as tilted sticker cards: the 1st casts black, the 2nd purple,
+   the 3rd cyan (and so on, in threes). ol.step-cards beats .container ol. */
+:where(.step-cards) { margin: 0; }
+ol.step-cards {
+  display: grid;
+  gap: var(--p-space-sm);
+  padding: 0;
+  list-style: none;
+}
+.step-cards > li {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  align-items: center;
+  column-gap: var(--p-space-sm);
+  margin: 0;
+  padding: var(--p-space-sm) var(--p-space-md) var(--p-space-sm) 0;
+  background: var(--p-surface);
+  border: var(--p-border-thick) solid var(--p-text);
+  box-shadow: var(--p-shadow-lg) var(--p-text);
+}
+.step-cards > li:nth-child(3n+2) {
+  transform: rotate(-1deg);
+  box-shadow: var(--p-shadow-lg) var(--p-accent-2);
+}
+.step-cards > li:nth-child(3n) {
+  transform: rotate(0.8deg);
+  box-shadow: var(--p-shadow-lg) var(--p-accent-3);
+}
+.step-card-num {
+  font-size: var(--p-text-2xl);
+  font-weight: 700;
+  line-height: var(--p-leading-tight);
+  text-align: center;
+}
+.step-cards strong {
+  display: block;
+  font-size: var(--p-text-sm);
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.step-cards small {
+  display: block;
+  font-size: var(--p-text-xs);
+  color: var(--p-text-secondary);
+}
 
 
 /* ══════════════════════════════════════════
