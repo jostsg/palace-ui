@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.22.0](https://github.com/jostsg/palace-ui/compare/v0.21.0...v0.22.0) (2026-12-11)
+
+
+### Features
+
+* status line, name badge, speech bubbles, footnote, step cards, text-right ([#55](https://github.com/jostsg/palace-ui/issues/55)) ([b30483a](https://github.com/jostsg/palace-ui/commit/b30483a388362632b8765fee756ac854ebe05062))
+
 ## [0.21.0](https://github.com/jostsg/palace-ui/compare/v0.20.0...v0.21.0) (2026-12-11)
 
 
