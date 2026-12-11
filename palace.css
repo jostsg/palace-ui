@@ -1699,18 +1699,35 @@ ol.ranked-list {
   background: var(--dot, var(--p-text));
   border: var(--p-border-width) solid var(--p-text);
 }
+/* One line. Only the name (.status-name) is cut with an ellipsis; the rest
+   ("claimed it · at 13:05 · 2 waiting") keeps its width. Without a name the
+   strong is what gets cut. Flex drops the spaces where the text meets the
+   strong and the name, so each gives back one word space as a margin. */
 .status-text {
+  display: flex;
+  align-items: baseline;
   min-width: 0;
   overflow: hidden;
   white-space: nowrap;
-  text-overflow: ellipsis;
   font-size: var(--p-text-xs);
 }
 .status-text strong {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-inline-end: 0.25em;
   font-size: var(--p-text-2xs);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 1px;
+}
+.status-text strong:has(> .status-name) { display: flex; align-items: baseline; overflow: visible; }
+.status-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-inline-end: 0.25em;
 }
 
 

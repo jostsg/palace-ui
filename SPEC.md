@@ -896,13 +896,17 @@ Information, not choices: the counterpart to the Action Stack. Nothing here is a
 
 ### Status Line
 
-A slim line flush with the top and sides of a card, its first child: a square dot and one line of text, cut with an ellipsis when it runs long. White, with a 2px black rule below. It cancels the card's `--p-space-lg` padding (`.card-static`, `.card-dialog`), so use it on those. The dot takes its colour from `--dot` (default `--p-text`); a `<strong>` in the text is small tracked caps.
+A slim line flush with the top and sides of a card, its first child: a square dot and one line of text. White, with a 2px black rule below. It cancels the card's `--p-space-lg` padding (`.card-static`, `.card-dialog`), so use it on those. The dot takes its colour from `--dot` (default `--p-text`); a `<strong>` in the text is small tracked caps.
+
+When it runs long, only the name is cut: wrap it in `.status-name` and it alone shrinks to an ellipsis, while the rest ("claimed it · at 13:05 · 2 waiting") always stays visible. Without a `.status-name` the `<strong>` is what gets cut. The text is a flex row, which drops the spaces at the edges of the `<strong>` and the name; each gives one word space back, so write the spaces as usual.
 
 ```html
 <section class="card-static space-lg">
-  <div class="status-line"><span class="status-dot" style="--dot: var(--p-accent-1)"></span><span class="status-text"><strong>Simon claimed it</strong> · at 13:05 · 2 waiting</span></div>
+  <div class="status-line"><span class="status-dot" style="--dot: var(--p-accent-1)"></span><span class="status-text"><strong><span class="status-name">Maximilian-Alexander von Hohenberg</span> claimed it</strong> · at 13:05 · 2 waiting</span></div>
   …
 </section>
+
+<div class="status-line"><span class="status-dot" style="--dot: var(--p-accent-3)"></span><span class="status-text"><strong>Free right now</strong> · nobody waiting</span></div>
 ```
 
 ### Name Badge

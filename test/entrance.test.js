@@ -46,10 +46,9 @@ test('.status-dot: a 10px square in --dot with a black border that never shrinks
   await page.close();
 });
 
-test('.status-text is one line cut with an ellipsis; its strong is small tracked caps', async () => {
+test('.status-text is one line, clipped at the line\'s end; its strong is small tracked caps', async () => {
   const page = await render(`<div class="card-static" style="width:300px"><div class="status-line" id=line><span class="status-dot"></span><span class="status-text" id=text><strong id=strong>Simon claimed it</strong> · at 13:05 · ${'2 waiting '.repeat(20)}</span></div></div>`);
   assert.equal(await css(page, '#text', 'whiteSpace'), 'nowrap');
-  assert.equal(await css(page, '#text', 'textOverflow'), 'ellipsis');
   assert.equal(await css(page, '#text', 'overflow'), 'hidden');
   assert.equal(await css(page, '#text', 'fontSize'), '12px');
   const [line, text] = [await box(page, '#line'), await box(page, '#text')];
@@ -58,6 +57,54 @@ test('.status-text is one line cut with an ellipsis; its strong is small tracked
   assert.equal(await css(page, '#strong', 'fontSize'), '11px');
   assert.notEqual(await css(page, '#strong', 'letterSpacing'), 'normal');
   await page.close();
+});
+
+test('.status-name: only the name is cut; "claimed it · at 13:05 · 2 waiting" stays fully visible', async () => {
+  const page = await render(`<div class="card-static" style="width:300px"><div class="status-line" id=line><span class="status-dot"></span><span class="status-text" id=text><strong id=strong><span class="status-name" id=name>Maximilian-Alexander von Hohenberg</span> claimed it</strong> · at 13:05 · 2 waiting</span></div></div>`);
+  const m = await page.evaluate(() => {
+    const text = document.getElementById('text');
+    const strong = document.getElementById('strong');
+    const name = document.getElementById('name');
+    const rect = (node, from = 0) => { const r = document.createRange(); r.setStart(node, from); r.setEnd(node, node.length); return r.getBoundingClientRect(); };
+    const tail = rect(text.lastChild);
+    const claimed = rect(strong.lastChild, 1);
+    const dot = rect(text.lastChild, 1);
+    return {
+      overflow: name.scrollWidth > name.clientWidth,
+      textRight: text.getBoundingClientRect().right,
+      tailRight: tail.right,
+      claimedLeft: claimed.left,
+      nameRight: name.getBoundingClientRect().right,
+      dotLeft: dot.left,
+      strongRight: strong.getBoundingClientRect().right,
+      lines: Math.round(text.getBoundingClientRect().height),
+    };
+  });
+  assert.ok(m.overflow, 'the name is cut');
+  assert.ok(m.tailRight <= m.textRight + 0.5, `" · 2 waiting" ends inside the line (${m.tailRight} <= ${m.textRight})`);
+  assert.ok(m.claimedLeft - m.nameRight >= 2, 'a space between the name and "claimed it"');
+  assert.ok(m.dotLeft - m.strongRight >= 2, 'a space between the strong and " · at"');
+  assert.equal(await css(page, '#name', 'textOverflow'), 'ellipsis');
+  assert.equal(await css(page, '#name', 'whiteSpace'), 'nowrap');
+  await page.close();
+});
+
+test('.status-text without a .status-name still stays on one line, its strong intact when it fits', async () => {
+  const page = await render(`<div class="card-static" style="width:300px"><div class="status-line"><span class="status-dot"></span><span class="status-text" id=text><strong id=strong>Free right now</strong> · nobody waiting</span></div></div>`);
+  const m = await page.evaluate(() => {
+    const text = document.getElementById('text');
+    const strong = document.getElementById('strong');
+    const r = document.createRange(); r.setStart(text.lastChild, 1); r.setEnd(text.lastChild, text.lastChild.length);
+    return { cut: strong.scrollWidth > strong.clientWidth, dotLeft: r.getBoundingClientRect().left, strongRight: strong.getBoundingClientRect().right, height: text.getBoundingClientRect().height };
+  });
+  assert.equal(m.cut, false);
+  assert.ok(m.dotLeft - m.strongRight >= 2, 'a space after the strong');
+  assert.ok(m.height < 24, 'one line');
+  await page.close();
+  const narrow = await render(`<div class="card-static" style="width:200px"><div class="status-line"><span class="status-dot"></span><span class="status-text"><strong id=strong>Free right now, nobody on it at all</strong> · 0 waiting</span></div></div>`);
+  assert.ok(await narrow.$eval('#strong', (el) => el.scrollWidth > el.clientWidth), 'a long strong is cut');
+  assert.equal(await css(narrow, '#strong', 'textOverflow'), 'ellipsis');
+  await narrow.close();
 });
 
 const badge = `<p style="padding:40px"><label class="name-badge" id=badge>
