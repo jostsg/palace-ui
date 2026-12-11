@@ -61,3 +61,13 @@ test('in a ranked item the line sits under the name, beside the number; items ar
   assert.ok(l.top >= n.bottom - 1, 'below the name');
   assert.equal(Math.round(item.left), Math.round(list.left) + 2, 'no indent inside the 2px border');
 });
+
+test('.feature-row takes its colours from --row and --on-row (cyan with dark text for "free"); purple by default', async () => {
+  const page = await render(`<div class="card-static space-md" style="width:420px">
+    <div class="feature-row" id=free style="--row: var(--p-accent-3); --on-row: var(--p-text)"><span class="feature-icon"><svg width="44" height="44"></svg></span><div><strong id=who>You?</strong><small id=line>Nobody on it, nobody waiting.</small></div></div>
+  </div>`);
+  assert.equal(await css(page, '#free', 'backgroundColor'), 'rgb(0, 229, 255)');
+  assert.equal(await css(page, '#who', 'color'), 'rgb(10, 10, 10)');
+  assert.equal(await css(page, '#line', 'color'), 'rgb(10, 10, 10)');
+  await page.close();
+});
