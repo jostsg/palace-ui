@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.21.0](https://github.com/jostsg/palace-ui/compare/v0.20.0...v0.21.0) (2026-12-11)
+
+
+### Features
+
+* feature-row takes its colours from --row and --on-row ([#53](https://github.com/jostsg/palace-ui/issues/53)) ([f7476f4](https://github.com/jostsg/palace-ui/commit/f7476f487c8d46e39c08d92155ffbeb9860039a6))
+
 ## [0.20.0](https://github.com/jostsg/palace-ui/compare/v0.19.0...v0.20.0) (2026-12-04)
 
 
