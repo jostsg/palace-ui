@@ -870,7 +870,7 @@ A few ways forward from one state, fused into one block with a hard purple shado
 
 ### Feature Row and Ranked List
 
-Information, not choices: the counterpart to the Action Stack. Nothing here is a button, so there is no coloured shadow, no hover and no tile around an icon. `.feature-row` is the one thing that stands above a list (who has it): purple, white text, a cyan `.eyebrow`, an optional `.feature-icon` with no box. `.ranked-list` is an `<ol>` that numbers itself in big faint numbers, rows split by thin rules; `aria-current` on an item marks "you" in pink.
+Information, not choices: the counterpart to the Action Stack. Nothing here is a button, so there is no coloured shadow, no hover and no tile around an icon. `.feature-row` is the one thing that stands above a list (who has it): purple, white text, a cyan `.eyebrow`, an optional `.feature-icon` with no box. Recolour it with `--row` and `--on-row` (e.g. `style="--row: var(--p-accent-3); --on-row: var(--p-text)"` for a cyan "free" row with dark text). `.ranked-list` is an `<ol>` that numbers itself in big faint numbers, rows split by thin rules; `aria-current` on an item marks "you" in pink.
 
 ```html
 <div class="feature-row">

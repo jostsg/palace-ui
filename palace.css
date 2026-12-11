@@ -1616,8 +1616,9 @@ pre {
   align-items: center;
   column-gap: var(--p-space-md);
   padding: var(--p-space-sm) var(--p-space-md);
-  background: var(--p-accent-2);
-  color: var(--p-text-on-fill);
+  /* --row / --on-row recolour it, e.g. cyan with dark text for "free". */
+  background: var(--row, var(--p-accent-2));
+  color: var(--on-row, var(--p-text-on-fill));
   border: var(--p-border-width) solid var(--p-text);
 }
 .feature-row .eyebrow { color: var(--p-accent-3); }
@@ -1632,7 +1633,7 @@ pre {
 }
 .feature-row small,
 .ranked-list small { display: block; font-size: var(--p-text-2xs); }
-.feature-row small { color: var(--p-text-on-fill); }
+.feature-row small { color: var(--on-row, var(--p-text-on-fill)); }
 .ranked-list small { color: var(--p-text-secondary); }
 :where(.ranked-list) { margin: 0; }
 /* ol.ranked-list: beats .container ol, which restores padding and numbers in containers. */
