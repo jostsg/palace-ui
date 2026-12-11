@@ -149,13 +149,15 @@ Shadows mark boxes that lie on the page: a bordered box inside a card or another
 | `--p-shadow-sm` | Small chips |
 | `--p-shadow-md` | Controls: button hover, field focus |
 | `--p-shadow-lg` | Boxes and cards: status boxes, cards, dialogs, the navbar menu panel |
+| `--p-shadow-xl` | The one big sticker on a page: `.name-badge` |
 
 Boxes, by component:
 
 - **`lg`:** `.card-static` (`--p-text`, at rest and on hover; it never lifts), `.status` (`--p-text`, on the page only: inside a `.card`, `.card-static`, `.card-dialog`, `dialog` or `.navbar-menu-panel` it has none), `dialog`, `.card-dialog` and `.navbar-menu-panel` (`--p-accent-2`; the dialog card looks like a dialog, and the panel floats above the page like one), and `.card` on hover (the lift casts its accent; at rest a `.card` is flat, so a list of cards shows the shadow where the pointer is).
+- **Stickers that stand alone:** `.step-cards` items (`lg`: black, purple, cyan in turn), `.speech-bubble` (`md`, `--p-text`), `.name-badge` (`xl`, `--p-accent-2`). They have a `--p-border-thick` (3px) border.
 - **Deliberately none:** tables (rules between rows, no outer box), `pre` and `.code-reveal` (they scroll sideways, which would clip a shadow), `.tag-sticker` and other tags (small chips, flat), and the disabled state of any control.
 
-A shadow reaches 4px right and below its box. Leave that room inside a container that clips (`overflow: hidden`, `auto` or `scroll`); palace's own layouts clip nothing a box sits in.
+A shadow reaches 4px right and below its box (6px for the `xl` name badge). Leave that room inside a container that clips (`overflow: hidden`, `auto` or `scroll`); palace's own layouts clip nothing a box sits in.
 
 ### Layout
 
@@ -743,6 +745,14 @@ Available: `2xs` (2px) · `xs` (4px) · `sm` (8px) · `md` (16px) · `lg` (24px)
 
 `.stack-*` is a deprecated alias of `space-*` and will be removed in a later release.
 
+### Text Right
+
+`.text-right` right-aligns text (`text-align: right`). Use it for a quiet line at the end of a form, at body size and with no divider: "Been here before? Sign in".
+
+```html
+<p class="text-right">Been here before? <a href="/sign-in">Sign in</a></p>
+```
+
 ### Dividers
 
 ```html
@@ -881,6 +891,61 @@ Information, not choices: the counterpart to the Action Stack. Nothing here is a
   <li><strong>Mara</strong><small>Waiting since 15:05</small></li>
   <li aria-current="true"><strong>You</strong><small>Waiting since 16:43</small></li>
   <li><strong>Ben</strong><small>Waiting since 16:50</small></li>
+</ol>
+```
+
+### Status Line
+
+A slim line flush with the top and sides of a card, its first child: a square dot and one line of text, cut with an ellipsis when it runs long. White, with a 2px black rule below. It cancels the card's `--p-space-lg` padding (`.card-static`, `.card-dialog`), so use it on those. The dot takes its colour from `--dot` (default `--p-text`); a `<strong>` in the text is small tracked caps.
+
+```html
+<section class="card-static space-lg">
+  <div class="status-line"><span class="status-dot" style="--dot: var(--p-accent-1)"></span><span class="status-text"><strong>Simon claimed it</strong> · at 13:05 · 2 waiting</span></div>
+  …
+</section>
+```
+
+### Name Badge
+
+A "HELLO / my name is" sticker you write your name into: a `<label>` that wraps its input, so the band's text is the input's accessible name. A `--p-border-thick` black border, the `--p-shadow-xl` shadow in purple, tilted -1.5deg; "Hello" in display type on a purple band. The input has no box, only a 3px dashed bottom line in big centred text; on focus the line turns pink and the field gets the purple focus ring (no lift).
+
+```html
+<label class="name-badge">
+  <span class="name-badge-hello">Hello</span>
+  <span class="name-badge-sub">my name is</span>
+  <input type="text" name="name" placeholder="your name" required maxlength="40" autocomplete="given-name">
+</label>
+```
+
+### Speech Bubbles
+
+Speech bubbles placed around a picture. `.bubble-stage` is `position: relative` and centres its content (the picture); its height comes from its content, or set a `min-height` inline. Each `.speech-bubble` is absolute: place it with `top`/`right`/`bottom`/`left`, colour it with `--bubble` (default white) and `--on-bubble` (default `--p-text`), tilt it with `--tilt`. Bold, one line, a `--p-border-thick` border and a `--p-shadow-md` black shadow; a black tail points down at the bottom left, or the bottom right with `.speech-bubble-right`.
+
+```html
+<div class="bubble-stage" style="min-height: 160px">
+  <svg …>…</svg>
+  <p class="speech-bubble" style="--bubble: var(--p-accent-3); top: 22px; left: 0; --tilt: -4deg">Free? Go go go!</p>
+  <p class="speech-bubble speech-bubble-right" style="--bubble: var(--p-accent-1); --on-bubble: #fff; top: 70px; right: 0; --tilt: 3deg">Mine. Back off.</p>
+</div>
+```
+
+### Footnote
+
+The small grey line at the bottom of a card, with a symbol: it looks like `.field-hint`, the icon beside the text (`.footnote-icon` never shrinks). In a `space-*` stack it stands `--p-space-xl` off the element above, set apart from the buttons.
+
+```html
+<p class="footnote"><span class="footnote-icon" aria-hidden="true">🔔</span>We'll ping you when it's your turn.</p>
+```
+
+### Step Cards
+
+Numbered steps as tilted sticker cards, for a short how-it-works. An `<ol>` with no bullets, cards 8px apart; each card a big number beside a caps title and a small line. White, `--p-border-thick` border, `--p-shadow-lg` shadow: the 1st black and straight, the 2nd purple tilted -1deg, the 3rd cyan tilted 0.8deg (then again in threes).
+
+```html
+<ol class="step-cards">
+  <li><span class="step-card-num">1</span><div><strong>Scan</strong><small>the QR code on the printer</small></div></li>
+  <li><span class="step-card-num">2</span><div><strong>Join</strong><small>with just your name</small></div></li>
+  <li><span class="step-card-num">3</span><div><strong>Claim</strong><small>the printer, or a spot</small></div></li>
 </ol>
 ```
 
