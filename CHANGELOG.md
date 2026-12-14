@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.23.0](https://github.com/jostsg/palace-ui/compare/v0.22.0...v0.23.0) (2026-12-14)
+
+
+### Features
+
+* check list, large code keys and a code input ([#57](https://github.com/jostsg/palace-ui/issues/57)) ([7638473](https://github.com/jostsg/palace-ui/commit/7638473e7c1a95d6033fba17209b9a32f9e88a34))
+
 ## [0.22.0](https://github.com/jostsg/palace-ui/compare/v0.21.0...v0.22.0) (2026-12-11)
 
 
