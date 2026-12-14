@@ -1709,9 +1709,26 @@ ol.ranked-list {
   font-weight: 700;
   color: var(--p-text-faint);
 }
-.ranked-list > li[aria-current] { background: var(--p-accent-1); color: var(--p-text-on-fill); }
+/* "You": black with white text. Not pink: pink is the one thing to do, and a row in a list is none. */
+.ranked-list > li[aria-current] { background: var(--p-dark); color: var(--p-text-on-fill); }
 .ranked-list > li[aria-current] small,
 .ranked-list > li[aria-current]::before { color: var(--p-text-on-fill); }
+/* data-rank: the item's own number, so a list with folds keeps the real positions. */
+.ranked-list > li[data-rank]::before { content: attr(data-rank); }
+/* .ranked-fold: "3 more", a row without a number that opens in place. Its <details> holds an
+   .ranked-list of the folded items, which sits flush inside (no second frame, no indent). */
+.ranked-list > li.ranked-fold { display: block; padding: 0; counter-increment: none; }
+.ranked-list > li.ranked-fold::before { content: none; }
+.ranked-fold summary {
+  padding: var(--p-space-sm) var(--p-space-md) var(--p-space-sm) calc(var(--p-space-md) + 36px + var(--p-space-md));
+  color: var(--p-accent-2);
+  font-size: var(--p-text-xs);
+  font-weight: 700;
+  cursor: pointer;
+}
+.ranked-fold ol.ranked-list { border: 0; border-top: var(--p-border-thin) solid var(--p-border); }
+/* .ranked-ghost: where you'd land, not a real entry yet: dashed and faint. */
+.ranked-list > li.ranked-ghost { outline: var(--p-border-width) dashed var(--p-text); outline-offset: calc(-1 * var(--p-border-width)); opacity: 0.6; }
 
 
 /* ══════════════════════════════════════════

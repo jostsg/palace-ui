@@ -898,7 +898,7 @@ A few ways forward from one state, fused into one block with a hard purple shado
 
 ### Feature Row and Ranked List
 
-Information, not choices: the counterpart to the Action Stack. Nothing here is a button, so there is no coloured shadow, no hover and no tile around an icon. `.feature-row` is the one thing that stands above a list (who has it): purple, white text, a cyan `.eyebrow`, an optional `.feature-icon` with no box. Recolour it with `--row` and `--on-row` (e.g. `style="--row: var(--p-accent-3); --on-row: var(--p-text)"` for a cyan "free" row with dark text). `.ranked-list` is an `<ol>` that numbers itself in big faint numbers, rows split by thin rules; `aria-current` on an item marks "you" in pink.
+Information, not choices: the counterpart to the Action Stack. Nothing here is a button, so there is no coloured shadow, no hover and no tile around an icon. `.feature-row` is the one thing that stands above a list (who has it): purple, white text, a cyan `.eyebrow`, an optional `.feature-icon` with no box. Recolour it with `--row` and `--on-row` (e.g. `style="--row: var(--p-accent-3); --on-row: var(--p-text)"` for a cyan "free" row with dark text). `.ranked-list` is an `<ol>` that numbers itself in big faint numbers, rows split by thin rules; `aria-current` on an item marks "you": black with white text (not pink: pink is the one thing to do, and a row is none). `data-rank` gives an item its own number, so a shortened list keeps the real positions. `.ranked-fold` is a row without a number that opens in place: its `<details>` holds an `ol.ranked-list` of the folded items, flush inside. `.ranked-ghost` is where you'd land, not an entry yet: dashed and faint.
 
 ```html
 <div class="feature-row">
@@ -909,6 +909,21 @@ Information, not choices: the counterpart to the Action Stack. Nothing here is a
   <li><strong>Mara</strong><small>Waiting since 15:05</small></li>
   <li aria-current="true"><strong>You</strong><small>Waiting since 16:43</small></li>
   <li><strong>Ben</strong><small>Waiting since 16:50</small></li>
+</ol>
+```
+
+A long list, shortened (the first two, a fold, you):
+
+```html
+<ol class="ranked-list">
+  <li data-rank="1"><strong>Mara</strong><small>Waiting since 11:02</small></li>
+  <li data-rank="2"><strong>Ben</strong><small>Waiting since 11:15</small></li>
+  <li class="ranked-fold"><details><summary>3 more</summary><ol class="ranked-list">
+    <li data-rank="3"><strong>Kim</strong><small>Waiting since 11:40</small></li>
+    <li data-rank="4"><strong>Jo</strong><small>Waiting since 12:05</small></li>
+    <li data-rank="5"><strong>Ana</strong><small>Waiting since 12:20</small></li>
+  </ol></details></li>
+  <li data-rank="6" aria-current="true"><strong>You</strong><small>Waiting since 12:40</small></li>
 </ol>
 ```
 
