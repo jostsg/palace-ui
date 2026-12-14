@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.25.0](https://github.com/jostsg/palace-ui/compare/v0.24.0...v0.25.0) (2026-12-14)
+
+
+### Features
+
+* ranked list: you in black, explicit numbers, folds, a ghost row ([#61](https://github.com/jostsg/palace-ui/issues/61)) ([cc0c29f](https://github.com/jostsg/palace-ui/commit/cc0c29f56262e6d992c1fad3b585b05203ae205b))
+
 ## [0.24.0](https://github.com/jostsg/palace-ui/compare/v0.23.0...v0.24.0) (2026-12-14)
 
 
