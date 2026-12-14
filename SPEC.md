@@ -1030,6 +1030,27 @@ Inline keyboard key: bordered, uppercase mono, with a pink `--p-shadow-xs` shado
 <kbd>Ctrl</kbd> + <kbd>Z</kbd>
 ```
 
+A code someone types on another device, one large key per digit (`.kbd-lg`, 24px, with a 3px pink shadow), and the field it is typed into (`.input-code`: 32px mono digits, spaced and centred):
+
+```html
+<p><kbd class="kbd-lg">4</kbd> <kbd class="kbd-lg">8</kbd> <kbd class="kbd-lg">2</kbd> <kbd class="kbd-lg">1</kbd></p>
+<div class="field">
+  <label for="code">The code on your phone</label>
+  <input type="text" id="code" class="input-code" inputmode="numeric" autocomplete="one-time-code" maxlength="4">
+</div>
+```
+
+### Check List
+
+What you have and what is still missing (ways to sign in, setup steps). A done row (`.check-done`) is a green (`--p-success`) box with a solid border, a ✓ and a shadow, so it reads as done at a glance; a row not done yet is dashed and grey, with an empty dashed box. The ✓ box comes from the stylesheet. Inside, a `<strong>` and a `<small>` each take a line.
+
+```html
+<ul class="check-list">
+  <li class="check-done"><strong>Email</strong><small>lea@example.com · a link gets you in</small></li>
+  <li><strong>Passkey · not yet</strong><small>One tap on this device</small></li>
+</ul>
+```
+
 ### Visually Hidden
 
 `.visually-hidden` keeps text for screen readers and draws nothing: a label for an icon-only column, the name of the row an "Edit" button acts on.

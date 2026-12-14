@@ -2030,3 +2030,48 @@ kbd {
    keeps the control height: sized from the button's font (11px in a 13px
    button), with no padding or line height of its own above it. */
 :where(button, .btn, .cta) kbd { padding-block: 0; font-size: 0.85em; line-height: 1; vertical-align: middle; }
+
+/* A code to type somewhere else, one key per digit: <kbd class="kbd-lg">4</kbd>… */
+.kbd-lg {
+  padding: var(--p-space-xs) var(--p-space-sm);
+  font-size: var(--p-text-2xl);
+  box-shadow: var(--p-shadow-md) var(--p-accent-1);
+}
+
+/* The field such a code is typed into: large, spaced, centred digits. */
+input.input-code {
+  font: 600 var(--p-text-3xl)/1.2 var(--p-font-mono);
+  letter-spacing: 0.4em;
+  text-align: center;
+}
+
+/* ══════════════════════════════════════════
+   CHECK LIST
+   ══════════════════════════════════════════ */
+
+/* What you have and what is missing (ways to sign in, setup steps). A done row
+   is a green box with a shadow; a row not done yet is dashed and grey. The ✓
+   box comes from the stylesheet, so the markup is just the list. */
+/* ul.check-list: stronger than the list styling restored inside .container / .container-narrow. */
+ul.check-list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--p-space-md); }
+.check-list > li {
+  display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--p-space-md);
+  margin: 0;
+  padding: var(--p-space-sm) var(--p-space-md) var(--p-space-sm) calc(var(--p-space-md) + 32px + var(--p-space-md));
+  position: relative;
+  min-height: 56px;
+  border: var(--p-border-thick) dashed var(--p-text);
+  color: var(--p-text-secondary);
+}
+.check-list > li::before {
+  content: "";
+  position: absolute; left: var(--p-space-md); top: 50%; translate: 0 -50%;
+  width: 32px; height: 32px; box-sizing: border-box;
+  display: grid; place-items: center;
+  border: var(--p-border-thick) dashed var(--p-text);
+  background: var(--p-surface);
+  font-weight: 900; font-size: var(--p-text-xl); line-height: 1; color: var(--p-text);
+}
+.check-list > li > :is(strong, small) { flex-basis: 100%; }
+.check-list > li.check-done { border-style: solid; background: var(--p-success); color: var(--p-text); box-shadow: var(--p-shadow-lg) var(--p-text); }
+.check-list > li.check-done::before { content: "✓"; border-style: solid; }
