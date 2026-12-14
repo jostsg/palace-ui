@@ -1644,6 +1644,102 @@ pre {
 .action-item:focus-visible { outline: 2px solid var(--p-text); outline-offset: -4px; }
 .action-danger { --c: var(--p-error); --on-c: var(--p-text); }
 .action-quiet { --c: var(--p-accent-3); --on-c: var(--p-text); }
+/* An option that is a link keeps its black divider on hover (a:hover would turn it pink). */
+.action-stack > a.action-item:is(:hover, :focus-visible) { border-color: var(--p-text); }
+
+/* ══════════════════════════════════════════
+   OPTIONS BAR
+   ══════════════════════════════════════════ */
+
+/* A row of options folded behind one bar: a label, the options' icons small, and a
+   purple key with an arrow on the bar's top-right corner. <details>, no JS. Open,
+   the .action-stack sits flush inside (one frame, one shadow), the arrow points up.
+   The option tiles stay white: the icons are the colour. */
+.options-bar {
+  position: relative;
+  background: var(--p-surface);
+  border: var(--p-border-width) solid var(--p-text);
+  box-shadow: var(--p-shadow-lg) var(--p-accent-2);
+}
+.options-bar > summary {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: var(--p-space-md);
+  padding: var(--p-space-sm) 56px var(--p-space-sm) var(--p-space-md);
+  min-height: 52px;
+  cursor: pointer;
+}
+.options-bar > summary::-webkit-details-marker { display: none; }
+.options-bar-label { white-space: nowrap; }
+.options-bar-label strong { display: block; font-size: var(--p-text-xs); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+.options-bar-label small { display: block; font-size: var(--p-text-2xs); color: var(--p-text-secondary); }
+.options-bar-tiles { display: flex; gap: var(--p-space-xs); }
+.options-bar-tiles .action-tile { width: 32px; height: 32px; }
+.options-bar[open] .options-bar-tiles { visibility: hidden; }
+.options-bar-key {
+  position: absolute;
+  top: -12px;
+  right: -12px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  background: var(--p-accent-2);
+  border: var(--p-border-width) solid var(--p-text);
+  box-shadow: var(--p-shadow-md) var(--p-text);
+}
+.options-bar-key svg { transition: rotate 0.15s; }
+.options-bar[open] .options-bar-key svg { rotate: 180deg; }
+.options-bar > summary:hover .options-bar-key { background: var(--p-dark); }
+.options-bar > summary:focus-visible { outline: 2px solid var(--p-accent-2); outline-offset: -4px; }
+.options-bar > .action-stack { border: 0; border-top: var(--p-border-width) solid var(--p-text); box-shadow: none; }
+.options-bar .action-tile { background: var(--p-surface); }
+
+/* ══════════════════════════════════════════
+   QUEUE STRIP
+   ══════════════════════════════════════════ */
+
+/* The queue as people on a floor: one spot per person, all the same width, on one
+   baseline, running edge to edge across a card (it cancels the card's padding) and
+   scrolling sideways when longer. The figures are the app's own (an <svg> in
+   .queue-fig). aria-current: you (black label, a ▼ over you). .queue-ghost: an
+   empty spot (the figure, very faint). .queue-maybe: where you'd land, half there. */
+ol.queue-strip {
+  display: flex;
+  margin: 0 calc(-1 * var(--p-space-lg));
+  padding: 22px var(--p-space-md) var(--p-space-xs);
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  background: var(--p-surface);
+  border-block: var(--p-border-width) solid var(--p-text);
+  mask-image: linear-gradient(to right, transparent, #000 24px, #000 calc(100% - 24px), transparent);
+}
+ol.queue-strip > li {
+  flex: 0 0 80px;
+  margin: 0;
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  row-gap: 2px;
+  text-align: center;
+  scroll-snap-align: center;
+}
+.queue-fig { position: relative; display: grid; place-items: end center; justify-self: stretch; min-height: 52px; margin-bottom: var(--p-space-xs); border-bottom: 4px solid #555; }
+.queue-fig svg { display: block; }
+.queue-strip strong { display: inline-flex; gap: var(--p-space-xs); padding: 1px 6px; font-size: var(--p-text-xs); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; white-space: nowrap; }
+.queue-strip small { font-size: var(--p-text-2xs); color: var(--p-text-secondary); white-space: nowrap; }
+.queue-n { color: var(--p-text-faint); }
+.queue-strip > li[aria-current] { scroll-initial-target: nearest; }
+.queue-strip > li[aria-current] strong { background: var(--p-dark); color: var(--p-text-on-fill); }
+.queue-strip > li[aria-current] .queue-n { color: var(--p-text-on-fill); }
+.queue-strip > li[aria-current] .queue-fig::before { content: "▼"; position: absolute; top: -18px; left: 50%; translate: -50% 0; font-size: var(--p-text-xs); line-height: 1; }
+.queue-ghost .queue-fig svg { opacity: 0.14; }
+.queue-maybe .queue-fig svg { opacity: 0.4; }
+.queue-maybe strong { color: var(--p-text-secondary); }
 
 
 /* ══════════════════════════════════════════

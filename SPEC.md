@@ -727,6 +727,35 @@ The one loud block of a landing page, like a sign stuck to the wall: black, whit
 </section>
 ```
 
+### Options Bar
+
+A row of options folded behind one bar: a label ("Can't wait?" · "3 options"), the options' icons small, and a purple key with an arrow on the bar's top-right corner, over its border. A `<details>`, no JS: open, the `.action-stack` sits flush inside (one frame, one shadow) and the arrow points up. The option tiles stay white (the icons carry the colour); hover fills the row as in any action stack. The arrow is the app's own `<svg>` in `.options-bar-key`.
+
+```html
+<details class="options-bar">
+  <summary>
+    <span class="options-bar-label"><strong>Can't wait?</strong><small>3 options</small></span>
+    <span class="options-bar-tiles"><span class="action-tile">…</span></span>
+    <span class="options-bar-key"><svg>…arrow down…</svg></span>
+  </summary>
+  <div class="action-stack">…action items…</div>
+</details>
+```
+
+An option that is a link (`a.action-item`) keeps its black divider on hover.
+
+### Queue Strip
+
+The queue as people on a floor: one spot per person, all the same width, on one baseline, edge to edge across a card (it cancels the card's padding), scrolling sideways when longer (the edges fade). The figures are the app's own (an `<svg>` in `.queue-fig`). `aria-current`: you (black label, a ▼ over your figure; `scroll-initial-target` opens the strip on you). `.queue-ghost`: an empty spot, the figure very faint. `.queue-maybe`: where you'd land, half there.
+
+```html
+<ol class="queue-strip">
+  <li><span class="queue-fig"><svg>…</svg></span><strong><span class="queue-n">1</span>Mara</strong><small>11:02</small></li>
+  <li aria-current="true"><span class="queue-fig"><svg>…</svg></span><strong><span class="queue-n">2</span>You</strong><small>11:15</small></li>
+  <li class="queue-ghost" aria-hidden="true"><span class="queue-fig"><svg>…</svg></span><strong>&nbsp;</strong><small>&nbsp;</small></li>
+</ol>
+```
+
 ### Space and Gap
 
 `space-*` puts the same vertical space between the direct children of a container. Apply it to the parent.
