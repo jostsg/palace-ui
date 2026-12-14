@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.24.0](https://github.com/jostsg/palace-ui/compare/v0.23.0...v0.24.0) (2026-12-14)
+
+
+### Features
+
+* poster ([#59](https://github.com/jostsg/palace-ui/issues/59)) ([cd7d723](https://github.com/jostsg/palace-ui/commit/cd7d723c291c9bbc5a9ede1f4c700cf2f15d7ad8))
+
 ## [0.23.0](https://github.com/jostsg/palace-ui/compare/v0.22.0...v0.23.0) (2026-12-14)
 
 
