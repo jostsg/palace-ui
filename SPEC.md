@@ -709,6 +709,24 @@ Inside `.code-reveal` the summary is cyan (accent-3), like the panel's border, w
 </div>
 ```
 
+### Poster
+
+The one loud block of a landing page, like a sign stuck to the wall: black, white text, a hard 6px shadow in an accent (`--accent`, pink by default). The gradient `h1.h1-hero` and stickers keep their own colours on it; an `.eyebrow` is cyan, and so is an `<em>` (bold, not italic: the one highlighted bit, "2 waiting"). Inside, `.steps` get their numbers in pink, purple and cyan squares (in threes, dark text on cyan) and white bold text, with a rule above. The poster spaces its children 32px apart.
+
+```html
+<section class="poster">
+  <div class="space-sm">
+    <p class="eyebrow">The shared 3D printer</p>
+    <h1 class="h1-hero">Claim it before you print</h1>
+  </div>
+  <div class="steps">
+    <div class="step"><span class="step-num">1</span><p>Scan the QR code on the printer</p></div>
+    <div class="step"><span class="step-num">2</span><p>Claim it, or take a spot</p></div>
+    <div class="step"><span class="step-num">3</span><p>Print</p></div>
+  </div>
+</section>
+```
+
 ### Space and Gap
 
 `space-*` puts the same vertical space between the direct children of a container. Apply it to the parent.
