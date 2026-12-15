@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.26.0](https://github.com/jostsg/palace-ui/compare/v0.25.0...v0.26.0) (2026-12-15)
+
+
+### Features
+
+* queue strip, options bar; link options keep their divider on hover ([#63](https://github.com/jostsg/palace-ui/issues/63)) ([eecf4e5](https://github.com/jostsg/palace-ui/commit/eecf4e52cd57c80d2f1221016349b4f4e27ebb04))
+
 ## [0.25.0](https://github.com/jostsg/palace-ui/compare/v0.24.0...v0.25.0) (2026-12-14)
 
 
