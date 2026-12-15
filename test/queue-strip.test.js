@@ -34,3 +34,15 @@ test('you: a black label and a ▼ over your figure; a ghost is faint; "You?" is
   assert.ok(maybe > 0.2 && maybe < 0.6);
   await page.close();
 });
+test('no lines above and below: one ground under all the spots, running out into the fading edges', async () => {
+  const page = await render(STRIP, { width: 402 });
+  assert.equal(await css(page, '#strip', 'borderTopWidth'), '0px');
+  assert.equal(await css(page, '#strip', 'borderBottomWidth'), '0px');
+  assert.match(await css(page, '#strip', 'backgroundImage'), /linear-gradient/);
+  assert.match(await css(page, '#strip', 'backgroundSize'), /^100% 4px/, 'the whole width of the strip');
+  assert.equal(await css(page, '#mefig', 'borderBottomColor'), 'rgba(0, 0, 0, 0)', 'no ground piece per spot');
+  const [strip, fig] = await Promise.all(['#strip', '#mefig'].map((s) => page.$eval(s, (el) => el.getBoundingClientRect().toJSON())));
+  const y = parseFloat((await css(page, '#strip', 'backgroundPositionY')).split(',')[0]);
+  assert.ok(Math.abs(strip.top + y + 4 - fig.bottom) <= 1, `the ground is under the feet (${strip.top + y + 4} vs ${fig.bottom})`);
+  await page.close();
+});

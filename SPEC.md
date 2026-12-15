@@ -729,7 +729,7 @@ The one loud block of a landing page, like a sign stuck to the wall: black, whit
 
 ### Options Bar
 
-A row of options folded behind one bar: a label ("Can't wait?" · "3 options"), the options' icons small, and a purple key with an arrow on the bar's top-right corner, over its border. A `<details>`, no JS: open, the `.action-stack` sits flush inside (one frame, one shadow) and the arrow points up. The option tiles stay white (the icons carry the colour); hover fills the row as in any action stack. The arrow is the app's own `<svg>` in `.options-bar-key`.
+A row of options folded behind one bar: a label ("Can't wait?" · "3 options"), the options' icons small, and a purple key with an arrow on the bar's top-right corner, over its border. A `<details>`, no JS: open, the `.action-stack` sits flush inside (one frame, one shadow) and the arrow points up. The option tiles stay white (the icons carry the colour); in the folded bar the tiles are smaller and an `<svg>` icon shrinks to fit, centred; hover fills the row as in any action stack. The arrow is the app's own `<svg>` in `.options-bar-key`.
 
 ```html
 <details class="options-bar">
@@ -746,7 +746,7 @@ An option that is a link (`a.action-item`) keeps its black divider on hover.
 
 ### Queue Strip
 
-The queue as people on a floor: one spot per person, all the same width, on one baseline, edge to edge across a card (it cancels the card's padding), scrolling sideways when longer (the edges fade). The figures are the app's own (an `<svg>` in `.queue-fig`). `aria-current`: you (black label, a ▼ over your figure; `scroll-initial-target` opens the strip on you). `.queue-ghost`: an empty spot, the figure very faint. `.queue-maybe`: where you'd land, half there.
+The queue as people on a floor: one spot per person, all the same width, on one baseline, edge to edge across a card (it cancels the card's padding), scrolling sideways when longer (the edges fade). No lines above and below: one ground runs under all the spots and out into the fading edges. The figures are the app's own (an `<svg>` in `.queue-fig`). `aria-current`: you (black label, a ▼ over your figure; `scroll-initial-target` opens the strip on you). `.queue-ghost`: an empty spot, the figure very faint. `.queue-maybe`: where you'd land, half there.
 
 ```html
 <ol class="queue-strip">

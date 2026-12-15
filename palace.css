@@ -1677,6 +1677,8 @@ pre {
 .options-bar-label small { display: block; font-size: var(--p-text-2xs); color: var(--p-text-secondary); }
 .options-bar-tiles { display: flex; gap: var(--p-space-xs); }
 .options-bar-tiles .action-tile { width: 32px; height: 32px; }
+/* The icons are drawn for the 36px tiles of the list; in the small tiles they shrink to fit (centred, not cut off). */
+.options-bar-tiles .action-tile > svg { width: 26px; height: 26px; }
 .options-bar[open] .options-bar-tiles { visibility: hidden; }
 .options-bar-key {
   position: absolute;
@@ -1714,8 +1716,9 @@ ol.queue-strip {
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
-  background: var(--p-surface);
-  border-block: var(--p-border-width) solid var(--p-text);
+  /* No lines above and below: one ground under all the spots (at the feet: 22px padding + a 52px
+     figure), running out into the fading edges; "local" so it scrolls along with the people. */
+  background: linear-gradient(#555, #555) 0 calc(22px + 52px - 4px) / 100% 4px no-repeat local, var(--p-surface);
   mask-image: linear-gradient(to right, transparent, #000 24px, #000 calc(100% - 24px), transparent);
 }
 ol.queue-strip > li {
@@ -1728,7 +1731,7 @@ ol.queue-strip > li {
   text-align: center;
   scroll-snap-align: center;
 }
-.queue-fig { position: relative; display: grid; place-items: end center; justify-self: stretch; min-height: 52px; margin-bottom: var(--p-space-xs); border-bottom: 4px solid #555; }
+.queue-fig { position: relative; display: grid; place-items: end center; justify-self: stretch; min-height: 52px; margin-bottom: var(--p-space-xs); border-bottom: 4px solid transparent; }
 .queue-fig svg { display: block; }
 .queue-strip strong { display: inline-flex; gap: var(--p-space-xs); padding: 1px 6px; font-size: var(--p-text-xs); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; white-space: nowrap; }
 .queue-strip small { font-size: var(--p-text-2xs); color: var(--p-text-secondary); white-space: nowrap; }

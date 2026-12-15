@@ -37,3 +37,11 @@ test('option tiles stay white; a link option keeps its black divider on hover', 
   assert.equal(await css(page, '#link .action-tile', 'backgroundColor'), 'rgb(255, 255, 255)');
   await page.close();
 });
+test('folded: an icon bigger than its small tile is fitted and centred, not cut off at the bottom', async () => {
+  const page = await render(BAR.replace('<span class="action-tile" id=mini>x</span>', '<span class="action-tile" id=mini><svg id=icon width="30" height="30" viewBox="0 0 16 16"></svg></span>'), { width: 402 });
+  const [tile, icon] = await Promise.all(['#mini', '#icon'].map((s) => page.$eval(s, (el) => el.getBoundingClientRect().toJSON())));
+  const border = parseFloat(await css(page, '#mini', 'borderTopWidth'));
+  assert.ok(icon.height <= tile.height - 2 * border, 'fits inside the frame');
+  assert.ok(Math.abs((icon.top - tile.top) - (tile.bottom - icon.bottom)) <= 0.5, 'centred');
+  await page.close();
+});
