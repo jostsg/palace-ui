@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.27.0](https://github.com/jostsg/palace-ui/compare/v0.26.0...v0.27.0) (2026-12-15)
+
+
+### Features
+
+* queue strip: one ground out into the fade, no lines; folded bar fits its icons ([#65](https://github.com/jostsg/palace-ui/issues/65)) ([9916565](https://github.com/jostsg/palace-ui/commit/991656582b1d00840d9fe44f6f9081f8aa3372a8))
+
 ## [0.26.0](https://github.com/jostsg/palace-ui/compare/v0.25.0...v0.26.0) (2026-12-15)
 
 
