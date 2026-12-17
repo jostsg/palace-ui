@@ -1924,8 +1924,9 @@ p.footnote {
 
 dialog {
   padding: var(--p-space-lg);
-  max-width: var(--p-container-narrow);
-  width: 100%;
+  /* On a phone: the page's inset on both sides, and room for the shadow (as the toast). */
+  width: min(calc(100% - 2 * var(--p-space-md)), var(--p-container-narrow));
+  max-width: none;
   background: var(--p-surface);
   border: var(--p-border-width) solid var(--p-text);
   box-shadow: var(--p-shadow-lg) var(--p-accent-2);
