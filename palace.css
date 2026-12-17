@@ -1924,8 +1924,9 @@ p.footnote {
 
 dialog {
   padding: var(--p-space-lg);
-  max-width: var(--p-container-narrow);
-  width: 100%;
+  /* On a phone: the page's inset on both sides, and room for the shadow (as the toast). */
+  width: min(calc(100% - 2 * var(--p-space-md)), var(--p-container-narrow));
+  max-width: none;
   background: var(--p-surface);
   border: var(--p-border-width) solid var(--p-text);
   box-shadow: var(--p-shadow-lg) var(--p-accent-2);
@@ -2022,6 +2023,14 @@ ul.check-list { list-style: none; padding: 0; display: grid; gap: var(--p-space-
 .check-list > li > :is(strong, small) { flex-basis: 100%; }
 .check-list > li.check-done { border-style: solid; background: var(--p-success); color: var(--p-text); box-shadow: var(--p-shadow-lg) var(--p-text); }
 .check-list > li.check-done::before { content: "✓"; border-style: solid; }
+/* A row's one action (Change): a link at the row's end, beside both lines, so the row keeps its height.
+   Black, also on the green row: palace's purple on green is only 4:1.
+   It may sit in a wrapper (a custom element that drives it): the wrapper takes the place. */
+.check-list > li:has(.check-action) { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center; }
+.check-list > li > :is(strong, small) { overflow-wrap: anywhere; }
+.check-list > li > :is(.check-action, :has(.check-action)) { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+.check-list > li .check-action { color: var(--p-text); border-color: var(--p-text); }
+.check-list > li .check-action:hover { color: var(--p-text); border-bottom-width: calc(2 * var(--p-border-width)); }
 
 
 /* ══════════════════════════════════════════
