@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.30.1](https://github.com/jostsg/palace-ui/compare/v0.30.0...v0.30.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* toast CSS, lost from palace.css in the 0.30.0 release commit ([#74](https://github.com/jostsg/palace-ui/issues/74)) ([827a4d9](https://github.com/jostsg/palace-ui/commit/827a4d9156bdde915f0d7bcba331965a2306bd8e))
+
 ## [0.30.0](https://github.com/jostsg/palace-ui/compare/v0.29.0...v0.30.0) (2026-12-17)
 
 
