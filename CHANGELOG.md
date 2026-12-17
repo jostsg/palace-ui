@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.30.0](https://github.com/jostsg/palace-ui/compare/v0.29.0...v0.30.0) (2026-12-17)
+
+
+### Features
+
+* focus tokens; text links and disclosure summaries focus as a sticker ([#72](https://github.com/jostsg/palace-ui/issues/72)) ([5d43740](https://github.com/jostsg/palace-ui/commit/5d437402779c4d9c8d60c068b5d057147b54e7b7))
+* toast, a status that floats over the bottom of the screen and goes on its own ([#71](https://github.com/jostsg/palace-ui/issues/71)) ([097eb59](https://github.com/jostsg/palace-ui/commit/097eb59240e8cce45464f4bd8d1be8047e4ba8fa))
+
 ## [0.29.0](https://github.com/jostsg/palace-ui/compare/v0.28.0...v0.29.0) (2026-12-17)
 
 
