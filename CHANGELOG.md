@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.31.0](https://github.com/jostsg/palace-ui/compare/v0.30.1...v0.31.0) (2026-12-17)
+
+
+### Features
+
+* .check-action, a check-list row's one action; fix: dialog inset on a phone ([#77](https://github.com/jostsg/palace-ui/issues/77)) ([70aa390](https://github.com/jostsg/palace-ui/commit/70aa390ac8b52efd8b233401bd1accdb534e53ef))
+
 ## [0.30.1](https://github.com/jostsg/palace-ui/compare/v0.30.0...v0.30.1) (2026-12-17)
 
 
