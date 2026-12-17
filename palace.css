@@ -101,7 +101,7 @@
   /* ── Borders ── */
   --p-border-width: 2px;
   --p-border-thin: 1px;
-  --p-border-thick: 3px;  /* stickers that stand on their own: the name badge, speech bubbles, step cards */
+  --p-border-thick: 3px;  /* blocks that stand on their own: the poster, check-list rows */
   --p-radius: 0;
 
   /* ── Shadows (offsets only — combine with color) ── */
@@ -109,7 +109,7 @@
   --p-shadow-sm: 2px 2px 0;
   --p-shadow-md: 3px 3px 0;
   --p-shadow-lg: 4px 4px 0;
-  --p-shadow-xl: 6px 6px 0;  /* the one big sticker on a page: the name badge */
+  --p-shadow-xl: 6px 6px 0;  /* the one loud block on a page: the poster */
 
   /* ── Transitions ── */
   --p-transition: all 0.1s;
@@ -1648,104 +1648,6 @@ pre {
 .action-stack > a.action-item:is(:hover, :focus-visible) { border-color: var(--p-text); }
 
 /* ══════════════════════════════════════════
-   OPTIONS BAR
-   ══════════════════════════════════════════ */
-
-/* A row of options folded behind one bar: a label, the options' icons small, and a
-   purple key with an arrow on the bar's top-right corner. <details>, no JS. Open,
-   the .action-stack sits flush inside (one frame, one shadow), the arrow points up.
-   The option tiles stay white: the icons are the colour. */
-.options-bar {
-  position: relative;
-  background: var(--p-surface);
-  border: var(--p-border-width) solid var(--p-text);
-  box-shadow: var(--p-shadow-lg) var(--p-accent-2);
-}
-.options-bar > summary {
-  list-style: none;
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  gap: var(--p-space-md);
-  padding: var(--p-space-sm) 56px var(--p-space-sm) var(--p-space-md);
-  min-height: 52px;
-  cursor: pointer;
-}
-.options-bar > summary::-webkit-details-marker { display: none; }
-.options-bar-label { white-space: nowrap; }
-.options-bar-label strong { display: block; font-size: var(--p-text-xs); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
-.options-bar-label small { display: block; font-size: var(--p-text-2xs); color: var(--p-text-secondary); }
-.options-bar-tiles { display: flex; gap: var(--p-space-xs); }
-.options-bar-tiles .action-tile { width: 32px; height: 32px; }
-/* The icons are drawn for the 36px tiles of the list; in the small tiles they shrink to fit (centred, not cut off). */
-.options-bar-tiles .action-tile > svg { width: 26px; height: 26px; }
-.options-bar[open] .options-bar-tiles { visibility: hidden; }
-.options-bar-key {
-  position: absolute;
-  top: -12px;
-  right: -12px;
-  width: 44px;
-  height: 44px;
-  display: grid;
-  place-items: center;
-  background: var(--p-accent-2);
-  border: var(--p-border-width) solid var(--p-text);
-  box-shadow: var(--p-shadow-md) var(--p-text);
-}
-.options-bar-key svg { transition: rotate 0.15s; }
-.options-bar[open] .options-bar-key svg { rotate: 180deg; }
-.options-bar > summary:hover .options-bar-key { background: var(--p-dark); }
-.options-bar > summary:focus-visible { outline: 2px solid var(--p-accent-2); outline-offset: -4px; }
-.options-bar > .action-stack { border: 0; border-top: var(--p-border-width) solid var(--p-text); box-shadow: none; }
-.options-bar .action-tile { background: var(--p-surface); }
-
-/* ══════════════════════════════════════════
-   QUEUE STRIP
-   ══════════════════════════════════════════ */
-
-/* The queue as people on a floor: one spot per person, all the same width, on one
-   baseline, running edge to edge across a card (it cancels the card's padding) and
-   scrolling sideways when longer. The figures are the app's own (an <svg> in
-   .queue-fig). aria-current: you (black label, a ▼ over you). .queue-ghost: an
-   empty spot (the figure, very faint). .queue-maybe: where you'd land, half there. */
-ol.queue-strip {
-  display: flex;
-  margin: 0 calc(-1 * var(--p-space-lg));
-  padding: 22px var(--p-space-md) var(--p-space-xs);
-  list-style: none;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-  /* No lines above and below: one ground under all the spots (at the feet: 22px padding + a 52px
-     figure), running out into the fading edges; "local" so it scrolls along with the people. */
-  background: linear-gradient(#555, #555) 0 calc(22px + 52px - 4px) / 100% 4px no-repeat local, var(--p-surface);
-  mask-image: linear-gradient(to right, transparent, #000 24px, #000 calc(100% - 24px), transparent);
-}
-ol.queue-strip > li {
-  flex: 0 0 80px;
-  margin: 0;
-  display: grid;
-  align-content: start;
-  justify-items: center;
-  row-gap: 2px;
-  text-align: center;
-  scroll-snap-align: center;
-}
-.queue-fig { position: relative; display: grid; place-items: end center; justify-self: stretch; min-height: 52px; margin-bottom: var(--p-space-xs); border-bottom: 4px solid transparent; }
-.queue-fig svg { display: block; }
-.queue-strip strong { display: inline-flex; gap: var(--p-space-xs); padding: 1px 6px; font-size: var(--p-text-xs); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; white-space: nowrap; }
-.queue-strip small { font-size: var(--p-text-2xs); color: var(--p-text-secondary); white-space: nowrap; }
-.queue-n { color: var(--p-text-faint); }
-.queue-strip > li[aria-current] { scroll-initial-target: nearest; }
-.queue-strip > li[aria-current] strong { background: var(--p-dark); color: var(--p-text-on-fill); }
-.queue-strip > li[aria-current] .queue-n { color: var(--p-text-on-fill); }
-.queue-strip > li[aria-current] .queue-fig::before { content: "▼"; position: absolute; top: -18px; left: 50%; translate: -50% 0; font-size: var(--p-text-xs); line-height: 1; }
-.queue-ghost .queue-fig svg { opacity: 0.14; }
-.queue-maybe .queue-fig svg { opacity: 0.4; }
-.queue-maybe strong { color: var(--p-text-secondary); }
-
-
-/* ══════════════════════════════════════════
    FEATURE ROW & RANKED LIST
    ══════════════════════════════════════════ */
 
@@ -1812,22 +1714,8 @@ ol.ranked-list {
 .ranked-list > li[aria-current] { background: var(--p-dark); color: var(--p-text-on-fill); }
 .ranked-list > li[aria-current] small,
 .ranked-list > li[aria-current]::before { color: var(--p-text-on-fill); }
-/* data-rank: the item's own number, so a list with folds keeps the real positions. */
+/* data-rank: the item's own number, so a shortened list keeps the real positions. */
 .ranked-list > li[data-rank]::before { content: attr(data-rank); }
-/* .ranked-fold: "3 more", a row without a number that opens in place. Its <details> holds an
-   .ranked-list of the folded items, which sits flush inside (no second frame, no indent). */
-.ranked-list > li.ranked-fold { display: block; padding: 0; counter-increment: none; }
-.ranked-list > li.ranked-fold::before { content: none; }
-.ranked-fold summary {
-  padding: var(--p-space-sm) var(--p-space-md) var(--p-space-sm) calc(var(--p-space-md) + 36px + var(--p-space-md));
-  color: var(--p-accent-2);
-  font-size: var(--p-text-xs);
-  font-weight: 700;
-  cursor: pointer;
-}
-.ranked-fold ol.ranked-list { border: 0; border-top: var(--p-border-thin) solid var(--p-border); }
-/* .ranked-ghost: where you'd land, not a real entry yet: dashed and faint. */
-.ranked-list > li.ranked-ghost { outline: var(--p-border-width) dashed var(--p-text); outline-offset: calc(-1 * var(--p-border-width)); opacity: 0.6; }
 
 
 /* ══════════════════════════════════════════
@@ -1887,114 +1775,6 @@ ol.ranked-list {
 
 
 /* ══════════════════════════════════════════
-   NAME BADGE
-   ══════════════════════════════════════════ */
-
-/* A "HELLO my name is" sticker: a <label> wrapping its input, so the band's
-   text names the field. Selectors on the input carry the label's class and
-   come after the input rules, so they win over input[type="text"]. */
-.name-badge {
-  display: grid;
-  background: var(--p-surface);
-  border: var(--p-border-thick) solid var(--p-text);
-  box-shadow: var(--p-shadow-xl) var(--p-accent-2);
-  transform: rotate(-1.5deg);
-  padding-bottom: var(--p-space-lg);
-  text-align: center;
-  color: var(--p-text);
-}
-.name-badge-hello,
-.name-badge-sub {
-  display: block;
-  background: var(--p-accent-2);
-  color: var(--p-text-on-fill);
-  text-align: center;
-  text-transform: uppercase;
-  font-weight: 700;
-}
-.name-badge-hello {
-  padding-top: var(--p-space-sm);
-  font-size: var(--p-text-4xl);
-  letter-spacing: 2px;
-  line-height: var(--p-leading-tight);
-}
-.name-badge-sub {
-  /* Overlaps "Hello" by a hairline: two tilted fills would show a seam. */
-  margin-top: calc(-1 * var(--p-border-thin));
-  padding-top: var(--p-border-thin);
-  padding-bottom: var(--p-space-sm);
-  font-size: var(--p-text-2xs);
-  letter-spacing: 1.5px;
-}
-.name-badge > input {
-  justify-self: center;
-  width: calc(100% - 2 * var(--p-space-lg));
-  height: auto;
-  padding: var(--p-space-xs) 0;
-  border: 0;
-  border-bottom: var(--p-border-thick) dashed var(--p-text);
-  background: transparent;
-  box-shadow: none;
-  font-size: var(--p-text-2xl);
-  font-weight: 700;
-  text-align: center;
-  color: var(--p-text);
-}
-/* The badge spaces its own field, in :where() so utilities win. */
-:where(.name-badge > input) { margin-top: var(--p-space-lg); }
-.name-badge > input:focus {
-  border-color: var(--p-accent-1);
-  box-shadow: none;
-  transform: none;
-  outline: var(--p-border-width) solid var(--p-accent-2);
-  outline-offset: 2px;
-}
-
-
-/* ══════════════════════════════════════════
-   SPEECH BUBBLES
-   ══════════════════════════════════════════ */
-
-/* Bubbles placed around a picture. The stage centres the picture; each bubble
-   is placed with top/right/bottom/left, coloured with --bubble/--on-bubble
-   and tilted with --tilt. p.speech-bubble beats .card p. */
-.bubble-stage {
-  position: relative;
-  display: grid;
-  place-items: center;
-}
-.speech-bubble,
-p.speech-bubble {
-  position: absolute;
-  margin: 0;
-  padding: var(--p-space-xs) var(--p-space-sm);
-  background: var(--bubble, var(--p-surface));
-  color: var(--on-bubble, var(--p-text));
-  border: var(--p-border-thick) solid var(--p-text);
-  box-shadow: var(--p-shadow-md) var(--p-text);
-  font-size: var(--p-text-sm);
-  font-weight: 700;
-  line-height: var(--p-leading);
-  white-space: nowrap;
-  transform: rotate(var(--tilt, 0deg));
-}
-/* The tail: a black triangle under the bottom border, pointing down. */
-.speech-bubble::after {
-  content: '';
-  position: absolute;
-  top: 100%;
-  left: var(--p-space-md);
-  border-style: solid;
-  border-width: 10px var(--p-space-sm) 0;
-  border-color: var(--p-text) transparent transparent;
-}
-.speech-bubble-right::after {
-  left: auto;
-  right: var(--p-space-md);
-}
-
-
-/* ══════════════════════════════════════════
    FOOTNOTE
    ══════════════════════════════════════════ */
 
@@ -2014,58 +1794,6 @@ p.footnote {
 :is(.space-2xs, .space-xs, .space-sm, .space-md, .space-lg, .space-xl, .space-2xl,
     .stack-xs, .stack-sm, .stack-md, .stack-lg, .stack-xl, .stack-2xl) > * + .footnote {
   margin-top: var(--p-space-xl);
-}
-
-
-/* ══════════════════════════════════════════
-   STEP CARDS
-   ══════════════════════════════════════════ */
-
-/* Numbered steps as tilted sticker cards: the 1st casts black, the 2nd purple,
-   the 3rd cyan (and so on, in threes). ol.step-cards beats .container ol. */
-:where(.step-cards) { margin: 0; }
-ol.step-cards {
-  display: grid;
-  gap: var(--p-space-sm);
-  padding: 0;
-  list-style: none;
-}
-.step-cards > li {
-  display: grid;
-  grid-template-columns: 48px 1fr;
-  align-items: center;
-  column-gap: var(--p-space-sm);
-  margin: 0;
-  padding: var(--p-space-sm) var(--p-space-md) var(--p-space-sm) 0;
-  background: var(--p-surface);
-  border: var(--p-border-thick) solid var(--p-text);
-  box-shadow: var(--p-shadow-lg) var(--p-text);
-}
-.step-cards > li:nth-child(3n+2) {
-  transform: rotate(-1deg);
-  box-shadow: var(--p-shadow-lg) var(--p-accent-2);
-}
-.step-cards > li:nth-child(3n) {
-  transform: rotate(0.8deg);
-  box-shadow: var(--p-shadow-lg) var(--p-accent-3);
-}
-.step-card-num {
-  font-size: var(--p-text-2xl);
-  font-weight: 700;
-  line-height: var(--p-leading-tight);
-  text-align: center;
-}
-.step-cards strong {
-  display: block;
-  font-size: var(--p-text-sm);
-  font-weight: 700;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-.step-cards small {
-  display: block;
-  font-size: var(--p-text-xs);
-  color: var(--p-text-secondary);
 }
 
 
