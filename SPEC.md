@@ -149,15 +149,15 @@ Shadows mark boxes that lie on the page: a bordered box inside a card or another
 | `--p-shadow-sm` | Small chips |
 | `--p-shadow-md` | Controls: button hover, field focus |
 | `--p-shadow-lg` | Boxes and cards: status boxes, cards, dialogs, the navbar menu panel |
-| `--p-shadow-xl` | The one big sticker on a page: `.name-badge` |
+| `--p-shadow-xl` | The one loud block on a page: `.poster` |
 
 Boxes, by component:
 
 - **`lg`:** `.card-static` (`--p-text`, at rest and on hover; it never lifts), `.status` (`--p-text`, on the page only: inside a `.card`, `.card-static`, `.card-dialog`, `dialog` or `.navbar-menu-panel` it has none), `dialog`, `.card-dialog` and `.navbar-menu-panel` (`--p-accent-2`; the dialog card looks like a dialog, and the panel floats above the page like one), and `.card` on hover (the lift casts its accent; at rest a `.card` is flat, so a list of cards shows the shadow where the pointer is).
-- **Stickers that stand alone:** `.step-cards` items (`lg`: black, purple, cyan in turn), `.speech-bubble` (`md`, `--p-text`), `.name-badge` (`xl`, `--p-accent-2`). They have a `--p-border-thick` (3px) border.
+- **Blocks that stand alone:** `.poster` (`xl`, `--accent`, pink by default). It has a `--p-border-thick` (3px) border.
 - **Deliberately none:** tables (rules between rows, no outer box), `pre` and `.code-reveal` (they scroll sideways, which would clip a shadow), `.tag-sticker` and other tags (small chips, flat), and the disabled state of any control.
 
-A shadow reaches 4px right and below its box (6px for the `xl` name badge). Leave that room inside a container that clips (`overflow: hidden`, `auto` or `scroll`); palace's own layouts clip nothing a box sits in.
+A shadow reaches 4px right and below its box (6px for the `xl` poster). Leave that room inside a container that clips (`overflow: hidden`, `auto` or `scroll`); palace's own layouts clip nothing a box sits in.
 
 ### Layout
 
@@ -727,35 +727,6 @@ The one loud block of a landing page, like a sign stuck to the wall: black, whit
 </section>
 ```
 
-### Options Bar
-
-A row of options folded behind one bar: a label ("Can't wait?" · "3 options"), the options' icons small, and a purple key with an arrow on the bar's top-right corner, over its border. A `<details>`, no JS: open, the `.action-stack` sits flush inside (one frame, one shadow) and the arrow points up. The option tiles stay white (the icons carry the colour); in the folded bar the tiles are smaller and an `<svg>` icon shrinks to fit, centred; hover fills the row as in any action stack. The arrow is the app's own `<svg>` in `.options-bar-key`.
-
-```html
-<details class="options-bar">
-  <summary>
-    <span class="options-bar-label"><strong>Can't wait?</strong><small>3 options</small></span>
-    <span class="options-bar-tiles"><span class="action-tile">…</span></span>
-    <span class="options-bar-key"><svg>…arrow down…</svg></span>
-  </summary>
-  <div class="action-stack">…action items…</div>
-</details>
-```
-
-An option that is a link (`a.action-item`) keeps its black divider on hover.
-
-### Queue Strip
-
-The queue as people on a floor: one spot per person, all the same width, on one baseline, edge to edge across a card (it cancels the card's padding), scrolling sideways when longer (the edges fade). No lines above and below: one ground runs under all the spots and out into the fading edges. The figures are the app's own (an `<svg>` in `.queue-fig`). `aria-current`: you (black label, a ▼ over your figure; `scroll-initial-target` opens the strip on you). `.queue-ghost`: an empty spot, the figure very faint. `.queue-maybe`: where you'd land, half there.
-
-```html
-<ol class="queue-strip">
-  <li><span class="queue-fig"><svg>…</svg></span><strong><span class="queue-n">1</span>Mara</strong><small>11:02</small></li>
-  <li aria-current="true"><span class="queue-fig"><svg>…</svg></span><strong><span class="queue-n">2</span>You</strong><small>11:15</small></li>
-  <li class="queue-ghost" aria-hidden="true"><span class="queue-fig"><svg>…</svg></span><strong>&nbsp;</strong><small>&nbsp;</small></li>
-</ol>
-```
-
 ### Space and Gap
 
 `space-*` puts the same vertical space between the direct children of a container. Apply it to the parent.
@@ -927,7 +898,7 @@ A few ways forward from one state, fused into one block with a hard purple shado
 
 ### Feature Row and Ranked List
 
-Information, not choices: the counterpart to the Action Stack. Nothing here is a button, so there is no coloured shadow, no hover and no tile around an icon. `.feature-row` is the one thing that stands above a list (who has it): purple, white text, a cyan `.eyebrow`, an optional `.feature-icon` with no box. Recolour it with `--row` and `--on-row` (e.g. `style="--row: var(--p-accent-3); --on-row: var(--p-text)"` for a cyan "free" row with dark text). `.ranked-list` is an `<ol>` that numbers itself in big faint numbers, rows split by thin rules; `aria-current` on an item marks "you": black with white text (not pink: pink is the one thing to do, and a row is none). `data-rank` gives an item its own number, so a shortened list keeps the real positions. `.ranked-fold` is a row without a number that opens in place: its `<details>` holds an `ol.ranked-list` of the folded items, flush inside. `.ranked-ghost` is where you'd land, not an entry yet: dashed and faint.
+Information, not choices: the counterpart to the Action Stack. Nothing here is a button, so there is no coloured shadow, no hover and no tile around an icon. `.feature-row` is the one thing that stands above a list (who has it): purple, white text, a cyan `.eyebrow`, an optional `.feature-icon` with no box. Recolour it with `--row` and `--on-row` (e.g. `style="--row: var(--p-accent-3); --on-row: var(--p-text)"` for a cyan "free" row with dark text). `.ranked-list` is an `<ol>` that numbers itself in big faint numbers, rows split by thin rules; `aria-current` on an item marks "you": black with white text (not pink: pink is the one thing to do, and a row is none). `data-rank` gives an item its own number, so a shortened list keeps the real positions.
 
 ```html
 <div class="feature-row">
@@ -941,17 +912,12 @@ Information, not choices: the counterpart to the Action Stack. Nothing here is a
 </ol>
 ```
 
-A long list, shortened (the first two, a fold, you):
+A long list, shortened (the first two, then you):
 
 ```html
 <ol class="ranked-list">
   <li data-rank="1"><strong>Mara</strong><small>Waiting since 11:02</small></li>
   <li data-rank="2"><strong>Ben</strong><small>Waiting since 11:15</small></li>
-  <li class="ranked-fold"><details><summary>3 more</summary><ol class="ranked-list">
-    <li data-rank="3"><strong>Kim</strong><small>Waiting since 11:40</small></li>
-    <li data-rank="4"><strong>Jo</strong><small>Waiting since 12:05</small></li>
-    <li data-rank="5"><strong>Ana</strong><small>Waiting since 12:20</small></li>
-  </ol></details></li>
   <li data-rank="6" aria-current="true"><strong>You</strong><small>Waiting since 12:40</small></li>
 </ol>
 ```
@@ -971,48 +937,12 @@ When it runs long, only the name is cut: wrap it in `.status-name` and it alone 
 <div class="status-line"><span class="status-dot" style="--dot: var(--p-accent-3)"></span><span class="status-text"><strong>Free right now</strong> · nobody waiting</span></div>
 ```
 
-### Name Badge
-
-A "HELLO / my name is" sticker you write your name into: a `<label>` that wraps its input, so the band's text is the input's accessible name. A `--p-border-thick` black border, the `--p-shadow-xl` shadow in purple, tilted -1.5deg; "Hello" in display type on a purple band. The input has no box, only a 3px dashed bottom line in big centred text; on focus the line turns pink and the field gets the purple focus ring (no lift).
-
-```html
-<label class="name-badge">
-  <span class="name-badge-hello">Hello</span>
-  <span class="name-badge-sub">my name is</span>
-  <input type="text" name="name" placeholder="your name" required maxlength="40" autocomplete="given-name">
-</label>
-```
-
-### Speech Bubbles
-
-Speech bubbles placed around a picture. `.bubble-stage` is `position: relative` and centres its content (the picture); its height comes from its content, or set a `min-height` inline. Each `.speech-bubble` is absolute: place it with `top`/`right`/`bottom`/`left`, colour it with `--bubble` (default white) and `--on-bubble` (default `--p-text`), tilt it with `--tilt`. Bold, one line, a `--p-border-thick` border and a `--p-shadow-md` black shadow; a black tail points down at the bottom left, or the bottom right with `.speech-bubble-right`.
-
-```html
-<div class="bubble-stage" style="min-height: 160px">
-  <svg …>…</svg>
-  <p class="speech-bubble" style="--bubble: var(--p-accent-3); top: 22px; left: 0; --tilt: -4deg">Free? Go go go!</p>
-  <p class="speech-bubble speech-bubble-right" style="--bubble: var(--p-accent-1); --on-bubble: #fff; top: 70px; right: 0; --tilt: 3deg">Mine. Back off.</p>
-</div>
-```
-
 ### Footnote
 
 The small grey line at the bottom of a card, with a symbol: it looks like `.field-hint`, the icon beside the text (`.footnote-icon` never shrinks). In a `space-*` stack it stands `--p-space-xl` off the element above, set apart from the buttons.
 
 ```html
 <p class="footnote"><span class="footnote-icon" aria-hidden="true">🔔</span>We'll ping you when it's your turn.</p>
-```
-
-### Step Cards
-
-Numbered steps as tilted sticker cards, for a short how-it-works. An `<ol>` with no bullets, cards 8px apart; each card a big number beside a caps title and a small line. White, `--p-border-thick` border, `--p-shadow-lg` shadow: the 1st black and straight, the 2nd purple tilted -1deg, the 3rd cyan tilted 0.8deg (then again in threes).
-
-```html
-<ol class="step-cards">
-  <li><span class="step-card-num">1</span><div><strong>Scan</strong><small>the QR code on the printer</small></div></li>
-  <li><span class="step-card-num">2</span><div><strong>Join</strong><small>with just your name</small></div></li>
-  <li><span class="step-card-num">3</span><div><strong>Claim</strong><small>the printer, or a spot</small></div></li>
-</ol>
 ```
 
 ### Entrance Animation
