@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.28.0](https://github.com/jostsg/palace-ui/compare/v0.27.0...v0.28.0) (2026-12-17)
+
+
+### ⚠ BREAKING CHANGES
+
+* removed .name-badge, .options-bar, .queue-strip, .step-cards, .speech-bubble/.bubble-stage, .ranked-fold and .ranked-ghost.
+
+### Features
+
+* drop patterns that belong to one app ([#67](https://github.com/jostsg/palace-ui/issues/67)) ([4effee8](https://github.com/jostsg/palace-ui/commit/4effee8e590d61a7ceb53a04a31af1a651878d6e))
+
 ## [0.27.0](https://github.com/jostsg/palace-ui/compare/v0.26.0...v0.27.0) (2026-12-15)
 
 
