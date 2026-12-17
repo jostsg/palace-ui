@@ -19,6 +19,9 @@ jobs:
       - id: rp
         uses: googleapis/release-please-action@v4
         with:
+          # Our own token, not GITHUB_TOKEN: GitHub starts no workflows for what
+          # GITHUB_TOKEN creates, so the release pull request would get no check.
+          token: ${{ secrets.RELEASE_PLEASE_TOKEN }}
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
       - if: steps.rp.outputs.release_created == 'true'
