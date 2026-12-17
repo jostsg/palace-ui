@@ -924,6 +924,23 @@ A long list, shortened (the first two, then you):
 </ol>
 ```
 
+### Toast
+
+A `.status` that floats over the bottom of the screen and goes on its own: it slides up, stays 5 s, then slides away and hides (CSS only, no script; with reduced motion it just appears and disappears). It is as wide as a `.container-narrow`'s content, centred, `--p-space-lg` above the bottom edge (plus the safe area), above the navbar and under a spotlight. It keeps the status's border and black shadow; the colour says what happened:
+
+- `.status-success`: you did something and it worked.
+- `.status-info`: done, and now it's someone else's move, or just so you know.
+- `.status-warning`: something happened to you while you weren't looking.
+
+Errors are not toasts: a message that must not be missed stays in the page (`.status-error`, `role="alert"`). Use `role="status"` so screen readers announce it. Show it once: render it on the page that follows the action (e.g. from a one-time cookie set on the redirect), so a reload doesn't show it again. Put it at the end of `<body>`: an ancestor with a `transform`, `filter` or `contain` would pin it to that box instead of the screen.
+
+```html
+<body>
+  …
+  <p class="status status-info toast" role="status">Asked. Lea and Max got pinged.</p>
+</body>
+```
+
 ### Status Line
 
 A slim line flush with the top and sides of a card, its first child: a square dot and one line of text. White, with a 2px black rule below. It cancels the card's `--p-space-lg` padding (`.card-static`, `.card-dialog`), so use it on those. The dot takes its colour from `--dot` (default `--p-text`); a `<strong>` in the text is small tracked caps.
