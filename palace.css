@@ -919,6 +919,20 @@ summary:focus-visible {
    box a status keeps its border and casts no shadow. */
 :is(.card, .card-static, .card-dialog, dialog, .navbar-menu-panel) .status { box-shadow: none; }
 
+/* Toast: a .status that floats over the bottom of the screen, as wide as a
+   .container-narrow's content, and goes on its own: it slides up, stays 5 s,
+   then slides away (CSS only). For news about what you just did; errors stay
+   in the page. Put it at the end of <body>, where no ancestor makes a
+   stacking context or a containing block for fixed elements. */
+.toast {
+  position: fixed; z-index: 150; /* above the navbar (100), under a spotlight (200) */
+  inset-inline: 0;
+  bottom: calc(var(--p-space-lg) + env(safe-area-inset-bottom, 0px));
+  width: min(calc(100% - 2 * var(--p-space-md)), calc(var(--p-container-narrow) - 2 * var(--p-space-md)));
+  margin-inline: auto; /* centres the fixed box between inset-inline: 0 */
+  animation: p-toast-in 0.2s ease-out both, p-toast-out 0.3s ease-in 5s forwards;
+}
+
 
 /* ══════════════════════════════════════════
    NAVBAR
@@ -1517,6 +1531,14 @@ pre {
 @keyframes p-fade-up {
   from { opacity: 0; transform: translateY(12px); }
   to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes p-toast-in {
+  from { opacity: 0; transform: translateY(var(--p-space-md)); }
+}
+
+@keyframes p-toast-out {
+  to { opacity: 0; transform: translateY(var(--p-space-md)); visibility: hidden; }
 }
 
 @keyframes p-gradient-shift {
