@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.29.0](https://github.com/jostsg/palace-ui/compare/v0.28.0...v0.29.0) (2026-12-17)
+
+
+### Features
+
+* spotlight; check-list keeps the card's spacing ([#69](https://github.com/jostsg/palace-ui/issues/69)) ([ccf9281](https://github.com/jostsg/palace-ui/commit/ccf9281e9555d3a4631119c9f03b92728cc5ed62))
+
 ## [0.28.0](https://github.com/jostsg/palace-ui/compare/v0.27.0...v0.28.0) (2026-12-17)
 
 
