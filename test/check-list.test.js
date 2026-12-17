@@ -49,3 +49,26 @@ test('.check-list in a space-* card: the card spaces it from what comes before',
   assert.equal(await page.$eval('.check-list', (el) => getComputedStyle(el).marginBottom), '0px');
   await page.close();
 });
+
+test('.check-action: a row\'s one action, a black link at the row\'s end; the row keeps its height', async () => {
+  const page = await render(`<main class="container-narrow"><ul class="check-list">
+    <li class="check-done" id=plain><strong>Passkey</strong><small>One tap where you added it</small></li>
+    <li class="check-done" id=row><strong>Email</strong><small>lea@example.com</small><a class="check-action" id=a href="#">Change</a></li>
+    <li class="check-done" id=wrapped><strong>Passkey</strong><small>One tap where you added it</small><x-driver><a class="check-action" id=c href="#">Change</a></x-driver></li>
+    <li class="check-done" id=long><strong>Email</strong><small>a-rather-long-address-at-a-long@company-name.example</small><a class="check-action" id=b href="#">Change</a></li>
+  </ul></main>`);
+  const box = (id) => page.$eval(id, (el) => el.getBoundingClientRect().toJSON());
+  const [plain, row, a] = await Promise.all([box('#plain'), box('#row'), box('#a')]);
+  assert.equal(row.height, plain.height, 'no extra line');
+  assert.ok(row.right - a.right <= 16 + 3 + 0.5, 'at the end, inside the padding');
+  assert.ok(Math.abs((a.top + a.height / 2) - (row.top + row.height / 2)) <= 1, 'centred');
+  const [wrapped, c] = await Promise.all([box('#wrapped'), box('#c')]);
+  assert.equal(wrapped.height, plain.height, 'in a wrapper: the same');
+  assert.ok(wrapped.right - c.right <= 16 + 3 + 0.5, 'in a wrapper: at the end too');
+  const [small, b] = await Promise.all([box('#long small'), box('#b')]);
+  assert.ok(small.right <= b.left, 'a long address wraps, never runs under the link');
+  const [color, border] = await page.$eval('#a', (el) => [getComputedStyle(el).color, getComputedStyle(el).borderBottomColor]);
+  assert.equal(color, 'rgb(10, 10, 10)', 'black: purple on green is 4:1, too little');
+  assert.equal(border, 'rgb(10, 10, 10)');
+  await page.close();
+});

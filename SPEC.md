@@ -1062,6 +1062,12 @@ What you have and what is still missing (ways to sign in, setup steps). A done r
 </ul>
 ```
 
+A row can carry one action, such as changing what it holds: a `.check-action` link as its last child. It sits at the row's end, beside both lines, so the row keeps its height, and it is black on every row (palace's purple on the green row is only 4:1). Use a plain word ("Change"), not an icon: an icon in a box reads as a second ✓.
+
+```html
+<li class="check-done"><strong>Email</strong><small>lea@example.com</small><a class="check-action" href="/ways/email">Change</a></li>
+```
+
 ### Spotlight
 
 Points out one control the first time someone needs it (where the help lives, a new setting). The page goes dark (`--p-overlay`), the control stays lit with a cyan ring, and a bubble with a sticker, one line and two buttons hangs under it. The whole thing is a form that records "seen": its dark layer `.spotlight-dim` is a submit button, so a tap anywhere dark dismisses it without JavaScript, and so does the bubble's outline button. The bubble's purple button goes to the thing itself. Show it once (the server decides, e.g. by a cookie), then render the plain control. Put it where the control lives, such as `.navbar-right`; no ancestor may make a stacking context. Keep `.spotlight-dim` out of the tab order (`tabindex="-1"`, `aria-hidden="true"`): the bubble's own button says the same.
