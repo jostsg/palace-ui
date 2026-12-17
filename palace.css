@@ -1936,7 +1936,7 @@ input.input-code {
    is a green box with a shadow; a row not done yet is dashed and grey. The ✓
    box comes from the stylesheet, so the markup is just the list. */
 /* ul.check-list: stronger than the list styling restored inside .container / .container-narrow. */
-ul.check-list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--p-space-md); }
+ul.check-list { list-style: none; padding: 0; display: grid; gap: var(--p-space-md); }
 .check-list > li {
   display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--p-space-md);
   margin: 0;
