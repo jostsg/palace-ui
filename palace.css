@@ -47,6 +47,12 @@
   --p-warning: #ffcc00;
   --p-info: var(--p-accent-3);
 
+  /* ── Focus ── */
+  /* The keyboard focus colour, and the text colour on it. A surface sets both
+     once (dark: cyan on black); every ring and sticker on it follows. */
+  --p-focus: var(--p-accent-2);
+  --p-focus-on: var(--p-text-on-fill);
+
   /* ── Disabled ── */
   --p-disabled-bg: #ddd;
   --p-disabled-text: #999;
@@ -360,8 +366,28 @@ a:hover {
 }
 
 a:focus-visible {
-  outline: var(--p-border-width) solid var(--p-accent-2);
+  outline: var(--p-border-width) solid var(--p-focus);
   outline-offset: 2px;
+}
+
+/* A text link (an <a> with no class) and a disclosure summary focus as a
+   sticker, not a box around a word: filled with the focus colour, text in
+   --p-focus-on. A 3px outline in the same colour is the sticker's edge, so
+   no word moves. Under the pointer focus wins: pink text on the fill would fail
+   contrast. Pressed is a short pink flash with dark text. */
+:is(a:not([class]), .disclosure > summary):focus-visible {
+  outline: var(--p-border-thick) solid var(--p-focus);
+  outline-offset: 0;
+  background: var(--p-focus);
+  color: var(--p-focus-on);
+  border-bottom-color: transparent;
+}
+:is(a:not([class]), .disclosure > summary):active {
+  outline: var(--p-border-thick) solid var(--p-accent-1);
+  outline-offset: 0;
+  background: var(--p-accent-1);
+  color: var(--p-dark);
+  border-bottom-color: transparent;
 }
 
 
@@ -533,7 +559,7 @@ button, .btn {
    the button keeps hover's lift and shadow; the ring closes onto its edge and
    lifts with it, and the shadow starts outside the ring. */
 button:focus-visible, .btn:focus-visible, .cta:focus-visible {
-  outline: var(--p-border-width) solid var(--p-accent-2);
+  outline: var(--p-border-width) solid var(--p-focus);
   outline-offset: var(--p-space-2xs);
   --focus-spread: var(--p-border-width);
 }
@@ -842,12 +868,12 @@ select.input-sm { padding-inline-end: 28px; }
   }
 }
 
-/* Checkboxes, radio buttons and disclosure summaries: the focus ring of links
-   and buttons, without the lift. */
+/* Checkboxes, radio buttons and summaries: the focus ring of buttons, without
+   the lift. (A .disclosure summary is a sticker instead, see Links.) */
 input[type="checkbox"]:focus-visible,
 input[type="radio"]:focus-visible,
 summary:focus-visible {
-  outline: var(--p-border-width) solid var(--p-accent-2);
+  outline: var(--p-border-width) solid var(--p-focus);
   outline-offset: 2px;
 }
 
@@ -899,6 +925,8 @@ summary:focus-visible {
    ══════════════════════════════════════════ */
 
 .navbar {
+  --p-focus: var(--p-accent-3);
+  --p-focus-on: var(--p-dark);
   background: var(--p-dark);
   display: flex;
   align-items: center;
@@ -956,6 +984,8 @@ summary:focus-visible {
 
 /* Light navbar variant — white background, no bottom border */
 .navbar-light {
+  --p-focus: var(--p-accent-2);
+  --p-focus-on: var(--p-text-on-fill);
   background: var(--p-surface);
   border-bottom: none;
 }
@@ -1054,7 +1084,7 @@ summary:focus-visible {
 }
 .navbar-menu > summary:hover,
 .navbar-menu[open] > summary { color: var(--p-accent-1); border-color: var(--p-accent-1); }
-.navbar-menu > summary:focus-visible { outline: 2px solid var(--p-accent-3); outline-offset: 2px; }
+.navbar-menu > summary:focus-visible { outline: 2px solid var(--p-focus); outline-offset: 2px; }
 /* Something to check: mark the item with .navbar-menu-attention. It gets a
    square pink dot after its text, and the menu holding it a dot in the
    summary's corner (inside it: the summary clips). A .hide-wide item is not
@@ -1084,6 +1114,9 @@ summary:focus-visible {
 
 /* Right-aligned under the summary: a navbar menu sits at the navbar's right. */
 .navbar-menu-panel {
+  /* A white panel on the dark navbar: back to the light surface's focus. */
+  --p-focus: var(--p-accent-2);
+  --p-focus-on: var(--p-text-on-fill);
   position: absolute;
   right: 0;
   top: calc(100% + 6px);
@@ -1135,9 +1168,10 @@ summary:focus-visible {
 /* One focus style for links and buttons: the button lift would spill past the panel. */
 .navbar-menu-panel a:focus-visible,
 .navbar-menu-panel button:focus-visible {
-  outline: 2px solid var(--p-accent-2);
+  outline: 2px solid var(--p-focus);
   outline-offset: -2px;
   color: var(--p-accent-2);
+  background: none;
   transform: none;
   box-shadow: none;
 }
@@ -1230,6 +1264,8 @@ pre {
 
 /* Dark code container (for key reveals, terminal output) */
 .code-reveal {
+  --p-focus: var(--p-accent-3);
+  --p-focus-on: var(--p-dark);
   padding: 20px;
   background: var(--p-dark);
   border: var(--p-border-width) solid var(--p-accent-3);
@@ -1254,8 +1290,8 @@ pre {
    ══════════════════════════════════════════ */
 
 /* A <details class="disclosure">: the summary is a small uppercase label in
-   the link colour, with a caret before it that turns down when open. Its focus
-   ring is the one every summary has. Padded to a 24px target. The content is
+   the link colour, with a caret before it that turns down when open. It
+   focuses as a sticker, like a text link (see Links). Padded to a 24px target. The content is
    spaced from the summary in :where(), so a space-* on the disclosure wins. */
 .disclosure > summary {
   /* Block-level, so the content's margin starts below it; as wide as its label. */
@@ -1273,8 +1309,8 @@ pre {
   list-style: none;
   cursor: pointer;
   transition: var(--p-transition);
-  /* Only the colours: the ring must not grow in from nothing. */
-  transition-property: color, outline-color;
+  /* Only the colours: the sticker must not grow in from nothing. */
+  transition-property: color, background-color;
 }
 .disclosure > summary::-webkit-details-marker { display: none; }
 .disclosure > summary::before {
@@ -1287,14 +1323,18 @@ pre {
 }
 .disclosure[open] > summary::before { transform: rotate(90deg); }
 .disclosure > summary:hover { color: var(--p-accent-1); }
+/* Focus and pressed win over hover's pink, which fails on their fill. */
+.disclosure > summary:focus-visible { color: var(--p-focus-on); }
+.disclosure > summary:active { color: var(--p-dark); }
 
 :where(.disclosure) > * + * { margin-top: var(--p-space-sm); }
 
-/* On the dark panel, purple is too faint: cyan like the panel's border, with
-   the cyan ring the navbar menu's summary has on the dark navbar. */
+/* On the dark panel, purple is too faint: cyan like the panel's border. Its
+   focus sticker is cyan too, from the panel's --p-focus. */
 .code-reveal .disclosure > summary { color: var(--p-accent-3); }
 .code-reveal .disclosure > summary:hover { color: var(--p-accent-1); }
-.code-reveal .disclosure > summary:focus-visible { outline-color: var(--p-accent-3); }
+.code-reveal .disclosure > summary:focus-visible { color: var(--p-focus-on); }
+.code-reveal .disclosure > summary:active { color: var(--p-dark); }
 
 
 /* ══════════════════════════════════════════
@@ -1399,6 +1439,8 @@ pre {
    white text, a hard shadow in an accent (--accent, pink by default). The
    gradient h1 and stickers keep their own colours on it; an eyebrow is cyan. */
 .poster {
+  --p-focus: var(--p-accent-3);
+  --p-focus-on: var(--p-dark);
   background: var(--p-dark);
   color: var(--p-text-on-fill);
   border: var(--p-border-thick) solid var(--p-dark);

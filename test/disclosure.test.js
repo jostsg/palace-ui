@@ -44,13 +44,6 @@ test('a .disclosure caret turns down when open', async () => {
   assert.match(open, /^matrix\((6\.\d+e-17|0), 1, -1, (6\.\d+e-17|0), 0, 0\)$/);
 });
 
-test('a focused .disclosure summary has the violet summary ring', async () => {
-  const page = await render(`<button id=a>a</button>${markup()}`);
-  const f = await focusSummary(page);
-  await page.close();
-  assert.deepEqual(f, [true, 'solid', '2px', '2px', violet]);
-});
-
 test('an open .disclosure spaces its content 8px from the summary and apart', async () => {
   const page = await render(markup('open'));
   const [s, c, p] = [await box(page, '#s'), await box(page, '#c'), await box(page, '#p')];
@@ -65,13 +58,11 @@ test('a closed .disclosure shows only its summary', async () => {
   assert.equal(shown, false);
 });
 
-test('inside .code-reveal a .disclosure summary is cyan with a cyan ring, and the panel spaces it', async () => {
+test('inside .code-reveal a .disclosure summary is cyan, and the panel spaces it', async () => {
   const page = await render(`<button id=a>a</button><div class=code-reveal><code id=k>printer@example.com</code><details class=disclosure id=d open><summary id=s>Show password</summary><code id=c>correct-horse</code></details></div>`);
   const color = await page.$eval('#s', (el) => getComputedStyle(el).color);
-  const f = await focusSummary(page);
   const [k, d, s, c] = [await box(page, '#k'), await box(page, '#d'), await box(page, '#s'), await box(page, '#c')];
   await page.close();
   assert.equal(color, cyan);
-  assert.deepEqual(f, [true, 'solid', '2px', '2px', cyan]);
   assert.deepEqual([d.top - k.bottom, c.top - s.bottom], [8, 8]);
 });
