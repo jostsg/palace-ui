@@ -1043,6 +1043,25 @@ What you have and what is still missing (ways to sign in, setup steps). A done r
 </ul>
 ```
 
+### Spotlight
+
+Points out one control the first time someone needs it (where the help lives, a new setting). The page goes dark (`--p-overlay`), the control stays lit with a cyan ring, and a bubble with a sticker, one line and two buttons hangs under it. The whole thing is a form that records "seen": its dark layer `.spotlight-dim` is a submit button, so a tap anywhere dark dismisses it without JavaScript, and so does the bubble's outline button. The bubble's purple button goes to the thing itself. Show it once (the server decides, e.g. by a cookie), then render the plain control. Put it where the control lives, such as `.navbar-right`; no ancestor may make a stacking context. Keep `.spotlight-dim` out of the tab order (`tabindex="-1"`, `aria-hidden="true"`): the bubble's own button says the same.
+
+```html
+<div class="navbar-right">
+  <form class="spotlight" method="post" action="/help/seen">
+    <button type="submit" class="spotlight-dim" tabindex="-1" aria-hidden="true"></button>
+    <a class="btn btn-sm btn-outline spotlight-target" href="/help">How it works</a>
+    <div class="spotlight-call space-sm" role="status">
+      <div class="tag-sticker" style="--accent: var(--p-accent-2)">New on this device?</div>
+      <p>The login and the house rules live up here. Always.</p>
+      <div class="gap-sm" style="display: flex"><a class="btn btn-sm btn-secondary" href="/help">Show me</a><button type="submit" class="btn btn-sm btn-outline">Got it</button></div>
+    </div>
+  </form>
+  <details class="navbar-menu">…</details>
+</div>
+```
+
 ### Visually Hidden
 
 `.visually-hidden` keeps text for screen readers and draws nothing: a label for an icon-only column, the name of the row an "Edit" button acts on.

@@ -42,3 +42,10 @@ test('.kbd-lg shows a code digit by digit, large; .input-code is a large, spaced
   assert.notEqual(spacing, 'normal');
   await page.close();
 });
+
+test('.check-list in a space-* card: the card spaces it from what comes before', async () => {
+  const page = await render(`<main class="container-narrow"><div class="card-static space-lg"><div class="tag-sticker tag-sticker-lg">Ways to sign in</div>${LIST}</div></main>`);
+  assert.equal(await page.$eval('.check-list', (el) => getComputedStyle(el).marginTop), '24px');
+  assert.equal(await page.$eval('.check-list', (el) => getComputedStyle(el).marginBottom), '0px');
+  await page.close();
+});

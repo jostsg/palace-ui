@@ -1514,6 +1514,22 @@
   </div>
 
   <div class="space-sm">
+    <h3>Spotlight</h3>
+    <p style="font-size: var(--p-text-sm); color: var(--p-text-secondary);">
+      <code>.spotlight</code> darkens the whole page, so no live demo here; the markup (see SPEC.md, Spotlight):
+    </p>
+    <pre><code>&lt;form class="spotlight" method="post" action="/help/seen"&gt;
+  &lt;button type="submit" class="spotlight-dim" tabindex="-1" aria-hidden="true"&gt;&lt;/button&gt;
+  &lt;a class="btn btn-sm btn-outline spotlight-target" href="/help"&gt;How it works&lt;/a&gt;
+  &lt;div class="spotlight-call space-sm" role="status"&gt;
+    &lt;div class="tag-sticker" style="--accent: var(--p-accent-2)"&gt;New on this device?&lt;/div&gt;
+    &lt;p&gt;The login and the house rules live up here. Always.&lt;/p&gt;
+    &lt;div class="gap-sm" style="display: flex"&gt;&lt;a class="btn btn-sm btn-secondary" href="/help"&gt;Show me&lt;/a&gt;&lt;button type="submit" class="btn btn-sm btn-outline"&gt;Got it&lt;/button&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/form&gt;</code></pre>
+  </div>
+
+  <div class="space-sm">
     <h3>Watermarks</h3>
     <p style="font-size: var(--p-text-sm); color: var(--p-text-secondary);">
       <code>.watermarks</code> is a specialized utility for fixed-position SVG backgrounds. It creates subtle, non-interactive visual texture behind page content. No live demo (it would cover the entire catalog), but here is the markup:
