@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.32.0](https://github.com/jostsg/palace-ui/compare/v0.31.0...v0.32.0) (2026-12-18)
+
+
+### Features
+
+* done button, code fill and countdown button ([#79](https://github.com/jostsg/palace-ui/issues/79)) ([e67681e](https://github.com/jostsg/palace-ui/commit/e67681e15cb47125c1a1665a554f37716684ca8b))
+
 ## [0.31.0](https://github.com/jostsg/palace-ui/compare/v0.30.1...v0.31.0) (2026-12-17)
 
 
