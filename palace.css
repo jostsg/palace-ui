@@ -511,6 +511,51 @@ button, .btn {
   box-shadow: var(--p-shadow-md) var(--focus-spread, 0) var(--p-error);
 }
 
+/* The done button: a button that says its action worked ("Copied"). Green
+   with a black label and border whatever variant it wears, so it needs no
+   variant of its own and hover doesn't change it. Same width as before:
+   swap the label, keep the button. A child svg (.tick) takes the label colour. */
+.btn.is-done,
+.btn.is-done:hover {
+  background: var(--p-success);
+  color: var(--p-text);
+  border-color: var(--p-text);
+}
+.btn.is-done:hover { box-shadow: var(--p-shadow-md) var(--focus-spread, 0) var(--p-text); }
+.btn.is-done {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.btn-block.is-done { display: flex; }
+.btn.is-done svg { fill: currentColor; flex: none; }
+
+/* The countdown button: a ring beside the label drains over --countdown
+   (default 5s) and, with it, the time until the next automatic action. Drawn
+   once per render, so a re-rendered button starts again. While the button, or
+   an ancestor, has .htmx-request (htmx sets it on the element that asks), the
+   ring spins: the arrow head shows it. */
+.btn-countdown {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.btn-block.btn-countdown { display: flex; }
+.countdown-ring { flex: none; }
+.countdown-ring-track { stroke: currentColor; opacity: 0.2; }
+.countdown-ring-left {
+  stroke: currentColor;
+  stroke-dasharray: 100;
+  animation: p-countdown-drain var(--countdown, 5s) linear both;
+}
+.countdown-ring-head { fill: currentColor; }
+.htmx-request .countdown-ring { animation: p-countdown-spin 1s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .countdown-ring, .countdown-ring-left { animation: none !important; }
+}
+
 /* CTA buttons (larger, for hero sections) */
 .cta {
   /* An inline block like .btn, centred by padding from the large control height. */
@@ -1525,6 +1570,25 @@ pre {
 
 
 /* ══════════════════════════════════════════
+   CODE FILL
+   ══════════════════════════════════════════ */
+
+/* A short code (6 digits and a gap) set as large as its box allows: the
+   wrapper is the size container, the number is 25.5 container widths tall
+   in type, so it spans the wrapper whatever the screen. */
+.code-fill { container-type: inline-size; }
+.code-fill-num {
+  margin: 0;
+  /* Longhands, not the shorthand: this size is the container's, not a type-scale step. */
+  font-family: var(--p-font-mono);
+  font-size: 25.5cqi;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+
+/* ══════════════════════════════════════════
    KEYFRAMES
    ══════════════════════════════════════════ */
 
@@ -1539,6 +1603,15 @@ pre {
 
 @keyframes p-toast-out {
   to { opacity: 0; transform: translateY(var(--p-space-md)); visibility: hidden; }
+}
+
+@keyframes p-countdown-drain {
+  from { stroke-dashoffset: 0; }
+  to   { stroke-dashoffset: 100; }
+}
+
+@keyframes p-countdown-spin {
+  to { transform: rotate(360deg); }
 }
 
 @keyframes p-gradient-shift {

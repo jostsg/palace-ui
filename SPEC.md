@@ -473,6 +473,53 @@ Size modifiers compose with any color variant. `.btn` works on `<button>` and on
 <button class="btn btn-primary" disabled>Processing...</button>
 ```
 
+### Done Button
+
+A button that says its action worked: `.is-done` on a `.btn` turns it green (`--p-success`) with a black label and border, whatever variant it wore, and hover keeps it green. Swap the label ("Copy" becomes "Copied") and put a pixel tick in front; keep the same button, so the width and the page don't move. The tick is an `svg` that takes the label colour (`currentColor`). Set it for about 2 s, then take the class off. `.btn-block.is-done` stays a full-width row. Say the result for screen readers in a hidden live region (`.visually-hidden`, `role="status"`).
+
+```html
+<button type="button" class="btn btn-lg btn-primary btn-block is-done">
+  <svg width="18" height="18" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true">
+    <rect x="1" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="6" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="6" y="3" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/>
+  </svg>
+  <span>Copied</span>
+</button>
+```
+
+### Code Fill
+
+A short code (six digits and a gap) set as large as its box allows. `.code-fill` on a wrapper makes it a size container; `.code-fill-num` on the number sets monospace type at 25.5 container widths (`25.5cqi`), so six digits plus one `0.3em` gap span the wrapper on any screen. The number never wraps. Keep the digits for the eye and give screen readers the plain code: hide the digits (`aria-hidden="true"`) and add a `.visually-hidden` copy.
+
+```html
+<div class="code-fill">
+  <p class="code-fill-num">
+    <span class="visually-hidden">Code: 4 8 2 1 9 3</span>
+    <span aria-hidden="true" style="display: flex">
+      <span>4</span><span>8</span><span>2</span><span style="width: 0.3em"></span><span>1</span><span>9</span><span>3</span>
+    </span>
+  </p>
+</div>
+```
+
+For a plain number, `482<span style="display: inline-block; width: 0.3em"></span>193` works the same.
+
+### Countdown Button
+
+A button with a ring that drains: the time until the next automatic action ("Check now" while the page checks every 5 s). `.btn-countdown` lays the ring and the label out as a centred row (`.btn-block.btn-countdown` stays full width). The `svg.countdown-ring` holds three parts: `.countdown-ring-track` (a faint full circle), `.countdown-ring-left` (the circle that drains, `pathLength="100"`, turned to start at the top) and `.countdown-ring-head` (an arrow on the circle's top, so a spin shows). The ring drains once over `--countdown` (default `5s`; set it on the button or an ancestor) and stays empty. It restarts when the button is rendered again, so re-render it with each automatic check.
+
+While the button or an ancestor has `.htmx-request` (htmx puts it on the element that asks) the ring spins. With reduced motion the ring stands still and full.
+
+```html
+<button type="button" class="btn btn-lg btn-outline btn-block btn-countdown" style="--countdown: 5s">
+  <svg class="countdown-ring" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+    <circle class="countdown-ring-track" cx="12" cy="12" r="9" fill="none" stroke-width="2.5"/>
+    <circle class="countdown-ring-left" cx="12" cy="12" r="9" fill="none" stroke-width="2.5" pathLength="100" transform="rotate(-90 12 12)"/>
+    <path class="countdown-ring-head" d="M12 0.5 L16 3 L12 5.5 Z"/>
+  </svg>
+  <span>Check now</span>
+</button>
+```
+
 ### Forms
 
 A `.field` holds a label, its control and an optional hint or error, with 8px between them. Labels have no margin of their own; always put a label and its control in a `.field`. Space a column of fields with `space-md`.
