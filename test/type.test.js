@@ -9,8 +9,9 @@ const css = readFileSync(new URL('../palace.css', import.meta.url), 'utf8').repl
 
 const scale = { '2xs': 11, xs: 12, sm: 13, md: 14, lg: 16, xl: 18, '2xl': 24, '3xl': 32, '4xl': 40 };
 const token = /^var\(--p-text-(2xs|xs|sm|md|lg|xl|2xl|3xl|4xl)\)$/;
-// A size relative to the parent (a key inside a button) follows the text around it.
-const relative = /^(inherit|[\d.]+em)$/;
+// A size relative to the parent (a key inside a button) follows the text around it;
+// one in container widths (.code-fill-num) follows its box, not the type scale.
+const relative = /^(inherit|[\d.]+em|[\d.]+cqi)$/;
 
 test('every font-size in palace.css is a --p-text-* token', () => {
   const bad = [];
