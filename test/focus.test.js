@@ -6,51 +6,82 @@ after(close);
 
 const kinds = ['btn btn-primary', 'btn btn-secondary', 'btn btn-outline', 'btn btn-danger', 'btn btn-danger-fill', 'cta cta-primary', 'cta cta-secondary', 'btn btn-sm btn-primary'];
 
-// Focus by keyboard, so :focus-visible matches; hover with the mouse.
-const state = async (cls, { focus = false, hover = false } = {}) => {
+// Focus by keyboard, so :focus-visible matches; hover with the mouse; press with the mouse button.
+const state = async (cls, { focus = false, hover = false, press = false } = {}) => {
   const page = await render(`<p style="padding:40px"><button id=a>A</button> <button id=b class="${cls}">Go</button></p>`);
   if (focus) { await page.focus('#a'); await page.keyboard.press('Tab'); }
-  if (hover) await page.hover('#b');
+  if (hover || press) await page.hover('#b');
+  if (press) await page.mouse.down();
   await page.evaluate(() => Promise.allSettled(document.getAnimations().map((a) => a.finished)));
   const s = await page.$eval('#b', (el) => {
-    const cs = getComputedStyle(el);
-    return { transform: cs.transform, boxShadow: cs.boxShadow, outlineStyle: cs.outlineStyle, outlineOffset: cs.outlineOffset, outlineColor: cs.outlineColor };
+    const cs = getComputedStyle(el); const after = getComputedStyle(el, '::after');
+    return { transform: cs.transform, boxShadow: cs.boxShadow, outlineStyle: cs.outlineStyle, background: cs.backgroundColor, color: cs.color, mark: after.content === 'none' ? null : after.backgroundImage.match(/rgb\([^)]*\)/)[0] };
   });
+  if (press) await page.mouse.up();
   await page.close();
   return s;
 };
 
 const violet = 'rgb(91, 76, 255)';
-const spread = (shadow) => shadow.match(/(-?[\d.]+px) (-?[\d.]+px) (-?[\d.]+px) (-?[\d.]+px)$/).slice(1);
+const black = 'rgb(10, 10, 10)';
+const filled = ['btn-primary', 'btn-secondary', 'btn-danger-fill', 'cta-primary'];
 
 for (const cls of kinds) {
-  test(`a focused .${cls.split(' ').at(-1)} is a violet ring 2px out, with no lift and no shadow`, async () => {
+  const name = cls.split(' ').at(-1);
+  test(`a focused .${name} shows the viewfinder, with no ring, no lift and no shadow`, async () => {
     const s = await state(cls, { focus: true });
-    assert.deepEqual(s, { transform: 'none', boxShadow: 'none', outlineStyle: 'solid', outlineOffset: '2px', outlineColor: violet });
+    assert.deepEqual([s.transform, s.boxShadow, s.outlineStyle], ['none', 'none', 'none']);
+    assert.equal(s.mark, filled.includes(name) ? black : violet, 'black on a fill, purple elsewhere');
   });
 
-  test(`a focused and hovered .${cls.split(' ').at(-1)} keeps hover's lift and shadow, the ring on its edge`, async () => {
+  test(`a focused and hovered .${name} keeps hover's lift and shadow untouched, the viewfinder purple`, async () => {
     const hover = await state(cls, { hover: true });
     const both = await state(cls, { focus: true, hover: true });
-    assert.equal(both.transform, hover.transform);
     assert.notEqual(hover.transform, 'none');
-    assert.equal(both.outlineOffset, '0px');
-    assert.equal(both.outlineColor, violet);
-    // Same colour and offset as hover's shadow; it grows by the ring's 2px to start outside it.
-    const [hx, hy, hb, hs] = spread(hover.boxShadow);
-    assert.deepEqual(spread(both.boxShadow), [hx, hy, hb, '2px']);
-    assert.equal(hs, '0px');
-    assert.equal(both.boxShadow.replace(/ -?[\d.]+px$/, ''), hover.boxShadow.replace(/ -?[\d.]+px$/, ''));
+    assert.deepEqual([both.transform, both.boxShadow], [hover.transform, hover.boxShadow]);
+    assert.equal(both.mark, violet);
+  });
+
+  test(`a pressed .${name} is back down with hover's colours`, async () => {
+    const hover = await state(cls, { hover: true });
+    const press = await state(cls, { press: true });
+    assert.deepEqual([press.transform, press.boxShadow], ['none', 'none']);
+    assert.deepEqual([press.background, press.color], [hover.background, hover.color]);
   });
 }
 
-test('a focused button inside .input-action has its ring on its edge', async () => {
+test('a bare <button> keeps the focus ring 2px out', async () => {
+  const page = await render('<button id=a>A</button>');
+  await page.keyboard.press('Tab');
+  const s = await page.$eval('#a', (el) => { const c = getComputedStyle(el); return [c.outlineStyle, c.outlineOffset, getComputedStyle(el, '::after').content]; });
+  await page.close();
+  assert.deepEqual(s, ['solid', '2px', 'none']);
+});
+
+test('in forced-colors mode a focused .btn shows a ring instead of the viewfinder', async () => {
+  const page = await render('<button id=b class="btn btn-primary">Go</button>');
+  await page.emulateMedia({ forcedColors: 'active' });
+  await page.keyboard.press('Tab');
+  assert.equal(await page.$eval('#b', (el) => getComputedStyle(el).outlineStyle), 'solid');
+  await page.close();
+});
+
+test('on a touch screen (hover: none) a tapped button does not stay lifted', async () => {
+  const page = await render('<p style="padding:40px"><button id=b class="btn btn-primary">Go</button></p>', { isMobile: true, hasTouch: true });
+  assert.equal(await page.evaluate(() => matchMedia('(hover: none)').matches), true);
+  await page.tap('#b');
+  await page.evaluate(() => Promise.allSettled(document.getAnimations().map((a) => a.finished)));
+  assert.deepEqual(await page.$eval('#b', (el) => { const c = getComputedStyle(el); return [c.transform, c.boxShadow]; }), ['none', 'none']);
+  await page.close();
+});
+
+test('a focused button inside .input-action stays where it is', async () => {
   const page = await render('<div class=input-action><input type=password id=i><button id=b class="btn btn-sm btn-outline">Show</button></div>');
   await page.focus('#i');
   await page.keyboard.press('Tab');
-  const s = await page.$eval('#b', (el) => [document.activeElement === el, getComputedStyle(el).outlineOffset]);
+  const s = await page.$eval('#b', (el) => [document.activeElement === el, getComputedStyle(el).position]);
   await page.close();
-  assert.deepEqual(s, [true, '0px']);
+  assert.deepEqual(s, [true, 'absolute']);
 });
 
 test('.btn-danger-fill: the error fill, a black label and border; dark with a red label on hover', async () => {

@@ -145,6 +145,21 @@ Offsets only; combine with a colour: `box-shadow: var(--p-shadow-md) var(--p-acc
 
 Shadows mark boxes that lie on the page: a bordered box inside a card or another shadowed box keeps its border and has no shadow.
 
+A shadow means height, not light. Every shadow falls down-right, as from one light source, and shows how far a box stands above what it lies on: a card lies on the page and casts one; what is printed on the card (a panel, a field, a status inside it) is part of its surface and casts none. A shadow on something that does not stand above its surface claims a sheet that is not there.
+
+**Controls: height belongs to the pointer.** The same states as Material 3's elevation, in palace's look (hard shadow, a visible lift, `0.1s`):
+
+| State | Height |
+|---|---|
+| Rest | Flat, no shadow |
+| Hover | Lifts up-left (`--p-lift-sm`, or `--p-lift-lg` for outline and CTA) and casts its shadow down-right |
+| Pressed (`:active`) | Back down: flat, no shadow, hover's colours kept |
+| Disabled | Flat, no shadow |
+| Focus | Never a lift. A `.btn`, `.cta` or tab shows a viewfinder (see Focus Visible) that lifts with it under the pointer and leaves the shadow alone |
+| Current (a tab, a pressed toggle) | Stays down, marked by its fill |
+
+So at rest a page shows shadows only on its boxes, and at most one control casts one: the one under the pointer. Touch has no hover (`@media (hover: none)`): a tap never leaves a control lifted, so a control must read as pressable flat, by its border and its label, and the lift is a bonus for a mouse. Anything new that is pressed (a tab, a chip that is a button) follows this table; it never lifts at rest and never keeps a shadow when pressed.
+
 | Token | Usage |
 |---|---|
 | `--p-shadow-xs` | Keys (`kbd`) |
@@ -710,7 +725,7 @@ Copy inside the field: `.code-copy` holds the value and an icon button, one line
 
 ### Tabs
 
-Sibling pages behind one menu entry (Rules, How it works, FAQ). `<nav class="tabs">` holds plain links in a row, each a control-high box with a black border, as wide as its label needs. The current page has `aria-current="page"` and is purple: where you are is second rank, pink stays the page's one action. Labels never wrap; keep them short. Each tab is a real page (the server renders it), so it works without JavaScript.
+Sibling pages behind one menu entry (Rules, How it works, FAQ). `<nav class="tabs">` holds plain links in a row, each a control-high box with a black border, as wide as its label needs. The current page has `aria-current="page"` and is purple: where you are is second rank, pink stays the page's one action. Labels never wrap; keep them short. A tab is a control (see Shadows): flat at rest, it lifts with a black `--p-shadow-md` on hover and drops back when pressed; the current tab stays down. Its colours never change under the pointer, and it focuses with the buttons' viewfinder. Each tab is a real page (the server renders it), so it works without JavaScript.
 
 ```html
 <nav class="tabs" aria-label="Help">
@@ -1185,7 +1200,8 @@ It is absolutely positioned where the text would have been, with no `top` or `le
 
 Focus takes its colour from `--p-focus` (purple by default; cyan on `.navbar`, `.code-reveal` and `.poster`), so it stays visible on every surface. There are two shapes:
 
-- **Controls ring.** Buttons, links with a class, checkboxes, radio buttons and `<summary>` show `:focus-visible` as a `2px` outline in `--p-focus`, `2px` out.
+- **Viewfinder.** A `.btn`, a `.cta` and a tab show `:focus-visible` as four brackets in their corners, `3px` thick and `8px` long, `4px` inside the border: camera focus, drawn on the button. The brackets lift with the button under the pointer and leave its hover shadow alone, so focus and hover never fight. They are `--p-focus`, and black (`--p-dark`) on a filled button at rest (primary, secondary, danger fill, done, the current tab), where purple would not show. In forced-colours mode, which drops backgrounds, the brackets become a ring.
+- **Controls ring.** A bare `<button>` (no `.btn`), links with a class, checkboxes, radio buttons and `<summary>` show `:focus-visible` as a `2px` outline in `--p-focus`, `2px` out. Brackets would not fit a checkbox.
 - **Text items sticker.** A text link (an `<a>` with no class) and a `.disclosure` summary become a sticker: filled with `--p-focus`, text in `--p-focus-on`, the underline hidden, a `3px` outline in the same colour as its edge. Nothing moves. Under the pointer focus wins (pink text would fail on the fill). Pressed is a short pink flash with dark text. A box around a word reads as a browser default; the sticker is palace's own language.
 
 | Text item | On white | On `.navbar`, `.code-reveal`, `.poster` |

@@ -447,14 +447,14 @@ button, .btn {
   color: var(--p-text-on-fill);
   border-color: var(--p-accent-1);
 }
-/* Hover lifts a button and drops its shadow. A focused button's ring is its
-   edge while hovered, so the shadow grows by --focus-spread to start there. */
+/* Hover lifts a button and drops its shadow (see SPEC Shadows: height
+   belongs to the pointer). */
 .btn-primary:hover {
   background: var(--p-dark);
   color: var(--p-accent-1);
   border-color: var(--p-dark);
   transform: var(--p-lift-sm);
-  box-shadow: var(--p-shadow-md) var(--focus-spread, 0) var(--p-accent-1);
+  box-shadow: var(--p-shadow-md) var(--p-accent-1);
 }
 
 .btn-secondary {
@@ -467,7 +467,7 @@ button, .btn {
   color: var(--p-text-on-fill);
   border-color: var(--p-dark);
   transform: var(--p-lift-sm);
-  box-shadow: var(--p-shadow-md) var(--focus-spread, 0) var(--p-accent-2);
+  box-shadow: var(--p-shadow-md) var(--p-accent-2);
 }
 
 .btn-outline {
@@ -480,7 +480,7 @@ button, .btn {
   color: var(--p-text-on-fill);
   border-color: var(--p-text);
   transform: var(--p-lift-lg);
-  box-shadow: var(--p-shadow-lg) var(--focus-spread, 0) var(--p-accent-2);
+  box-shadow: var(--p-shadow-lg) var(--p-accent-2);
 }
 
 .btn-danger {
@@ -493,7 +493,7 @@ button, .btn {
   color: var(--p-text);
   border-color: var(--p-error);
   transform: var(--p-lift-sm);
-  box-shadow: var(--p-shadow-sm) var(--focus-spread, 0) var(--p-dark);
+  box-shadow: var(--p-shadow-sm) var(--p-dark);
 }
 
 /* The filled danger button: the main action of a confirmation ("Delete this
@@ -508,7 +508,7 @@ button, .btn {
   color: var(--p-error);
   border-color: var(--p-dark);
   transform: var(--p-lift-sm);
-  box-shadow: var(--p-shadow-md) var(--focus-spread, 0) var(--p-error);
+  box-shadow: var(--p-shadow-md) var(--p-error);
 }
 
 /* The done button: a button that says its action worked ("Copied"). Green
@@ -521,7 +521,7 @@ button, .btn {
   color: var(--p-text);
   border-color: var(--p-text);
 }
-.btn.is-done:hover { box-shadow: var(--p-shadow-md) var(--focus-spread, 0) var(--p-text); }
+.btn.is-done:hover { box-shadow: var(--p-shadow-md) var(--p-text); }
 .btn.is-done {
   display: inline-flex;
   align-items: center;
@@ -584,7 +584,7 @@ button, .btn {
   color: var(--p-accent-1);
   border-color: var(--p-dark);
   transform: var(--p-lift-lg);
-  box-shadow: var(--p-shadow-lg) var(--focus-spread, 0) var(--p-accent-1);
+  box-shadow: var(--p-shadow-lg) var(--p-accent-1);
 }
 .cta-secondary {
   background: transparent;
@@ -596,20 +596,46 @@ button, .btn {
   color: var(--p-accent-2);
   border-color: var(--p-text);
   transform: var(--p-lift-lg);
-  box-shadow: var(--p-shadow-lg) var(--focus-spread, 0) var(--p-accent-2);
+  box-shadow: var(--p-shadow-lg) var(--p-accent-2);
 }
 
-/* Focus-visible (keyboard accessibility). Height belongs to the pointer: focus
-   is a ring and never lifts a button or drops a shadow. Focused and hovered,
-   the button keeps hover's lift and shadow; the ring closes onto its edge and
-   lifts with it, and the shadow starts outside the ring. */
-button:focus-visible, .btn:focus-visible, .cta:focus-visible {
+/* Focus-visible (keyboard accessibility). A bare <button> shows a ring 2px out.
+   A .btn or .cta shows a viewfinder: four brackets in its corners, drawn on the
+   button. They lift with it and leave the hover shadow alone, so focus and
+   hover never fight. Focus itself never lifts or drops a shadow. The brackets
+   are --p-focus (purple; cyan on dark surfaces) and black on a filled button
+   at rest, where purple would not show. */
+button:not(.btn, .cta):focus-visible {
   outline: var(--p-border-width) solid var(--p-focus);
   outline-offset: var(--p-space-2xs);
-  --focus-spread: var(--p-border-width);
 }
-button:focus-visible:hover, .btn:focus-visible:hover, .cta:focus-visible:hover {
-  outline-offset: 0;
+.btn:focus-visible, .cta:focus-visible { outline: none; }
+/* :where() keeps a positioned button (.input-action) where it is. */
+:where(.btn, .cta):focus-visible { position: relative; }
+:is(.btn, .cta, .tabs a):focus-visible::after {
+  --l: var(--p-space-sm);
+  --w: var(--p-border-thick);
+  --c: var(--focus-mark, var(--p-focus));
+  content: "";
+  position: absolute;
+  inset: var(--p-space-xs);
+  pointer-events: none;
+  background:
+    linear-gradient(var(--c) 0 0) left top / var(--l) var(--w) no-repeat,
+    linear-gradient(var(--c) 0 0) left top / var(--w) var(--l) no-repeat,
+    linear-gradient(var(--c) 0 0) right top / var(--l) var(--w) no-repeat,
+    linear-gradient(var(--c) 0 0) right top / var(--w) var(--l) no-repeat,
+    linear-gradient(var(--c) 0 0) left bottom / var(--l) var(--w) no-repeat,
+    linear-gradient(var(--c) 0 0) left bottom / var(--w) var(--l) no-repeat,
+    linear-gradient(var(--c) 0 0) right bottom / var(--l) var(--w) no-repeat,
+    linear-gradient(var(--c) 0 0) right bottom / var(--w) var(--l) no-repeat;
+}
+:is(.btn-primary, .btn-secondary, .btn-danger-fill, .cta-primary) { --focus-mark: var(--p-dark); }
+.btn.is-done, .tabs a[aria-current="page"] { --focus-mark: var(--p-dark); }
+:is(.btn-primary, .btn-secondary, .btn-danger-fill, .cta-primary):hover { --focus-mark: var(--p-focus); }
+/* Forced colours drop backgrounds, and with them the brackets: a ring instead. */
+@media (forced-colors: active) {
+  .btn:focus-visible, .cta:focus-visible, .tabs a:focus-visible { outline: var(--p-border-width) solid CanvasText; outline-offset: var(--p-space-2xs); }
 }
 
 /* Disabled state (all buttons) */
@@ -620,6 +646,16 @@ button:disabled, .btn:disabled, .cta:disabled {
   cursor: not-allowed;
   transform: none;
   box-shadow: none;
+}
+
+/* Pressed puts a button back down: flat, no shadow, hover's colours kept.
+   The extra .btn.is-done in :is() only lifts the specificity over the done
+   button's hover. */
+:is(button, .btn, .cta, .btn.is-done):active:not(:disabled) { transform: none; box-shadow: none; }
+
+/* Touch has no hover: a tap must not leave a control lifted. */
+@media (hover: none) {
+  :is(button, .btn, .cta, .tabs a, .btn.is-done):hover { transform: none; box-shadow: none; }
 }
 
 
@@ -861,7 +897,7 @@ select.input-sm { padding-inline-end: 28px; }
   transform: var(--p-lift-sm);
 }
 /* The button's ring sits on its edge, inside the field. */
-.input-action > :is(.btn, button):focus-visible { outline-offset: 0; }
+.input-action > button:not(.btn):focus-visible { outline-offset: 0; }
 
 /* A label, its control and an optional hint or error, spaced by --p-space-sm. */
 .field {
@@ -1409,12 +1445,19 @@ pre {
   background: var(--p-surface);
   border: var(--p-border-width) solid var(--p-text);
 }
-.tabs a:hover { color: var(--p-accent-1); border-color: var(--p-text); }
+/* A tab is a control: flat at rest, it lifts on hover and drops back when
+   pressed; the current tab stays down. Its colours never change. Focus is the
+   buttons' viewfinder, not a text link's sticker or pink flash. */
+.tabs a {
+  position: relative;
+  transition: var(--p-transition);
+  transition-property: transform, box-shadow;
+}
+.tabs a:not([aria-current="page"]):hover { transform: var(--p-lift-sm); box-shadow: var(--p-shadow-md) var(--p-text); }
+.tabs a:not([aria-current="page"]):active { transform: none; box-shadow: none; }
 .tabs a[aria-current="page"] { color: var(--p-text-on-fill); background: var(--p-accent-2); }
-/* A box, so focus is a ring like a button's, not a text link's sticker. */
 .tabs a:is(:focus-visible, :active) {
-  outline: var(--p-border-width) solid var(--p-focus);
-  outline-offset: var(--p-space-2xs);
+  outline: none;
   color: var(--p-text);
   background: var(--p-surface);
   border-color: var(--p-text);
