@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.37.0](https://github.com/jostsg/palace-ui/compare/v0.36.0...v0.37.0) (2026-12-21)
+
+
+### Features
+
+* secret field: the eye is struck through while the secret shows ([#89](https://github.com/jostsg/palace-ui/issues/89)) ([4d2045e](https://github.com/jostsg/palace-ui/commit/4d2045e7024142f76122f366c4a185140c0483d8))
+
 ## [0.36.0](https://github.com/jostsg/palace-ui/compare/v0.35.0...v0.36.0) (2026-12-21)
 
 
