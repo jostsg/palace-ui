@@ -57,3 +57,36 @@ test('.code-copy button: cyan, green when done', async () => {
   assert.equal(await page.$eval('#btn', (el) => getComputedStyle(el).color), 'rgb(0, 255, 136)');
   await page.close();
 });
+
+const SECRET = `<main style="padding: 16px; width: 288px"><div class="code-reveal"><div id=f class="code-copy"><code><span id=m class="code-mask" aria-hidden="true">••••••••</span><span id=v class="code-value">correct-horse-battery</span></code><label id=eye class="code-show"><input id=cb type="checkbox" aria-label="Show password"><svg width="20" height="20"></svg></label><button id=btn type="button" aria-label="Copy">x</button></div></div></main>`;
+
+test('.code-copy secret: dots until the eye is ticked, then the value; works without JavaScript (the page has no script)', async () => {
+  const page = await render(SECRET, { width: 320 });
+  const shown = () => page.evaluate(() => [getComputedStyle(document.getElementById('m')).display, getComputedStyle(document.getElementById('v')).display]);
+  assert.deepEqual(await shown(), ['inline', 'none']);
+  await page.click('#eye');
+  assert.deepEqual(await shown(), ['none', 'inline']);
+  await page.click('#eye');
+  assert.deepEqual(await shown(), ['inline', 'none']);
+  await page.close();
+});
+
+test('.code-copy secret: the eye is a control-high cyan square like the copy button, one line', async () => {
+  const page = await render(SECRET, { width: 320 });
+  const [eye, btn, f] = await Promise.all(['#eye', '#btn', '#f'].map((s) => box(page, s)));
+  assert.equal(eye.width, btn.width); assert.equal(eye.height, btn.height); assert.equal(eye.top, btn.top);
+  assert.equal(f.height, btn.height + 2, 'the field is one row');
+  const c = await page.$eval('#eye', (el) => getComputedStyle(el).color);
+  assert.equal(c, await page.$eval('#btn', (el) => getComputedStyle(el).color));
+  await page.close();
+});
+
+test('.code-copy secret: keyboard focus on the eye shows a ring on the eye', async () => {
+  const page = await render(SECRET, { width: 320 });
+  await page.focus('#cb'); await page.keyboard.press('Tab'); await page.keyboard.press('Shift+Tab');
+  const s = await page.$eval('#eye', (el) => [el.matches(':has(input:focus-visible)'), getComputedStyle(el).outlineStyle]);
+  assert.deepEqual(s, [true, 'solid']);
+  await page.keyboard.press('Space');
+  assert.equal(await page.$eval('#v', (el) => getComputedStyle(el).display), 'inline');
+  await page.close();
+});
