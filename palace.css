@@ -1366,7 +1366,7 @@ pre {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.code-copy button {
+.code-copy :is(button, .code-show) {
   flex: none;
   width: var(--p-control-height);
   min-height: var(--p-control-height);
@@ -1378,10 +1378,21 @@ pre {
   border: 0;
   border-left: var(--p-border-thin) solid var(--p-border-dark);
 }
-.code-copy button svg { fill: currentColor; }
-.code-copy button:hover { color: var(--p-accent-1); background: none; transform: none; box-shadow: none; }
+.code-copy :is(button, .code-show) svg { fill: currentColor; }
+.code-copy :is(button, .code-show):hover { color: var(--p-accent-1); background: none; transform: none; box-shadow: none; }
 .code-copy button.is-done { color: var(--p-success); }
 .code-copy button:focus-visible { outline-offset: calc(-1 * var(--p-border-width) - var(--p-space-2xs)); }
+/* A secret: dots until the eye is ticked. The eye is a label around a real
+   checkbox, so showing works without JavaScript and is a toggle to assistive
+   tech; the copy button still copies the value while it is hidden. */
+.code-show { cursor: pointer; margin: 0; }
+.code-show input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.code-show:has(input:focus-visible) {
+  outline: var(--p-border-width) solid var(--p-focus);
+  outline-offset: calc(-1 * var(--p-border-width) - var(--p-space-2xs));
+}
+.code-copy:has(.code-show input:checked) .code-mask,
+.code-copy:not(:has(.code-show input:checked)) .code-value { display: none; }
 
 
 /* ══════════════════════════════════════════

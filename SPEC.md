@@ -708,6 +708,12 @@ Copy inside the field: `.code-copy` holds the value and an icon button, one line
 </div>
 ```
 
+A secret (a password, a key) shows dots until asked: the value goes in `<span class="code-value">`, the dots in `<span class="code-mask" aria-hidden="true">`, and a `<label class="code-show">` with a checkbox and an eye icon sits before the copy button. Ticked, the value replaces the dots. It is a real checkbox, so showing works without JavaScript and reads as a toggle; give the checkbox an `aria-label` ("Show password"). The copy button copies the value whether it is shown or not, so nobody has to show a password to use it.
+
+```html
+<div class="code-copy"><code><span class="code-mask" aria-hidden="true">••••••••••••</span><span class="code-value">correct-horse-battery</span></code><label class="code-show"><input type="checkbox" aria-label="Show password"><svg width="20" height="20" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 2h4v1H3zM1 3h2v1H1zM7 3h2v1H7zM0 4h1v2H0zM9 4h1v2H9zM1 6h2v1H1zM7 6h2v1H7zM3 7h4v1H3zM4 4h2v2H4z"/></svg></label><button type="button" aria-label="Copy password"><svg width="20" height="20" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 0h7v1H3zM3 1h1v5H3zM9 1h1v6H9zM5 6h5v1H5zM0 3h6v1H0zM0 4h1v6H0zM5 4h1v2H5zM1 9h5v1H1zM5 7h1v2H5z"/></svg></button></div>
+```
+
 ### Tabs
 
 Sibling pages behind one menu entry (Rules, How it works, FAQ). `<nav class="tabs">` holds plain links in a row, each a control-high box with a black border, as wide as its label needs. The current page has `aria-current="page"` and is purple: where you are is second rank, pink stays the page's one action. Labels never wrap; keep them short. Each tab is a real page (the server renders it), so it works without JavaScript.
