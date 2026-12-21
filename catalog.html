@@ -846,6 +846,18 @@
   </div>
 
   <div class="space-sm">
+    <h3>Copy in the Field</h3>
+    <p><code>.code-copy</code>: the value and an icon button in one line; a long value ends in an ellipsis. <code>.is-done</code> after a copy.</p>
+    <div data-source>
+      <div class="code-reveal" style="max-width: 320px;">
+        <p class="eyebrow" style="color: var(--p-accent-3);">Shared account</p>
+        <div class="code-copy"><code>a-very-long-shared-printer-account@example.com</code><button type="button" aria-label="Copy email"><svg width="20" height="20" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 0h7v1H3zM3 1h1v5H3zM9 1h1v6H9zM5 6h5v1H5zM0 3h6v1H0zM0 4h1v6H0zM5 4h1v2H5zM1 9h5v1H1zM5 7h1v2H5z"/></svg></button></div>
+        <div class="code-copy"><code>correct-horse-battery</code><button type="button" class="is-done" aria-label="Password copied"><svg width="20" height="20" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 4h1v1H1zM2 5h1v1H2zM3 6h1v1H3zM4 5h1v1H4zM5 4h1v1H5zM6 3h1v1H6zM7 2h1v1H7z"/></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="space-sm">
     <h3>Disclosure</h3>
     <p><code>&lt;details class="disclosure"&gt;</code>: a small uppercase summary with a caret; the content 8px below. Cyan inside <code>.code-reveal</code>.</p>
     <div data-source class="space-md">
@@ -1275,6 +1287,18 @@
     <p class="eyebrow" style="color: var(--p-accent-1);">Components</p>
     <h2 id="navbars">Navbar</h2>
     <p class="subtitle">Dark (default) and light variants.</p>
+  </div>
+
+  <div class="space-sm">
+    <h3>Tabs</h3>
+    <p>Sibling pages behind one menu entry. The current page (<code>aria-current="page"</code>) is purple.</p>
+    <div data-source>
+      <nav class="tabs" aria-label="Help" style="max-width: 400px;">
+        <a href="#navbars" aria-current="page">Rules</a>
+        <a href="#navbars">How it works</a>
+        <a href="#navbars">FAQ</a>
+      </nav>
+    </div>
   </div>
 
   <div class="space-sm">

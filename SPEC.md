@@ -699,6 +699,27 @@ Dark reveal panel (for secrets, API keys, terminal output). It puts 8px between 
 </div>
 ```
 
+Copy inside the field: `.code-copy` holds the value and an icon button, one line, always. A value too long for the field ends in an ellipsis (select-all and the button still take all of it). The button is a control-high square, cyan like the panel's border, pink on hover; `.is-done` turns it green with a tick for the moment after a copy. Give it an `aria-label`. Without JavaScript, hide the button (`hidden`) and the value stays selectable. A `.code-reveal` (and anything in a `.step`) may shrink, so the field truncates instead of widening the page.
+
+```html
+<div class="code-reveal">
+  <p class="eyebrow" style="color: var(--p-accent-3);">Shared account</p>
+  <div class="code-copy"><code>printer@example.com</code><button type="button" aria-label="Copy email"><svg width="20" height="20" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 0h7v1H3zM3 1h1v5H3zM9 1h1v6H9zM5 6h5v1H5zM0 3h6v1H0zM0 4h1v6H0zM5 4h1v2H5zM1 9h5v1H1zM5 7h1v2H5z"/></svg></button></div>
+</div>
+```
+
+### Tabs
+
+Sibling pages behind one menu entry (Rules, How it works, FAQ). `<nav class="tabs">` holds plain links in a row, each a control-high box with a black border, as wide as its label needs. The current page has `aria-current="page"` and is purple: where you are is second rank, pink stays the page's one action. Labels never wrap; keep them short. Each tab is a real page (the server renders it), so it works without JavaScript.
+
+```html
+<nav class="tabs" aria-label="Help">
+  <a href="/help" aria-current="page">Rules</a>
+  <a href="/help/how">How it works</a>
+  <a href="/help/faq">FAQ</a>
+</nav>
+```
+
 ### Disclosure
 
 `<details class="disclosure">` hides content behind a summary (show a password, more detail). The summary is a small uppercase label (11px, bold, tracked), as wide as its text, in accent-2 (purple) with a caret before it that turns down when open; it turns pink on hover and focuses as a sticker, like a text link (see Focus Visible). It is padded to a 24px target. The content sits 8px below the summary, and its children 8px apart (put inline content such as a bare `<code>` in a block, or it gets no space); a `space-*` on the disclosure wins. Use a real `<summary>` and no script.
