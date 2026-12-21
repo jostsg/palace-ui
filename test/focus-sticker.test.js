@@ -76,9 +76,15 @@ test('a link with a class keeps the ring, in the surface focus colour', async ()
   assert.deepEqual([onDark.outline, onDark.outlineColor], ['solid', cyan]);
 });
 
-test('a focused button on a dark surface has a cyan ring', async () => {
-  const s = await focused('<div class=poster><button id=t class="btn btn-primary">Go</button></div>');
+test('on a dark surface a bare button has a cyan ring, and a .btn cyan viewfinder brackets', async () => {
+  const s = await focused('<div class=poster><button id=t>Go</button></div>');
   assert.deepEqual([s.outline, s.outlineColor], ['solid', cyan]);
+  const b = await focused('<div class=poster><button id=t class="btn btn-outline">Go</button></div>');
+  assert.equal(b.outline, 'none');
+  const page = await render('<div class=poster><button id=t class="btn btn-outline">Go</button></div>');
+  await page.keyboard.press('Tab');
+  assert.match(await page.$eval('#t', (el) => getComputedStyle(el, '::after').backgroundImage), /rgb\(0, 229, 255\)/);
+  await page.close();
 });
 
 test('a pressed text link and .disclosure summary flash pink with dark text', async () => {

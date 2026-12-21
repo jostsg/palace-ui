@@ -4,9 +4,9 @@ import { fileURLToPath } from 'node:url';
 const css = fileURLToPath(new URL('../palace.css', import.meta.url));
 let browser;
 
-export async function render(html, { width = 800 } = {}) {
+export async function render(html, { width = 800, ...context } = {}) {
   browser ??= await chromium.launch({ channel: 'chrome', headless: true });
-  const page = await browser.newPage({ viewport: { width, height: 600 } });
+  const page = await browser.newPage({ viewport: { width, height: 600 }, ...context });
   await page.setContent(html);
   await page.addStyleTag({ path: css });
   // Controls and cards transition when the stylesheet lands; measure once they settle.

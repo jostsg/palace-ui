@@ -23,11 +23,39 @@ test('.tabs: one row, control height, no label wraps at 320px', async () => {
   await page.close();
 });
 
-test('.tabs: focus is a ring, not a text-link sticker', async () => {
+const tab = (page, id) => page.$eval(id, (el) => { const c = getComputedStyle(el); const a = getComputedStyle(el, '::after'); return { transform: c.transform, boxShadow: c.boxShadow, color: c.color, background: c.backgroundColor, outline: c.outlineStyle, mark: a.content === 'none' ? null : a.backgroundImage.match(/rgb\([^)]*\)/)[0] }; });
+const settle = (page) => page.evaluate(() => Promise.allSettled(document.getAnimations().map((a) => a.finished)));
+
+test('.tabs: hover lifts a tab with a black shadow and keeps its colours; the current tab stays down', async () => {
   const page = await render(TABS);
-  await page.keyboard.press('Tab'); await page.keyboard.press('Tab');
-  const s = await page.$eval('#b', (el) => { const c = getComputedStyle(el); return [el.matches(':focus-visible'), c.backgroundColor, c.outlineStyle]; });
-  assert.deepEqual(s, [true, 'rgb(255, 255, 255)', 'solid']);
+  await page.hover('#b'); await settle(page);
+  const b = await tab(page, '#b');
+  assert.notEqual(b.transform, 'none');
+  assert.equal(b.boxShadow, 'rgb(10, 10, 10) 3px 3px 0px 0px');
+  assert.deepEqual([b.color, b.background], ['rgb(10, 10, 10)', 'rgb(255, 255, 255)']);
+  await page.hover('#a'); await settle(page);
+  const a = await tab(page, '#a');
+  assert.deepEqual([a.transform, a.boxShadow, a.color], ['none', 'none', 'rgb(255, 255, 255)']);
+  await page.close();
+});
+
+test('.tabs: pressed is back down, with no ring and no pink flash', async () => {
+  const page = await render(TABS);
+  await page.hover('#b'); await page.mouse.down(); await settle(page);
+  const b = await tab(page, '#b');
+  await page.mouse.up();
+  assert.deepEqual([b.transform, b.boxShadow, b.outline, b.color, b.background], ['none', 'none', 'none', 'rgb(10, 10, 10)', 'rgb(255, 255, 255)']);
+  await page.close();
+});
+
+test('.tabs: focus is the viewfinder, not a ring or a text-link sticker; black on the current tab', async () => {
+  const page = await render(TABS);
+  await page.keyboard.press('Tab');
+  const a = await tab(page, '#a');
+  await page.keyboard.press('Tab');
+  const b = await tab(page, '#b');
+  assert.deepEqual([b.background, b.outline, b.mark], ['rgb(255, 255, 255)', 'none', 'rgb(91, 76, 255)']);
+  assert.deepEqual([a.background, a.mark], ['rgb(91, 76, 255)', 'rgb(10, 10, 10)']);
   await page.close();
 });
 
