@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.36.0](https://github.com/jostsg/palace-ui/compare/v0.35.0...v0.36.0) (2026-12-21)
+
+
+### Features
+
+* controls get their height from the pointer; viewfinder focus ([#87](https://github.com/jostsg/palace-ui/issues/87)) ([316f99a](https://github.com/jostsg/palace-ui/commit/316f99aaded8f0ead4b32eb49bdc11d7aa86da7a))
+
 ## [0.35.0](https://github.com/jostsg/palace-ui/compare/v0.34.0...v0.35.0) (2026-12-21)
 
 
