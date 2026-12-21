@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.35.0](https://github.com/jostsg/palace-ui/compare/v0.34.0...v0.35.0) (2026-12-21)
+
+
+### Features
+
+* secret field: dots until the eye is ticked, copy still copies ([#85](https://github.com/jostsg/palace-ui/issues/85)) ([af4725e](https://github.com/jostsg/palace-ui/commit/af4725e1b08795a65589cef7b1ae155ea7b11d23))
+
 ## [0.34.0](https://github.com/jostsg/palace-ui/compare/v0.33.0...v0.34.0) (2026-12-21)
 
 
