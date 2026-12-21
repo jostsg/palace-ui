@@ -1003,6 +1003,14 @@ When it runs long, only the name is cut: wrap it in `.status-name` and it alone 
 <div class="status-line"><span class="status-dot" style="--dot: var(--p-accent-3)"></span><span class="status-text"><strong>Free right now</strong> · nobody waiting</span></div>
 ```
 
+When the line reports a connection (a live feed, a device that reports in), use the dot's three states instead of a colour of your own, so every product says it the same way: `.is-live` (green, `--p-success`) while it is connected, `.is-pending` (yellow, `--p-warning`) while it is on its way back by itself, `.is-off` (an empty square, `--p-surface`) when there is no connection. Say the state in the text too; the colour alone is not enough.
+
+```html
+<div class="status-line"><span class="status-dot is-live"></span><span class="status-text"><strong>Live</strong> · connected</span></div>
+<div class="status-line"><span class="status-dot is-pending"></span><span class="status-text"><strong>Reconnecting…</strong> · the page tries by itself</span></div>
+<div class="status-line"><span class="status-dot is-off"></span><span class="status-text"><strong>Not connected</strong> · the page stopped trying</span></div>
+```
+
 ### Footnote
 
 The small grey line at the bottom of a card, with a symbol: it looks like `.field-hint`, the icon beside the text (`.footnote-icon` never shrinks). In a `space-*` stack it stands `--p-space-xl` off the element above, set apart from the buttons.
