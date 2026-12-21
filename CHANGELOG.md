@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.34.0](https://github.com/jostsg/palace-ui/compare/v0.33.0...v0.34.0) (2026-12-21)
+
+
+### Features
+
+* tabs and copy in the field (.tabs, .code-copy) ([#83](https://github.com/jostsg/palace-ui/issues/83)) ([c5eca90](https://github.com/jostsg/palace-ui/commit/c5eca90e4e0c6e45632c19004ec7dfba30fef226))
+
 ## [0.33.0](https://github.com/jostsg/palace-ui/compare/v0.32.0...v0.33.0) (2026-12-21)
 
 
