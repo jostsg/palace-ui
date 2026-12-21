@@ -1429,6 +1429,9 @@ pre {
 }
 .code-copy:has(.code-show input:checked) .code-mask,
 .code-copy:not(:has(.code-show input:checked)) .code-value { display: none; }
+/* Two icons: the eye while hidden, the struck-through eye while shown. */
+.code-show:has(svg + svg) input:checked ~ svg:first-of-type,
+.code-show:has(svg + svg) input:not(:checked) ~ svg:last-of-type { display: none; }
 
 
 /* ══════════════════════════════════════════

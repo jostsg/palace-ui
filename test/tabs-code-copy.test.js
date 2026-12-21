@@ -99,6 +99,26 @@ test('.code-copy secret: dots until the eye is ticked, then the value; works wit
   await page.close();
 });
 
+const SECRET2 = SECRET.replace('<svg width="20" height="20"></svg>', '<svg id=open width="20" height="20"></svg><svg id=shut width="20" height="20"></svg>');
+
+test('.code-copy secret: with two icons the eye shows its state, the first while hidden, the second (struck through) while shown', async () => {
+  const page = await render(SECRET2, { width: 320 });
+  const icons = () => page.evaluate(() => ['open', 'shut'].map((id) => getComputedStyle(document.getElementById(id)).display));
+  assert.deepEqual(await icons(), ['block', 'none']);
+  await page.click('#eye');
+  assert.deepEqual(await icons(), ['none', 'block']);
+  await page.click('#eye');
+  assert.deepEqual(await icons(), ['block', 'none']);
+  await page.close();
+});
+
+test('.code-copy secret: one icon stays shown in both states', async () => {
+  const page = await render(SECRET.replace('<svg ', '<svg id=only '), { width: 320 });
+  await page.click('#eye');
+  assert.notEqual(await page.$eval('#only', (el) => getComputedStyle(el).display), 'none');
+  await page.close();
+});
+
 test('.code-copy secret: the eye is a control-high cyan square like the copy button, one line', async () => {
   const page = await render(SECRET, { width: 320 });
   const [eye, btn, f] = await Promise.all(['#eye', '#btn', '#f'].map((s) => box(page, s)));
