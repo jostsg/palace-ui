@@ -1879,6 +1879,11 @@ ol.ranked-list {
   background: var(--dot, var(--p-text));
   border: var(--p-border-width) solid var(--p-text);
 }
+/* A connection's health, the same everywhere: live (green), on its way back
+   (yellow), none (an empty square). Set --dot by hand for anything else. */
+.status-dot.is-live { --dot: var(--p-success); }
+.status-dot.is-pending { --dot: var(--p-warning); }
+.status-dot.is-off { --dot: var(--p-surface); }
 /* One line. Only the name (.status-name) is cut with an ellipsis; the rest
    ("claimed it · at 13:05 · 2 waiting") keeps its width. Without a name the
    strong is what gets cut. Flex drops the spaces where the text meets the
