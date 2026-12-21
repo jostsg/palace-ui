@@ -1342,7 +1342,84 @@ pre {
 }
 
 :where(.code-reveal) > * + * { margin-top: var(--p-space-sm); }
+/* A grid or flex item that holds a .code-copy may shrink below its content,
+   so a long value truncates instead of widening the page. */
+.code-reveal { min-width: 0; }
 
+/* A value with its copy button inside the field (an email, a password, a key).
+   One line, always: a value too long for the field ends in an ellipsis; select-all
+   and the button still take the whole value. The button is a square the height of
+   a control, cyan like the panel's border; .is-done turns it green (a tick inside). */
+.code-copy {
+  display: flex;
+  min-width: 0;
+  background: var(--p-code-bg);
+  border: var(--p-border-thin) solid var(--p-border-dark);
+}
+.code-reveal .code-copy code {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: none;
+  white-space: nowrap;
+  word-break: normal;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.code-copy button {
+  flex: none;
+  width: var(--p-control-height);
+  min-height: var(--p-control-height);
+  padding: 0;
+  display: grid;
+  place-items: center;
+  background: none;
+  color: var(--p-accent-3);
+  border: 0;
+  border-left: var(--p-border-thin) solid var(--p-border-dark);
+}
+.code-copy button svg { fill: currentColor; }
+.code-copy button:hover { color: var(--p-accent-1); background: none; transform: none; box-shadow: none; }
+.code-copy button.is-done { color: var(--p-success); }
+.code-copy button:focus-visible { outline-offset: calc(-1 * var(--p-border-width) - var(--p-space-2xs)); }
+
+
+/* ══════════════════════════════════════════
+   TABS
+   ══════════════════════════════════════════ */
+
+/* Sibling pages behind one entry (Rules, How it works, FAQ): plain links in a row,
+   each a control-high box with a black border, as wide as its label needs and
+   sharing the rest. The current page (aria-current="page") is purple: where you
+   are is second rank, pink stays the page's one action. Labels never wrap. */
+.tabs { display: flex; gap: var(--p-space-sm); }
+.tabs a {
+  flex: 1 1 auto;
+  min-height: var(--p-control-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--p-space-sm);
+  font-size: var(--p-text-sm);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  color: var(--p-text);
+  background: var(--p-surface);
+  border: var(--p-border-width) solid var(--p-text);
+}
+.tabs a:hover { color: var(--p-accent-1); border-color: var(--p-text); }
+.tabs a[aria-current="page"] { color: var(--p-text-on-fill); background: var(--p-accent-2); }
+/* A box, so focus is a ring like a button's, not a text link's sticker. */
+.tabs a:is(:focus-visible, :active) {
+  outline: var(--p-border-width) solid var(--p-focus);
+  outline-offset: var(--p-space-2xs);
+  color: var(--p-text);
+  background: var(--p-surface);
+  border-color: var(--p-text);
+}
+.tabs a[aria-current="page"]:is(:focus-visible, :active) { color: var(--p-text-on-fill); background: var(--p-accent-2); }
 
 /* ══════════════════════════════════════════
    DISCLOSURE
@@ -1471,6 +1548,8 @@ pre {
   gap: 14px;
   align-items: baseline;
 }
+
+.step > * { min-width: 0; }
 
 .step-num {
   font-size: var(--p-text-2xl);
