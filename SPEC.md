@@ -565,6 +565,12 @@ All controls share one height. Text inputs, selects and the number input are exa
 
 A label that wraps a checkbox or radio button (`<label><input type="checkbox"> Email me when my record falls</label>`) is a sentence, so it is sentence case at 14px in the body text colour, not the uppercase tracked field label. This is the default for `label:has(> input[type="checkbox"], > input[type="radio"])`; a label that only sits beside its checkbox or radio button (`<label for="x">` next to `<input id="x">`) keeps the uppercase field-label style.
 
+A setting that is on or off is a `.switch`: a `<label>` that wraps its name and an `<input type="checkbox" role="switch">`. The name sits on the left (sentence case, like a checkbox label), a square switch on the right, at least the control height tall. Off is a white track with a black knob on the left; on is purple with a white knob on the right: second rank, so pink stays the page's one action. The track is a control (see Shadows): it lifts with a black `--p-shadow-md` on hover, drops back when pressed, and focuses with the checkbox ring. It is a real checkbox, so it works without JavaScript: submit it with a form, or let CSS follow it (`:has(:checked)`). Use it for one setting with an obvious off; for a choice between named options use radio buttons. (The navbar menu has its own small switch, `.navbar-menu-setting`.)
+
+```html
+<label class="switch">Dark code<input type="checkbox" role="switch"></label>
+```
+
 A `<select>` is styled like the text inputs, with a drawn chevron:
 
 ```html

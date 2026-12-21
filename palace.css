@@ -958,6 +958,46 @@ summary:focus-visible {
   outline-offset: 2px;
 }
 
+/* Switch: a setting that is on or off. A label wraps its name and a checkbox
+   with role="switch"; the name sits left, the square switch right. Off is a
+   white track with a black knob on the left; on is purple (second rank: pink
+   stays the page's one action) with a white knob on the right. It is a
+   control (see Shadows): the track lifts under the pointer, drops back when
+   pressed, and focuses with the checkbox ring. A real checkbox, so it works
+   without JavaScript. */
+.switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--p-space-md);
+  min-height: var(--p-control-height);
+  cursor: pointer;
+}
+.switch > input[type="checkbox"] {
+  appearance: none;
+  flex: none;
+  width: 52px;
+  height: 28px;
+  margin: 0;
+  border: var(--p-border-width) solid var(--p-text);
+  background: var(--p-surface) linear-gradient(var(--p-text), var(--p-text)) no-repeat left 3px center / 18px 18px;
+  cursor: pointer;
+  transition: transform 0.1s, box-shadow 0.1s, background-position 0.1s;
+}
+.switch > input[type="checkbox"]:checked {
+  background-color: var(--p-accent-2);
+  background-image: linear-gradient(var(--p-text-on-fill), var(--p-text-on-fill));
+  background-position: right 3px center;
+}
+@media (hover: hover) {
+  .switch:hover > input[type="checkbox"] { transform: var(--p-lift-sm); box-shadow: var(--p-shadow-md) var(--p-text); }
+}
+.switch:active > input[type="checkbox"] { transform: none; box-shadow: none; }
+@media (forced-colors: active) {
+  .switch > input[type="checkbox"] { forced-color-adjust: none; border-color: CanvasText; background-color: Canvas; background-image: linear-gradient(CanvasText, CanvasText); }
+  .switch > input[type="checkbox"]:checked { background-color: Highlight; background-image: linear-gradient(HighlightText, HighlightText); }
+}
+
 
 /* ══════════════════════════════════════════
    STATUS MESSAGES
