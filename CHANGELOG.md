@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.33.0](https://github.com/jostsg/palace-ui/compare/v0.32.0...v0.33.0) (2026-12-21)
+
+
+### Features
+
+* status dot states for a connection: .is-live, .is-pending, .is-off ([#81](https://github.com/jostsg/palace-ui/issues/81)) ([5357502](https://github.com/jostsg/palace-ui/commit/5357502146d2a22718205737ca69e5b6886dc1f3))
+
 ## [0.32.0](https://github.com/jostsg/palace-ui/compare/v0.31.0...v0.32.0) (2026-12-18)
 
 
