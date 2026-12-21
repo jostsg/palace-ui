@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.38.0](https://github.com/jostsg/palace-ui/compare/v0.37.0...v0.38.0) (2026-12-21)
+
+
+### Features
+
+* switch: a setting that is on or off, purple when on ([#91](https://github.com/jostsg/palace-ui/issues/91)) ([dee9711](https://github.com/jostsg/palace-ui/commit/dee9711a833711d30c45f046e0f79e08df609a02))
+
 ## [0.37.0](https://github.com/jostsg/palace-ui/compare/v0.36.0...v0.37.0) (2026-12-21)
 
 
