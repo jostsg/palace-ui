@@ -63,8 +63,7 @@ Or if consuming via npm with a build tool:
 | `--p-hover-bg` | `#e8e8e8` | Subtle hover background for rows/lists |
 | `--p-code-bg` | `#1a1a2e` | Inline code background on dark surfaces |
 | `--p-code-highlight` | `#00ff88` | Highlighted code text (values, keys) |
-| `--p-focus` | `var(--p-accent-2)` | Keyboard focus colour: rings and focus stickers. A surface sets it: cyan on `.navbar`, `.code-reveal` and `.poster`, purple again on `.navbar-light` and in `.navbar-menu-panel`. A new dark or coloured surface sets it too, at 3:1 or more against itself |
-| `--p-focus-on` | `var(--p-text-on-fill)` | Text on a focus sticker. Set it with `--p-focus`: dark on cyan |
+| `--p-focus` | `var(--p-accent-2)` | Focus colour: the viewfinder's brackets. A surface sets it: cyan on `.navbar`, `.code-reveal` and `.poster`, purple again on `.navbar-light` and in `.navbar-menu-panel`. A new dark or coloured surface sets it too, at 3:1 or more against itself |
 
 ### Typography
 
@@ -155,7 +154,7 @@ A shadow means height, not light. Every shadow falls down-right, as from one lig
 | Hover | Lifts up-left (`--p-lift-sm`, or `--p-lift-lg` for outline and CTA) and casts its shadow down-right |
 | Pressed (`:active`) | Back down: flat, no shadow, hover's colours kept |
 | Disabled | Flat, no shadow |
-| Focus | Never a lift. A `.btn`, `.cta` or tab shows a viewfinder (see Focus Visible) that lifts with it under the pointer and leaves the shadow alone |
+| Focus | Never a lift: a viewfinder (see Focus Visible) that lifts with the control under the pointer and leaves the shadow alone |
 | Current (a tab, a pressed toggle) | Stays down, marked by its fill |
 
 So at rest a page shows shadows only on its boxes, and at most one control casts one: the one under the pointer. Touch has no hover (`@media (hover: none)`): a tap never leaves a control lifted, so a control must read as pressable flat, by its border and its label, and the lift is a bonus for a mouse. Anything new that is pressed (a tab, a chip that is a button) follows this table; it never lifts at rest and never keeps a shadow when pressed.
@@ -749,7 +748,7 @@ Sibling pages behind one menu entry (Rules, How it works, FAQ). `<nav class="tab
 
 ### Disclosure
 
-`<details class="disclosure">` hides content behind a summary (show a password, more detail). The summary is a small uppercase label (11px, bold, tracked), as wide as its text, in accent-2 (purple) with a caret before it that turns down when open; it turns pink on hover and focuses as a sticker, like a text link (see Focus Visible). It is padded to a 24px target. The content sits 8px below the summary, and its children 8px apart (put inline content such as a bare `<code>` in a block, or it gets no space); a `space-*` on the disclosure wins. Use a real `<summary>` and no script.
+`<details class="disclosure">` hides content behind a summary (show a password, more detail). The summary is a small uppercase label (11px, bold, tracked), as wide as its text, in accent-2 (purple) with a caret before it that turns down when open; it turns pink on hover and focuses with the viewfinder (see Focus Visible). It is padded to a 24px target. The content sits 8px below the summary, and its children 8px apart (put inline content such as a bare `<code>` in a block, or it gets no space); a `space-*` on the disclosure wins. Use a real `<summary>` and no script.
 
 ```html
 <details class="disclosure">
@@ -758,7 +757,7 @@ Sibling pages behind one menu entry (Rules, How it works, FAQ). `<nav class="tab
 </details>
 ```
 
-Inside `.code-reveal` the summary is cyan (accent-3), like the panel's border, with a cyan focus sticker, and the panel spaces the disclosure like its other children:
+Inside `.code-reveal` the summary is cyan (accent-3), like the panel's border, with a cyan viewfinder, and the panel spaces the disclosure like its other children:
 
 ```html
 <div class="code-reveal">
@@ -1227,24 +1226,24 @@ It is absolutely positioned where the text would have been, with no `top` or `le
 
 ### Focus Visible
 
-Focus takes its colour from `--p-focus` (purple by default; cyan on `.navbar`, `.code-reveal` and `.poster`), so it stays visible on every surface. There are two shapes:
+Everything focuses the same way: a **viewfinder**, four brackets around what is focused, like a camera. Keyboard focus shows it (`:focus-visible`); a field shows it from a click too. Never add a ring, a box or a fill of your own for focus.
 
-- **Viewfinder.** A `.btn`, a `.cta` and a tab show `:focus-visible` as four brackets in their corners, `3px` thick and `8px` long, `4px` inside the border: camera focus, drawn on the button. The brackets lift with the button under the pointer and leave its hover shadow alone, so focus and hover never fight. They are `--p-focus`, and black (`--p-dark`) on a filled button at rest (primary, secondary, danger fill, done, the current tab), where purple would not show. In forced-colours mode, which drops backgrounds, the brackets become a ring.
-- **Controls ring.** A bare `<button>` (no `.btn`), links with a class, checkboxes, radio buttons and `<summary>` show `:focus-visible` as a `2px` outline in `--p-focus`, `2px` out. Brackets would not fit a checkbox.
-- **Text items sticker.** A text link (an `<a>` with no class) and a `.disclosure` summary become a sticker: filled with `--p-focus`, text in `--p-focus-on`, the underline hidden, a `3px` outline in the same colour as its edge. Nothing moves. Under the pointer focus wins (pink text would fail on the fill). Pressed is a short pink flash with dark text. A box around a word reads as a browser default; the sticker is palace's own language.
+The brackets take their colour from `--p-focus` (purple by default; cyan on `.navbar`, `.code-reveal` and `.poster`), so they stay visible on every surface. On a filled button at rest (primary, secondary, danger fill, done, the current tab) they are black (`--p-dark`), where purple would not show. A component with a fill of its own sets `--focus-mark`.
 
-| Text item | On white | On `.navbar`, `.code-reveal`, `.poster` |
-|---|---|---|
-| Rest | purple (cyan summary on `.code-reveal`) | the surface's link colour |
-| Hover | pink | pink |
-| Focus, also hovered | purple sticker, white text | cyan sticker, dark text |
-| Pressed | pink sticker, dark text | pink sticker, dark text |
+| What | Where the brackets sit |
+|---|---|
+| `.btn`, `.cta`, a tab, a bare `<button>`, a menu item, the navbar menu's summary, `.action-item` | Inside, `4px` from the edge: `8px` long, `3px` thick. An `.action-item` also takes its fill, with brackets in the fill's text colour |
+| `.navbar-brand`, a link with a class, `<summary>`, a label around a checkbox or radio button, a `.switch`'s track | Around it, outside: these have no box of their own to draw in |
+| A text link (an `<a>` with no class) | Around the words, small (`6px` long, `2px` thick), in place of the underline. No word moves; a link that wraps is framed from its first word to its last |
+| A field (input, select, textarea) | Inside, in the colour of its focus border: purple, red with `aria-invalid="true"` |
 
-`:visited` has no style of its own on purpose.
+Height belongs to the pointer: focus never lifts a button or gives it a shadow, and the brackets lift with a button under the pointer. Fields are the exception: a field is where you type, so it also takes a purple border, a shadow and a small lift.
 
-Height belongs to the pointer: focus never lifts a button or gives it a shadow. A focused button under the pointer keeps hover's fill, lift and shadow; its ring closes onto its edge (offset 0) and lifts with it, and the shadow grows by the ring's width so it starts outside the ring. A button inside `.input-action` has its ring on its edge, so it stays inside the field.
+A pressed text link or `.disclosure` summary is a short pink flash with dark text. `:visited` has no style of its own on purpose.
 
-Fields keep their own focus style: a field is where you type, so it shows focus (also from a click) with a purple border, shadow and lift; an input with `aria-invalid="true"` shows a red border and shadow. In forced-colors mode, where borders take system colours and shadows are dropped, a focused field takes an outline. The navbar menu's summary rings in the navbar's `--p-focus` (cyan). Items in `.navbar-menu-panel` keep their inset ring, and `.action-item` its own fill.
+Two places keep a ring. A checkbox or radio button whose label is beside it, not around it, has nothing to draw brackets on: wrap it in its label. And in forced-colours mode, which drops backgrounds, every viewfinder becomes a ring.
+
+The brackets are drawn on `::after`; where a component already uses it (a caret, an arrow, a dot) or has none (a field) they are background layers. A component's own `summary::after` content gives way to them: put a marker on `::before`. `--mark-offset` moves them: `0px` draws them inside, for a `<summary>` that is a box.
 
 ### Reduced Motion
 
@@ -1330,7 +1329,7 @@ Full container, no navbar. Hero section, then card list, then footer.
 ## Interaction Rules
 
 1. **Hover = lift + shadow.** Elements move `translate(-1px, -1px)` or `translate(-2px, -2px)` and cast a hard shadow in the opposite direction. Shadow color matches the element's accent.
-2. **Focus never changes height.** Controls focus with a ring in `--p-focus` and no lift; text links and disclosure summaries focus as a sticker in `--p-focus`; lift and shadow come only from the pointer. Fields are the exception, with their own focus: the border turns accent-2 (purple), with the `--p-shadow-md` shadow and a small lift. Number inputs focus to accent-1 (pink).
+2. **Focus never changes height.** Everything focuses with the viewfinder in `--p-focus` and no lift; lift and shadow come only from the pointer. Fields are the exception: with the viewfinder the border turns accent-2 (purple), with the `--p-shadow-md` shadow and a small lift.
 3. **Disabled = flat gray.** `#ddd` background, `#999` text, `#ccc` border. No transform, no shadow, `cursor: not-allowed`.
 4. **Transitions are 0.1s.** Never slower. The UI should feel mechanical and responsive.
 5. **Links underline with border-bottom**, not `text-decoration`. Hover swaps from accent-2 (purple) to accent-1 (pink).
