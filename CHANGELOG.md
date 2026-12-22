@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.39.0](https://github.com/jostsg/palace-ui/compare/v0.38.0...v0.39.0) (2026-12-22)
+
+
+### Features
+
+* picture steps: numbered pictures with their words, like an assembly manual ([#93](https://github.com/jostsg/palace-ui/issues/93)) ([86dad75](https://github.com/jostsg/palace-ui/commit/86dad758ddeb997bce456ee7f71cc8a30a2b3226))
+
 ## [0.38.0](https://github.com/jostsg/palace-ui/compare/v0.37.0...v0.38.0) (2026-12-21)
 
 
