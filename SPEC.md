@@ -806,6 +806,23 @@ Inside `.code-reveal` the summary is cyan (accent-3), like the panel's border, w
 </div>
 ```
 
+
+### Picture Steps (Numbered Pictures)
+
+How-to steps as pictures, like an assembly manual: each a frame with a number in its corner and the words under it, three a row. `ol.picture-steps`, each `<li>` a `.picture-step-frame` (an `<svg>` or `<img>` that fills it) and the words. A step only some people do gets a `.step-tag` in the frame's top right corner ("swap", "not Bambu"): small black caps on white. `.picture-steps-cont` carries the numbering on from the strip before (one job split by a line of text); `.picture-steps-wide` puts the picture and the words side by side, for a step that stands alone. Change the columns with `--cols`. The pictures and any motion in them are the app's; give them `aria-hidden="true"`, the words carry the step.
+
+```html
+<ol class="picture-steps">
+  <li><div class="picture-step-frame"><svg aria-hidden="true">…</svg><b class="step-tag">swap</b></div><span>Lift the spool out</span></li>
+  <li><div class="picture-step-frame"><svg aria-hidden="true">…</svg></div><span>Spool into a free slot</span></li>
+  <li><div class="picture-step-frame"><svg aria-hidden="true">…</svg></div><span>Close the lid</span></li>
+</ol>
+<p>Then:</p>
+<ol class="picture-steps picture-steps-cont picture-steps-wide">
+  <li><div class="picture-step-frame"><svg aria-hidden="true">…</svg></div><span>On the screen: <strong>Continue</strong></span></li>
+</ol>
+```
+
 ### Poster
 
 The one loud block of a landing page, like a sign stuck to the wall: black, white text, a hard 6px shadow in an accent (`--accent`, pink by default). The gradient `h1.h1-hero` and stickers keep their own colours on it; an `.eyebrow` is cyan, and so is an `<em>` (bold, not italic: the one highlighted bit, "2 waiting"). Inside, `.steps` get their numbers in pink, purple and cyan squares (in threes, dark text on cyan) and white bold text, with a rule above. The poster spaces its children 32px apart.
