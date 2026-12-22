@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.40.0](https://github.com/jostsg/palace-ui/compare/v0.39.0...v0.40.0) (2026-12-22)
+
+
+### ⚠ BREAKING CHANGES
+
+* --p-focus-on is gone; it was the text colour on the focus sticker.
+
+### Features
+
+* the viewfinder is the one focus style, everywhere ([#95](https://github.com/jostsg/palace-ui/issues/95)) ([bd55e25](https://github.com/jostsg/palace-ui/commit/bd55e25dfa6eb0faa23232a2d818b5de8ae64a7b))
+
 ## [0.39.0](https://github.com/jostsg/palace-ui/compare/v0.38.0...v0.39.0) (2026-12-22)
 
 
