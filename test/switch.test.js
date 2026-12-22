@@ -45,11 +45,12 @@ test('.switch: hover lifts the track with a black shadow; pressed is back down',
   await page.close();
 });
 
-test('.switch: keyboard focus is the purple checkbox ring', async () => {
+test('.switch: keyboard focus is the purple viewfinder around the track', async () => {
   const page = await render(SWITCH);
   await page.keyboard.press('Tab');
   const f = await look(page);
-  assert.deepEqual([f.outline, f.outlineColor], ['solid', 'rgb(91, 76, 255)']);
+  assert.equal(f.outline, 'none');
+  assert.match(await page.$eval('#s', (el) => getComputedStyle(el, '::after').backgroundImage), /rgb\(91, 76, 255\)/);
   await page.keyboard.press('Space');
   assert.equal(await page.$eval('#s', (el) => el.checked), true, 'Space switches it');
   await page.close();

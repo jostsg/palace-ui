@@ -50,12 +50,12 @@ for (const cls of kinds) {
   });
 }
 
-test('a bare <button> keeps the focus ring 2px out', async () => {
+test('a bare <button> shows the viewfinder, no ring', async () => {
   const page = await render('<button id=a>A</button>');
   await page.keyboard.press('Tab');
-  const s = await page.$eval('#a', (el) => { const c = getComputedStyle(el); return [c.outlineStyle, c.outlineOffset, getComputedStyle(el, '::after').content]; });
+  const s = await page.$eval('#a', (el) => { const c = getComputedStyle(el); return [c.outlineStyle, getComputedStyle(el, '::after').content]; });
   await page.close();
-  assert.deepEqual(s, ['solid', '2px', 'none']);
+  assert.deepEqual(s, ['none', '""']);
 });
 
 test('in forced-colors mode a focused .btn shows a ring instead of the viewfinder', async () => {

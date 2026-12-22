@@ -129,11 +129,11 @@ test('.code-copy secret: the eye is a control-high cyan square like the copy but
   await page.close();
 });
 
-test('.code-copy secret: keyboard focus on the eye shows a ring on the eye', async () => {
+test('.code-copy secret: keyboard focus on the eye shows the viewfinder on the eye', async () => {
   const page = await render(SECRET, { width: 320 });
   await page.focus('#cb'); await page.keyboard.press('Tab'); await page.keyboard.press('Shift+Tab');
-  const s = await page.$eval('#eye', (el) => [el.matches(':has(input:focus-visible)'), getComputedStyle(el).outlineStyle]);
-  assert.deepEqual(s, [true, 'solid']);
+  const s = await page.$eval('#eye', (el) => [el.matches(':has(input:focus-visible)'), getComputedStyle(el, '::after').backgroundImage.includes('rgb(0, 229, 255)')]);
+  assert.deepEqual(s, [true, true]);
   await page.keyboard.press('Space');
   assert.equal(await page.$eval('#v', (el) => getComputedStyle(el).display), 'inline');
   await page.close();

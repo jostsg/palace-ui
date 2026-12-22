@@ -51,7 +51,6 @@
   /* The keyboard focus colour, and the text colour on it. A surface sets both
      once (dark: cyan on black); every ring and sticker on it follows. */
   --p-focus: var(--p-accent-2);
-  --p-focus-on: var(--p-text-on-fill);
 
   /* ── Disabled ── */
   --p-disabled-bg: #ddd;
@@ -351,23 +350,8 @@ a:hover {
   border-color: var(--p-accent-1);
 }
 
-a:focus-visible {
-  outline: var(--p-border-width) solid var(--p-focus);
-  outline-offset: 2px;
-}
-
-/* A text link (an <a> with no class) and a disclosure summary focus as a
-   sticker, not a box around a word: filled with the focus colour, text in
-   --p-focus-on. A 3px outline in the same colour is the sticker's edge, so
-   no word moves. Under the pointer focus wins: pink text on the fill would fail
-   contrast. Pressed is a short pink flash with dark text. */
-:is(a:not([class]), .disclosure > summary):focus-visible {
-  outline: var(--p-border-thick) solid var(--p-focus);
-  outline-offset: 0;
-  background: var(--p-focus);
-  color: var(--p-focus-on);
-  border-bottom-color: transparent;
-}
+/* A pressed text link or disclosure summary flashes as a pink sticker with dark
+   text: a 3px outline in the same colour is its edge, so no word moves. */
 :is(a:not([class]), .disclosure > summary):active {
   outline: var(--p-border-thick) solid var(--p-accent-1);
   outline-offset: 0;
@@ -585,45 +569,6 @@ button, .btn {
   box-shadow: var(--p-shadow-lg) var(--p-accent-2);
 }
 
-/* Focus-visible (keyboard accessibility). A bare <button> shows a ring 2px out.
-   A .btn or .cta shows a viewfinder: four brackets in its corners, drawn on the
-   button. They lift with it and leave the hover shadow alone, so focus and
-   hover never fight. Focus itself never lifts or drops a shadow. The brackets
-   are --p-focus (purple; cyan on dark surfaces) and black on a filled button
-   at rest, where purple would not show. */
-button:not(.btn, .cta):focus-visible {
-  outline: var(--p-border-width) solid var(--p-focus);
-  outline-offset: var(--p-space-2xs);
-}
-.btn:focus-visible, .cta:focus-visible { outline: none; }
-/* :where() keeps a positioned button (.input-action) where it is. */
-:where(.btn, .cta):focus-visible { position: relative; }
-:is(.btn, .cta, .tabs a):focus-visible::after {
-  --l: var(--p-space-sm);
-  --w: var(--p-border-thick);
-  --c: var(--focus-mark, var(--p-focus));
-  content: "";
-  position: absolute;
-  inset: var(--p-space-xs);
-  pointer-events: none;
-  background:
-    linear-gradient(var(--c) 0 0) left top / var(--l) var(--w) no-repeat,
-    linear-gradient(var(--c) 0 0) left top / var(--w) var(--l) no-repeat,
-    linear-gradient(var(--c) 0 0) right top / var(--l) var(--w) no-repeat,
-    linear-gradient(var(--c) 0 0) right top / var(--w) var(--l) no-repeat,
-    linear-gradient(var(--c) 0 0) left bottom / var(--l) var(--w) no-repeat,
-    linear-gradient(var(--c) 0 0) left bottom / var(--w) var(--l) no-repeat,
-    linear-gradient(var(--c) 0 0) right bottom / var(--l) var(--w) no-repeat,
-    linear-gradient(var(--c) 0 0) right bottom / var(--w) var(--l) no-repeat;
-}
-:is(.btn-primary, .btn-secondary, .btn-danger-fill, .cta-primary) { --focus-mark: var(--p-dark); }
-.btn.is-done, .tabs a[aria-current="page"] { --focus-mark: var(--p-dark); }
-:is(.btn-primary, .btn-secondary, .btn-danger-fill, .cta-primary):hover { --focus-mark: var(--p-focus); }
-/* Forced colours drop backgrounds, and with them the brackets: a ring instead. */
-@media (forced-colors: active) {
-  .btn:focus-visible, .cta:focus-visible, .tabs a:focus-visible { outline: var(--p-border-width) solid CanvasText; outline-offset: var(--p-space-2xs); }
-}
-
 /* Disabled state (all buttons) */
 button:disabled, .btn:disabled, .cta:disabled {
   background: var(--p-disabled-bg);
@@ -778,7 +723,8 @@ select {
   border-radius: var(--p-radius);
   background-color: var(--p-surface);
   /* A chevron drawn with two gradients: no image, no font. */
-  background-image: linear-gradient(45deg, transparent 50%, var(--p-text) 50%), linear-gradient(135deg, var(--p-text) 50%, transparent 50%);
+  --caret: linear-gradient(45deg, transparent 50%, var(--p-text) 50%), linear-gradient(135deg, var(--p-text) 50%, transparent 50%);
+  background-image: var(--caret);
   background-position: calc(100% - 1.25rem) 50%, calc(100% - 0.9rem) 50%;
   background-size: 0.35rem 0.35rem;
   background-repeat: no-repeat;
@@ -788,7 +734,7 @@ select {
   outline: none;
   transition: var(--p-transition);
 }
-select[multiple], select[size]:not([size="1"]) { height: auto; padding: 12px; background-image: none; }
+select[multiple], select[size]:not([size="1"]) { height: auto; padding: 12px; --caret: none, none; }
 
 select:focus {
   border-color: var(--p-accent-2);
@@ -816,8 +762,8 @@ input[type="number"] {
 }
 
 input[type="number"]:focus {
-  border-color: var(--p-accent-1);
-  box-shadow: var(--p-shadow-md) var(--p-accent-1);
+  border-color: var(--p-accent-2);
+  box-shadow: var(--p-shadow-md) var(--p-accent-2);
   transform: var(--p-lift-sm);
 }
 
@@ -882,9 +828,6 @@ select.input-sm { padding-inline-end: 28px; }
 .input-action > input:focus ~ button {
   transform: var(--p-lift-sm);
 }
-/* The button's ring sits on its edge, inside the field. */
-.input-action > button:not(.btn):focus-visible { outline-offset: 0; }
-
 /* A label, its control and an optional hint or error, spaced by --p-space-sm. */
 .field {
   display: grid;
@@ -926,30 +869,12 @@ select.input-sm { padding-inline-end: 28px; }
   max-width: 100%;
 }
 
-/* A focused field shows itself by its border and shadow, not an outline. In
-   forced-colors mode both are lost (colours forced, shadows dropped), so it
-   takes an outline there instead. */
-@media (forced-colors: active) {
-  :is(input:not([type="checkbox"], [type="radio"]), select, textarea):focus {
-    outline: var(--p-border-width) solid;
-  }
-}
-
-/* Checkboxes, radio buttons and summaries: the focus ring of buttons, without
-   the lift. (A .disclosure summary is a sticker instead, see Links.) */
-input[type="checkbox"]:focus-visible,
-input[type="radio"]:focus-visible,
-summary:focus-visible {
-  outline: var(--p-border-width) solid var(--p-focus);
-  outline-offset: 2px;
-}
-
 /* Switch: a setting that is on or off. A label wraps its name and a checkbox
    with role="switch"; the name sits left, the square switch right. Off is a
    white track with a black knob on the left; on is purple (second rank: pink
    stays the page's one action) with a white knob on the right. It is a
    control (see Shadows): the track lifts under the pointer, drops back when
-   pressed, and focuses with the checkbox ring. A real checkbox, so it works
+   pressed, and focuses with the viewfinder around it. A real checkbox, so it works
    without JavaScript. */
 .switch {
   display: flex;
@@ -1047,7 +972,6 @@ summary:focus-visible {
 
 .navbar {
   --p-focus: var(--p-accent-3);
-  --p-focus-on: var(--p-dark);
   background: var(--p-dark);
   display: flex;
   align-items: center;
@@ -1106,7 +1030,6 @@ summary:focus-visible {
 /* Light navbar variant — white background, no bottom border */
 .navbar-light {
   --p-focus: var(--p-accent-2);
-  --p-focus-on: var(--p-text-on-fill);
   background: var(--p-surface);
   border-bottom: none;
 }
@@ -1205,7 +1128,6 @@ summary:focus-visible {
 }
 .navbar-menu > summary:hover,
 .navbar-menu[open] > summary { color: var(--p-accent-1); border-color: var(--p-accent-1); }
-.navbar-menu > summary:focus-visible { outline: 2px solid var(--p-focus); outline-offset: 2px; }
 /* Something to check: mark the item with .navbar-menu-attention. It gets a
    square pink dot after its text, and the menu holding it a dot in the
    summary's corner (inside it: the summary clips). A .hide-wide item is not
@@ -1235,9 +1157,8 @@ summary:focus-visible {
 
 /* Right-aligned under the summary: a navbar menu sits at the navbar's right. */
 .navbar-menu-panel {
-  /* A white panel on the dark navbar: back to the light surface's focus. */
+  /* A white panel on the dark navbar: back to the light surface's focus colour. */
   --p-focus: var(--p-accent-2);
-  --p-focus-on: var(--p-text-on-fill);
   position: absolute;
   right: 0;
   top: calc(100% + 6px);
@@ -1286,19 +1207,9 @@ summary:focus-visible {
 }
 .navbar-menu-panel a:hover,
 .navbar-menu-panel button:hover { background: var(--p-hover-bg); transform: none; box-shadow: none; }
-/* One focus style for links and buttons: the button lift would spill past the panel. */
-.navbar-menu-panel a:focus-visible,
-.navbar-menu-panel button:focus-visible {
-  outline: 2px solid var(--p-focus);
-  outline-offset: -2px;
-  color: var(--p-accent-2);
-  background: none;
-  transform: none;
-  box-shadow: none;
-}
-/* The current item: a pink bar, beside any focus outline, never instead of it. */
-.navbar-menu-panel a[aria-current],
-.navbar-menu-panel a[aria-current]:focus-visible { box-shadow: inset 3px 0 0 var(--p-accent-1); }
+.navbar-menu-panel :is(a, button):focus-visible { color: var(--p-accent-2); }
+/* The current item: a pink bar, focused or not. */
+.navbar-menu-panel a[aria-current] { box-shadow: inset 3px 0 0 var(--p-accent-1); }
 .navbar-menu-panel form,
 .navbar-menu-group {
   margin: var(--p-space-xs) 0 0;
@@ -1386,7 +1297,6 @@ pre {
 /* Dark code container (for key reveals, terminal output) */
 .code-reveal {
   --p-focus: var(--p-accent-3);
-  --p-focus-on: var(--p-dark);
   padding: 20px;
   background: var(--p-dark);
   border: var(--p-border-width) solid var(--p-accent-3);
@@ -1443,16 +1353,11 @@ pre {
 .code-copy :is(button, .code-show) svg { fill: currentColor; }
 .code-copy :is(button, .code-show):hover { color: var(--p-accent-1); background: none; transform: none; box-shadow: none; }
 .code-copy button.is-done { color: var(--p-success); }
-.code-copy button:focus-visible { outline-offset: calc(-1 * var(--p-border-width) - var(--p-space-2xs)); }
 /* A secret: dots until the eye is ticked. The eye is a label around a real
    checkbox, so showing works without JavaScript and is a toggle to assistive
    tech; the copy button still copies the value while it is hidden. */
 .code-show { cursor: pointer; margin: 0; }
 .code-show input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
-.code-show:has(input:focus-visible) {
-  outline: var(--p-border-width) solid var(--p-focus);
-  outline-offset: calc(-1 * var(--p-border-width) - var(--p-space-2xs));
-}
 .code-copy:has(.code-show input:checked) .code-mask,
 .code-copy:not(:has(.code-show input:checked)) .code-value { display: none; }
 /* Two icons: the eye while hidden, the struck-through eye while shown. */
@@ -1486,8 +1391,8 @@ pre {
   border: var(--p-border-width) solid var(--p-text);
 }
 /* A tab is a control: flat at rest, it lifts on hover and drops back when
-   pressed; the current tab stays down. Its colours never change. Focus is the
-   buttons' viewfinder, not a text link's sticker or pink flash. */
+   pressed; the current tab stays down. Its colours never change. Pressed
+   is not a text link's pink flash. */
 .tabs a {
   position: relative;
   transition: var(--p-transition);
@@ -1510,7 +1415,7 @@ pre {
 
 /* A <details class="disclosure">: the summary is a small uppercase label in
    the link colour, with a caret before it that turns down when open. It
-   focuses as a sticker, like a text link (see Links). Padded to a 24px target. The content is
+   flashes pink when pressed, like a text link (see Links). Padded to a 24px target. The content is
    spaced from the summary in :where(), so a space-* on the disclosure wins. */
 .disclosure > summary {
   /* Block-level, so the content's margin starts below it; as wide as its label. */
@@ -1528,7 +1433,7 @@ pre {
   list-style: none;
   cursor: pointer;
   transition: var(--p-transition);
-  /* Only the colours: the sticker must not grow in from nothing. */
+  /* Only the colours: the pink flash must not grow in from nothing. */
   transition-property: color, background-color;
 }
 .disclosure > summary::-webkit-details-marker { display: none; }
@@ -1542,17 +1447,14 @@ pre {
 }
 .disclosure[open] > summary::before { transform: rotate(90deg); }
 .disclosure > summary:hover { color: var(--p-accent-1); }
-/* Focus and pressed win over hover's pink, which fails on their fill. */
-.disclosure > summary:focus-visible { color: var(--p-focus-on); }
+/* Pressed wins over hover's pink, which would vanish on its fill. */
 .disclosure > summary:active { color: var(--p-dark); }
 
 :where(.disclosure) > * + * { margin-top: var(--p-space-sm); }
 
-/* On the dark panel, purple is too faint: cyan like the panel's border. Its
-   focus sticker is cyan too, from the panel's --p-focus. */
+/* On the dark panel, purple is too faint: cyan like the panel's border. */
 .code-reveal .disclosure > summary { color: var(--p-accent-3); }
 .code-reveal .disclosure > summary:hover { color: var(--p-accent-1); }
-.code-reveal .disclosure > summary:focus-visible { color: var(--p-focus-on); }
 .code-reveal .disclosure > summary:active { color: var(--p-dark); }
 
 
@@ -1719,7 +1621,6 @@ pre {
    gradient h1 and stickers keep their own colours on it; an eyebrow is cyan. */
 .poster {
   --p-focus: var(--p-accent-3);
-  --p-focus-on: var(--p-dark);
   background: var(--p-dark);
   color: var(--p-text-on-fill);
   border: var(--p-border-thick) solid var(--p-dark);
@@ -1998,7 +1899,6 @@ pre {
 .action-item:focus-visible small { color: var(--on-c); }
 .action-item:hover .action-tile,
 .action-item:focus-visible .action-tile { background: var(--p-surface); }
-.action-item:focus-visible { outline: 2px solid var(--p-text); outline-offset: -4px; }
 .action-danger { --c: var(--p-error); --on-c: var(--p-text); }
 .action-quiet { --c: var(--p-accent-3); --on-c: var(--p-text); }
 /* An option that is a link keeps its black divider on hover (a:hover would turn it pink). */
@@ -2369,4 +2269,106 @@ ul.check-list { list-style: none; padding: 0; display: grid; gap: var(--p-space-
 .spotlight-call::before {
   content: ""; position: absolute; bottom: 100%; right: var(--p-space-xl);
   border: 7px solid transparent; border-bottom-color: var(--p-text);
+}
+
+
+/* ══════════════════════════════════════════
+   FOCUS
+   ══════════════════════════════════════════ */
+
+/* One focus style for everything: a viewfinder, four brackets around what is
+   focused. It never lifts or drops a shadow, so focus and hover never fight.
+   The brackets are --p-focus (purple; cyan on dark surfaces), or --focus-mark
+   where the fill needs another colour. They are drawn on ::after; where that is
+   taken (a caret, an arrow, a dot) or missing (a field, a link that wraps) they
+   are background layers of the element itself. Last in the file: the layers sit
+   on top of the fills set above. */
+:where(:focus, label) {
+  --mark-length: var(--p-space-sm);
+  --mark-width: var(--p-border-thick);
+  --mark-inset: var(--p-space-xs);
+  --mark: linear-gradient(var(--focus-mark, var(--p-focus)) 0 0);
+  --mark-image: var(--mark), var(--mark), var(--mark), var(--mark), var(--mark), var(--mark), var(--mark), var(--mark);
+  --mark-h: var(--mark-length) var(--mark-width);
+  --mark-v: var(--mark-width) var(--mark-length);
+  --mark-size: var(--mark-h), var(--mark-v), var(--mark-h), var(--mark-v), var(--mark-h), var(--mark-v), var(--mark-h), var(--mark-v);
+  --mark-tl: left var(--mark-inset) top var(--mark-inset);
+  --mark-tr: right var(--mark-inset) top var(--mark-inset);
+  --mark-bl: left var(--mark-inset) bottom var(--mark-inset);
+  --mark-br: right var(--mark-inset) bottom var(--mark-inset);
+  --mark-position: var(--mark-tl), var(--mark-tl), var(--mark-tr), var(--mark-tr), var(--mark-bl), var(--mark-bl), var(--mark-br), var(--mark-br);
+}
+
+/* :where() lets a spotlight keep its ring. */
+:where(a, button, .btn, .cta, summary):focus-visible { outline: none; }
+
+/* On ::after. :where() keeps a positioned element (.input-action) where it is. */
+:where(.btn, .cta, button, a[class], summary, .switch > input):focus-visible,
+:where(label:has(> :is(input[type="checkbox"], input[type="radio"]):focus-visible)) { position: relative; }
+:is(.btn, .cta, .tabs a, button:not(.action-item, .navbar-menu-panel *), a[class]:not(.action-item, .navbar-menu-panel *), summary:not(.navbar-menu > *), .switch > input):focus-visible::after,
+label:not(.switch):has(> :is(input[type="checkbox"], input[type="radio"]):focus-visible)::after {
+  content: "";
+  position: absolute;
+  inset: var(--mark-offset, 0px);
+  pointer-events: none;
+  background: var(--mark-image);
+  background-position: var(--mark-position);
+  background-size: var(--mark-size);
+  background-repeat: no-repeat;
+}
+/* Something with no box of its own is framed from outside. */
+:where(a[class]:not(.btn, .cta, .tabs a), summary, .switch > input):focus-visible,
+:where(label:not(.code-show)) { --mark-offset: calc(-2 * var(--p-space-xs)) calc(-3 * var(--p-space-xs)); }
+:where(.navbar-brand, .switch > input):focus-visible { --mark-offset: calc(-3 * var(--p-space-xs)); }
+
+/* As background layers. */
+:is(.action-item, .navbar-menu > summary, .navbar-menu-panel a, .navbar-menu-panel button, a:not([class], .tabs *)):focus-visible,
+input:not([type="checkbox"], [type="radio"]):focus, select:focus, textarea:focus {
+  background-image: var(--mark-image);
+  background-position: var(--mark-position);
+  background-size: var(--mark-size);
+  background-repeat: no-repeat;
+}
+/* A select keeps its caret. */
+select:focus {
+  background-image: var(--mark-image), var(--caret);
+  background-position: var(--mark-position), calc(100% - 1.25rem) 50%, calc(100% - 0.9rem) 50%;
+  background-size: var(--mark-size), 0.35rem 0.35rem, 0.35rem 0.35rem;
+}
+/* A text link gets a small viewfinder in place of its underline. The padding makes
+   room for it and the margin takes the room back, so no word moves; a link that
+   wraps is framed from its first word to its last. */
+:where(a:not([class], .tabs *, .navbar-menu-panel *)):focus-visible {
+  --mark-length: calc(3 * var(--p-border-width));
+  --mark-width: var(--p-border-width);
+  --mark-inset: 0px;
+  padding: var(--p-space-2xs) var(--p-space-xs);
+  margin-inline: calc(-1 * var(--p-space-xs));
+}
+a:not([class], .tabs *, .navbar-menu-panel *):focus-visible { border-bottom-color: transparent; }
+
+/* Black on a fill at rest, where purple would not show; a fill's own text colour in a row. */
+:is(.btn-primary, .btn-secondary, .btn-danger-fill, .cta-primary) { --focus-mark: var(--p-dark); }
+.btn.is-done, .tabs a[aria-current="page"] { --focus-mark: var(--p-dark); }
+:is(.btn-primary, .btn-secondary, .btn-danger-fill, .cta-primary):hover { --focus-mark: var(--p-focus); }
+.action-item { --focus-mark: var(--on-c); }
+/* A field is white on every surface; its brackets match its border. */
+:where(input:not([type="checkbox"], [type="radio"]), select, textarea) { --focus-mark: var(--p-accent-2); }
+:where(input:not([type="checkbox"], [type="radio"]), select, textarea)[aria-invalid="true"] { --focus-mark: var(--p-error-text); }
+
+/* A checkbox or radio button on its own (its label beside it, not around it) has
+   nothing to draw brackets on: a ring, the one exception. */
+:is(input[type="checkbox"], input[type="radio"]):focus-visible {
+  outline: var(--p-border-width) solid var(--p-focus);
+  outline-offset: var(--p-space-2xs);
+}
+label > :is(input[type="checkbox"], input[type="radio"]):focus-visible { outline: none; }
+
+/* Forced colours drop backgrounds, and with them the brackets: a ring instead. */
+@media (forced-colors: active) {
+  :is(a, button, .btn, .cta, .tabs a, summary, label > input[type]):focus-visible,
+  :is(input:not([type="checkbox"], [type="radio"]), select, textarea):focus,
+  .code-show:has(input:focus-visible) { outline: var(--p-border-width) solid CanvasText; outline-offset: var(--p-space-2xs); }
+  :is(.action-item, .navbar-menu-panel a, .navbar-menu-panel button):focus-visible,
+  .code-show:has(input:focus-visible) { outline-offset: calc(-1 * var(--p-space-xs)); }
 }
