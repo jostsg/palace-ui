@@ -320,26 +320,12 @@ h3, .h3 {
 /* Right-aligned text: a quiet line at the end of a form ("Been here before? Sign in"). */
 .text-right { text-align: right; }
 
-/* ── Lists (restore styling inside containers) ── */
-.container ul,
-.container ol,
-.container-narrow ul,
-.container-narrow ol {
-  padding-left: 20px;
-}
-
-.container ul,
-.container-narrow ul {
-  list-style: disc;
-}
-
-.container ol,
-.container-narrow ol {
-  list-style: decimal;
-}
-
-.container li,
-.container-narrow li {
+/* ── Lists (restore styling inside containers) ──
+   In :where(): a list's own class (.ranked-list, .picture-steps, an app's) wins without repeating the element. */
+:where(.container, .container-narrow) :where(ul, ol) { padding-left: 20px; }
+:where(.container, .container-narrow) :where(ul) { list-style: disc; }
+:where(.container, .container-narrow) :where(ol) { list-style: decimal; }
+:where(.container, .container-narrow) :where(li) {
   font-size: var(--p-text-md);
   line-height: var(--p-leading);
 }
@@ -1665,6 +1651,64 @@ pre {
 .step strong {
   color: var(--p-text);
 }
+
+/* ══════════════════════════════════════════
+   PICTURE STEPS (numbered pictures, like an assembly manual)
+   ol.picture-steps > li: a .picture-step-frame (the picture, a number in the corner,
+   an optional .step-tag) and its words under it. Three a row; --cols to change.
+   .picture-steps-cont carries the numbering on from the strip before;
+   .picture-steps-wide puts picture and words side by side (one step on its own).
+   ══════════════════════════════════════════ */
+
+.picture-steps {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+  gap: var(--p-space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: picture-step;
+}
+.picture-steps-cont { counter-reset: none; }
+.picture-steps > li {
+  display: grid;
+  gap: var(--p-space-xs);
+  align-content: start;
+  margin: 0;
+  counter-increment: picture-step;
+  font-size: var(--p-text-sm);
+}
+.picture-steps-wide { --cols: 1; }
+.picture-steps-wide > li { grid-template-columns: 1fr 2fr; gap: var(--p-space-sm); align-items: center; }
+.picture-step-frame {
+  position: relative;
+  background: var(--p-surface);
+  border: var(--p-border-width) solid var(--p-text);
+}
+.picture-step-frame > :is(svg, img) { display: block; width: 100%; height: auto; }
+.picture-step-frame::before {
+  content: counter(picture-step);
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: var(--p-text);
+  color: var(--p-surface);
+  font: 700 var(--p-text-2xs)/1 var(--p-font-mono);
+  padding: var(--p-space-2xs) var(--p-space-xs);
+}
+.step-tag {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: var(--p-surface);
+  color: var(--p-text);
+  border: solid var(--p-text);
+  border-width: 0 0 var(--p-border-width) var(--p-border-width);
+  font: 700 var(--p-text-2xs)/1 var(--p-font-mono);
+  padding: var(--p-space-2xs);
+  text-transform: uppercase;
+}
+
 
 /* ══════════════════════════════════════════
    POSTER
